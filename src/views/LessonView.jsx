@@ -34,11 +34,8 @@ function getReadingMinutes(words) {
 }
 
 // ── term-aware prose: wrap key-term phrases inline ────────────
-function renderTermAwareProse(body, keyTerms) {
-  if (!keyTerms?.length) return body;
-  const terms = [...keyTerms].sort((a, b) => b.term.length - a.term.length);
-  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp("\\b(" + terms.map((t) => escape(t.term)).join("|") + ")\\b", "i");
+function renderTermAwareProse(body, terms, pattern) {
+  if (!terms?.length || !pattern) return body;
 
   const parts = [];
   let remaining = body;
@@ -177,7 +174,7 @@ function ClinicalFeature({ ex, theme }) {
 }
 
 // ── individual section ────────────────────────────────────────
-function LessonSection({ section, idx, total, refEl, lesson }) {
+function LessonSection({ section, idx, total, refEl, sortedTerms, termPattern }) {
   const isFirst = idx === 0;
   const paragraphs = section.body.split(/\n\n+/);
 
@@ -239,7 +236,7 @@ function LessonSection({ section, idx, total, refEl, lesson }) {
         <div className="ed-prose">
           {paragraphs.map((para, pi) => (
             <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
-              {renderTermAwareProse(para, lesson.keyTerms)}
+              {renderTermAwareProse(para, sortedTerms, termPattern)}
             </p>
           ))}
         </div>
@@ -308,6 +305,17 @@ export default function LessonView({
   useEffect(() => {
     if (lesson) markStarted(courseId);
   }, [courseId, lesson, markStarted]);
+
+  // Memoize expensive regex compilation to prevent layout jank during scroll-spy re-renders
+  // By pre-computing the sorted terms and the RegExp once per lesson, we avoid doing it
+  // on every paragraph render, which can happen dozens of times per second while scrolling.
+  const { sortedTerms, termPattern } = useMemo(() => {
+    if (!lesson?.keyTerms?.length) return { sortedTerms: [], termPattern: null };
+    const terms = [...lesson.keyTerms].sort((a, b) => b.term.length - a.term.length);
+    const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp("\\b(" + terms.map((t) => escape(t.term)).join("|") + ")\\b", "i");
+    return { sortedTerms: terms, termPattern: pattern };
+  }, [lesson]);
 
   const wordCount = useMemo(() => (lesson ? getWordCount(lesson) : 0), [lesson]);
   const readMin = getReadingMinutes(wordCount);
@@ -577,7 +585,8 @@ export default function LessonView({
                   idx={item.idx}
                   total={lesson.sections.length}
                   refEl={(el) => setRef(el, item.idx)}
-                  lesson={lesson}
+                  sortedTerms={sortedTerms}
+                  termPattern={termPattern}
                 />
               );
             }
