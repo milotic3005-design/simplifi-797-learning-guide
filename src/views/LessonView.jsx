@@ -179,7 +179,18 @@ function ClinicalFeature({ ex, theme }) {
 // ── individual section ────────────────────────────────────────
 function LessonSection({ section, idx, total, refEl, lesson }) {
   const isFirst = idx === 0;
-  const paragraphs = section.body.split(/\n\n+/);
+
+  // Memoize the expensive text processing and DOM element creation
+  // because this component is rendered inside a parent with a scroll-spy
+  // that frequently updates state and triggers re-renders.
+  const renderedParagraphs = useMemo(() => {
+    const paragraphs = section.body.split(/\n\n+/);
+    return paragraphs.map((para, pi) => (
+      <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
+        {renderTermAwareProse(para, lesson.keyTerms)}
+      </p>
+    ));
+  }, [section.body, isFirst, lesson.keyTerms]);
 
   return (
     <section ref={refEl} data-section-idx={idx} style={{ marginBottom: 56, scrollMarginTop: 28 }}>
@@ -237,11 +248,7 @@ function LessonSection({ section, idx, total, refEl, lesson }) {
           )}
         </div>
         <div className="ed-prose">
-          {paragraphs.map((para, pi) => (
-            <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
-              {renderTermAwareProse(para, lesson.keyTerms)}
-            </p>
-          ))}
+          {renderedParagraphs}
         </div>
       </div>
     </section>

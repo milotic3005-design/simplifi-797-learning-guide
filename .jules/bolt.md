@@ -1,0 +1,4 @@
+
+## 2024-05-24 - Scroll-Spy Induced Render Bottleneck in LessonView
+**Learning:** The codebase relies on a custom `useScrollSpy` hook inside `LessonView`, which listens to scroll events and continuously updates `progress` and `activeSection` state. Because React triggers a re-render of the entire `LessonView` component tree upon state change, child components like `LessonSection` are re-rendered frequently. Inside `LessonSection`, an un-memoized text processor (`renderTermAwareProse`) parsed regular expressions and mapped complex components for every paragraph on *every scroll event*, blocking the main thread significantly.
+**Action:** Always verify if expensive UI operations or text parsings in child components are memoized (`useMemo`) when their parent container uses scroll-based tracking hooks or continuous state updates.
