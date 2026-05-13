@@ -179,7 +179,15 @@ function ClinicalFeature({ ex, theme }) {
 // ── individual section ────────────────────────────────────────
 function LessonSection({ section, idx, total, refEl, lesson }) {
   const isFirst = idx === 0;
-  const paragraphs = section.body.split(/\n\n+/);
+
+  const renderedParagraphs = useMemo(() => {
+    const paragraphs = section.body.split(/\n\n+/);
+    return paragraphs.map((para, pi) => (
+      <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
+        {renderTermAwareProse(para, lesson.keyTerms)}
+      </p>
+    ));
+  }, [section.body, isFirst, lesson.keyTerms]);
 
   return (
     <section ref={refEl} data-section-idx={idx} style={{ marginBottom: 56, scrollMarginTop: 28 }}>
@@ -237,11 +245,7 @@ function LessonSection({ section, idx, total, refEl, lesson }) {
           )}
         </div>
         <div className="ed-prose">
-          {paragraphs.map((para, pi) => (
-            <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
-              {renderTermAwareProse(para, lesson.keyTerms)}
-            </p>
-          ))}
+          {renderedParagraphs}
         </div>
       </div>
     </section>
@@ -327,6 +331,26 @@ export default function LessonView({
     }
   };
 
+  // ── interleave sections + checkpoints + clinical ──
+  const sectionStream = useMemo(() => {
+    if (!lesson) return [];
+    const stream = [];
+    lesson.sections.forEach((s, i) => {
+      stream.push({ kind: "section", section: s, idx: i });
+      if (lesson.selfCheck[Math.floor(i / 2)] && i % 2 === 1) {
+        const qIdx = Math.floor(i / 2);
+        stream.push({ kind: "check", q: lesson.selfCheck[qIdx], idx: qIdx });
+      }
+    });
+    stream.push({ kind: "clinical" });
+    lesson.selfCheck.forEach((q, qi) => {
+      if (qi >= Math.ceil(lesson.sections.length / 2)) {
+        stream.push({ kind: "check", q, idx: qi });
+      }
+    });
+    return stream;
+  }, [lesson]);
+
   if (!lesson) {
     return (
       <div className="space-y-4 fade-up">
@@ -339,22 +363,6 @@ export default function LessonView({
   }
 
   const isComplete = !!completed[courseId];
-
-  // ── interleave sections + checkpoints + clinical ──
-  const sectionStream = [];
-  lesson.sections.forEach((s, i) => {
-    sectionStream.push({ kind: "section", section: s, idx: i });
-    if (lesson.selfCheck[Math.floor(i / 2)] && i % 2 === 1) {
-      const qIdx = Math.floor(i / 2);
-      sectionStream.push({ kind: "check", q: lesson.selfCheck[qIdx], idx: qIdx });
-    }
-  });
-  sectionStream.push({ kind: "clinical" });
-  lesson.selfCheck.forEach((q, qi) => {
-    if (qi >= Math.ceil(lesson.sections.length / 2)) {
-      sectionStream.push({ kind: "check", q, idx: qi });
-    }
-  });
 
   return (
     <div
