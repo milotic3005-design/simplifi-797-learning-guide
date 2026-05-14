@@ -256,7 +256,9 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
+
+    let ticking = false;
+    const updateScrollState = () => {
       const top = root.scrollTop;
       const h = root.scrollHeight - root.clientHeight;
       setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
@@ -274,9 +276,17 @@ function useScrollSpy(sectionRefs, scrollEl) {
         }
       });
       setActive(activeIdx);
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollState);
+        ticking = true;
+      }
     };
     root.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    updateScrollState();
     return () => root.removeEventListener("scroll", onScroll);
   }, [sectionRefs, scrollEl]);
 
