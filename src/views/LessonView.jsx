@@ -179,7 +179,17 @@ function ClinicalFeature({ ex, theme }) {
 // ── individual section ────────────────────────────────────────
 function LessonSection({ section, idx, total, refEl, lesson }) {
   const isFirst = idx === 0;
-  const paragraphs = section.body.split(/\n\n+/);
+
+  // ⚡ Bolt: Memoize the rendered prose to prevent recalculating terms on re-renders.
+  // We depend on section.body (string) instead of the split array to maintain reference stability.
+  const renderedParagraphs = useMemo(() => {
+    const paragraphs = section.body.split(/\n\n+/);
+    return paragraphs.map((para, pi) => (
+      <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
+        {renderTermAwareProse(para, lesson.keyTerms)}
+      </p>
+    ));
+  }, [section.body, isFirst, lesson.keyTerms]);
 
   return (
     <section ref={refEl} data-section-idx={idx} style={{ marginBottom: 56, scrollMarginTop: 28 }}>
@@ -237,11 +247,7 @@ function LessonSection({ section, idx, total, refEl, lesson }) {
           )}
         </div>
         <div className="ed-prose">
-          {paragraphs.map((para, pi) => (
-            <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
-              {renderTermAwareProse(para, lesson.keyTerms)}
-            </p>
-          ))}
+          {renderedParagraphs}
         </div>
       </div>
     </section>
@@ -256,27 +262,45 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
+
+    let ticking = false;
+
+    const updateScrollSpy = () => {
+      // ⚡ Bolt: Cache client height to avoid multiple reads
+      const clientHeight = root.clientHeight;
       const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
+      const h = root.scrollHeight - clientHeight;
       setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
 
       let activeIdx = 0;
       let bestPos = -Infinity;
+
+      // ⚡ Bolt: Cache root.getBoundingClientRect() outside the loop to prevent layout thrashing
+      const rootRect = root.getBoundingClientRect();
+
       sectionRefs.current.forEach((el, i) => {
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        const rootRect = root.getBoundingClientRect();
         const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
+        if (rel < clientHeight * 0.3 && rel > bestPos) {
           bestPos = rel;
           activeIdx = i;
         }
       });
       setActive(activeIdx);
+      ticking = false;
     };
+
+    const onScroll = () => {
+      // ⚡ Bolt: Throttle scroll event handling using requestAnimationFrame
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollSpy);
+        ticking = true;
+      }
+    };
+
     root.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    updateScrollSpy(); // Initial call
     return () => root.removeEventListener("scroll", onScroll);
   }, [sectionRefs, scrollEl]);
 
