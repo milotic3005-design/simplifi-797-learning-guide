@@ -1,0 +1,3 @@
+## 2023-10-27 - Throttle Scroll Events and Memoize Parse Hooks
+**Learning:** Found that scroll event tracking hooks calling `getBoundingClientRect()` within a `forEach` loop trigger severe layout thrashing. Also discovered that regex-based text processing executes on every render cycle when tracking scroll progress state without memoization.
+**Action:** Throttle the `scroll` handler by wrapping logic in `requestAnimationFrame` and cache common DOM rects (e.g., `rootRect`) outside loop iterations. Wrap computationally heavy rendering (like `renderTermAwareProse`) inside `useMemo` so it ignores scroll-triggered re-renders.
