@@ -1,0 +1,3 @@
+## 2024-05-29 - Missing `htmlFor` properties on `<label>` elements in custom components
+**Learning:** Found multiple instances where labels weren't properly connected to inputs in a critical access component (`AuthModal`). Forms rendered within custom components often neglect linking ids to semantic labels because standard validation may not trigger natively, impacting screen reader navigation.
+**Action:** Always verify `htmlFor` and `id` bindings in any custom form components (like `AuthModal`), and verify role attributes (e.g. `alert` and `status`) for dynamic feedback messages, explicitly providing `id` strings if necessary.
