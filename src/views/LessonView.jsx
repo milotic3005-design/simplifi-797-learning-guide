@@ -249,6 +249,7 @@ function LessonSection({ section, idx, total, refEl, lesson }) {
 }
 
 // ── scroll-spy hook ───────────────────────────────────────────
+// ⚡ Bolt: Optimize useScrollSpy with requestAnimationFrame and cached dimensions
 function useScrollSpy(sectionRefs, scrollEl) {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -256,28 +257,50 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
+    let ticking = false;
+    let rafId = null;
+
+    const updateScroll = () => {
+      // Cache stationary parent properties outside the loop to prevent O(n) layout thrashing
+      const rootRectTop = root.getBoundingClientRect().top;
+      const rootClientHeight = root.clientHeight;
       const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
+      const h = root.scrollHeight - rootClientHeight;
+
       setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
 
       let activeIdx = 0;
       let bestPos = -Infinity;
+
       sectionRefs.current.forEach((el, i) => {
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        const rootRect = root.getBoundingClientRect();
-        const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
+        const rel = rect.top - rootRectTop;
+        if (rel < rootClientHeight * 0.3 && rel > bestPos) {
           bestPos = rel;
           activeIdx = i;
         }
       });
       setActive(activeIdx);
+      ticking = false;
     };
+
+    const onScroll = () => {
+      if (!ticking) {
+        rafId = requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
+    };
+
     root.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => root.removeEventListener("scroll", onScroll);
+    updateScroll();
+
+    return () => {
+      root.removeEventListener("scroll", onScroll);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, [sectionRefs, scrollEl]);
 
   return { active, progress };
