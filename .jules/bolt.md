@@ -1,0 +1,3 @@
+## 2024-05-24 - Layout Thrashing in Scroll Spies
+**Learning:** React components tracking scroll position with `getBoundingClientRect()` inside a `forEach` loop on every `scroll` event can cause severe O(n) layout thrashing, significantly degrading scrolling performance, especially when `root.getBoundingClientRect()` is repeatedly called alongside it.
+**Action:** Always throttle high-frequency events (like `scroll` or `mousemove`) using `requestAnimationFrame` (and ensure it is cancelled on unmount). Additionally, cache stationary parent layout properties (like `rootRect` and `threshold`) outside the iteration loop to minimize DOM recalculations.
