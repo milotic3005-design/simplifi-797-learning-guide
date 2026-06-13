@@ -179,7 +179,16 @@ function ClinicalFeature({ ex, theme }) {
 // ── individual section ────────────────────────────────────────
 function LessonSection({ section, idx, total, refEl, lesson }) {
   const isFirst = idx === 0;
-  const paragraphs = section.body.split(/\n\n+/);
+
+  // Memoize expensive term-aware prose rendering to avoid re-calculating on every scroll event
+  const renderedParagraphs = useMemo(() => {
+    const paragraphs = section.body.split(/\n\n+/);
+    return paragraphs.map((para, pi) => (
+      <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
+        {renderTermAwareProse(para, lesson.keyTerms)}
+      </p>
+    ));
+  }, [section.body, isFirst, lesson.keyTerms]);
 
   return (
     <section ref={refEl} data-section-idx={idx} style={{ marginBottom: 56, scrollMarginTop: 28 }}>
@@ -237,11 +246,7 @@ function LessonSection({ section, idx, total, refEl, lesson }) {
           )}
         </div>
         <div className="ed-prose">
-          {paragraphs.map((para, pi) => (
-            <p key={pi} className={isFirst && pi === 0 ? "ed-dropcap" : ""}>
-              {renderTermAwareProse(para, lesson.keyTerms)}
-            </p>
-          ))}
+          {renderedParagraphs}
         </div>
       </div>
     </section>
