@@ -1,0 +1,3 @@
+## 2024-05-24 - Throttling Scroll Listeners with rAF
+**Learning:** High-frequency scroll event listeners (like those used for scroll-spying) can cause severe layout thrashing and performance degradation if they continually trigger state updates or read layout properties (like `getBoundingClientRect()`) synchronously on every scroll tick.
+**Action:** When implementing scroll-based UI updates in React, wrap the logic in `requestAnimationFrame` to throttle execution to the display's refresh rate. Additionally, extract stationary layout reads (like a container's size or position) outside of any loops or high-frequency callbacks to avoid O(n) DOM invalidation. Always clean up rAF IDs using `cancelAnimationFrame` on unmount.
