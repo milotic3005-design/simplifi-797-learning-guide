@@ -256,28 +256,41 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
-      const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
-      setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
 
-      let activeIdx = 0;
-      let bestPos = -Infinity;
-      sectionRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
+    let rafId;
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+
+      rafId = requestAnimationFrame(() => {
+        // Bolt ⚡: Prevent layout thrashing by caching the root rect outside the loop
+        const top = root.scrollTop;
+        const rootClientHeight = root.clientHeight;
+        const h = root.scrollHeight - rootClientHeight;
+        setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+
         const rootRect = root.getBoundingClientRect();
-        const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
-          bestPos = rel;
-          activeIdx = i;
-        }
+
+        let activeIdx = 0;
+        let bestPos = -Infinity;
+        sectionRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const rel = rect.top - rootRect.top;
+          if (rel < rootClientHeight * 0.3 && rel > bestPos) {
+            bestPos = rel;
+            activeIdx = i;
+          }
+        });
+        setActive(activeIdx);
       });
-      setActive(activeIdx);
     };
     root.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => root.removeEventListener("scroll", onScroll);
+
+    return () => {
+      root.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [sectionRefs, scrollEl]);
 
   return { active, progress };
