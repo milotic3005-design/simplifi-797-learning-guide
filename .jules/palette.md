@@ -1,0 +1,3 @@
+## 2024-12-06 - Accessible Dynamic Modals and Input Label Associations
+**Learning:** Found a pattern where custom UI inputs inside dynamic auth modals lacked explicit `htmlFor` and `id` bindings, and conditional alert/success components rendered without semantic `role` attributes, making screen reader announcements of authentication status difficult.
+**Action:** When building interactive auth components, always pair form controls with distinct `id`/`htmlFor` pairings instead of relying solely on DOM structure, and dynamically rendered error/success messages must explicitly declare `role="alert"` or `role="status"`.
