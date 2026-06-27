@@ -1,0 +1,3 @@
+## 2024-03-24 - Layout Thrashing in useScrollSpy
+**Learning:** Calling `getBoundingClientRect()` on the parent container (like `rootRect = root.getBoundingClientRect()`) *inside* a `forEach` loop iterating over children during a `scroll` event causes severe O(n) layout thrashing. Even though the parent rect doesn't change between child iterations, recalculating it repeatedly forces the browser to recompute layout on every pass, killing scroll performance.
+**Action:** Always hoist parent container property lookups (like `getBoundingClientRect()`, `scrollTop`, `scrollHeight`, `clientHeight`) outside of any iteration loops when tracking layout changes, especially in high-frequency event listeners like `scroll`. Always throttle scroll events using `requestAnimationFrame`.
