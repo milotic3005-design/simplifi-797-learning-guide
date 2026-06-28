@@ -1,0 +1,3 @@
+## 2024-06-28 - Optimize React useEffect Scroll Tracking
+**Learning:** In React components dealing with scrolling (like useScrollSpy), running layout property calculations such as `getBoundingClientRect()` within a loop inside the scroll handler causes O(n) layout thrashing, severely degrading scroll performance. Additionally, not throttling scroll events results in excessive calculations.
+**Action:** Always throttle high-frequency events like scrolling with `requestAnimationFrame` (ensuring to `cancelAnimationFrame` on unmount). When iterating over child elements to compare positions, cache the parent's static layout properties (e.g., `root.getBoundingClientRect()`) outside the loop to prevent O(n) recalculations on every event.
