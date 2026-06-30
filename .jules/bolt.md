@@ -1,0 +1,3 @@
+## 2025-01-08 - Layout Thrashing in Scroll Handlers
+**Learning:** Calling `getBoundingClientRect()` on a stationary parent element inside a loop (like iterating through child elements) inside a scroll handler causes O(n) layout thrashing, severely degrading performance.
+**Action:** Always cache the layout properties (e.g., `root.getBoundingClientRect()`) of stationary parent elements *outside* of any loops within a scroll handler or `requestAnimationFrame` block to prevent redundant layout calculations.
