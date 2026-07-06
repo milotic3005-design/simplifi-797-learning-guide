@@ -98,10 +98,11 @@ export default function AuthModal({ onClose, signIn, signUp, signInAnonymously }
           {/* ── email form ── */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[10px] font-bold tracking-widest uppercase mb-1.5" style={{ color: "var(--ink-3)" }}>
+              <label htmlFor="email" className="block text-[10px] font-bold tracking-widest uppercase mb-1.5" style={{ color: "var(--ink-3)" }}>
                 Email
               </label>
               <input
+                id="email"
                 ref={emailRef}
                 type="email"
                 required
@@ -114,10 +115,11 @@ export default function AuthModal({ onClose, signIn, signUp, signInAnonymously }
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold tracking-widest uppercase mb-1.5" style={{ color: "var(--ink-3)" }}>
+              <label htmlFor="password" className="block text-[10px] font-bold tracking-widest uppercase mb-1.5" style={{ color: "var(--ink-3)" }}>
                 Password
               </label>
               <input
+                id="password"
                 type="password"
                 required
                 value={password}
@@ -130,10 +132,11 @@ export default function AuthModal({ onClose, signIn, signUp, signInAnonymously }
 
             {mode === "signup" && (
               <div className="fade-in">
-                <label className="block text-[10px] font-bold tracking-widest uppercase mb-1.5" style={{ color: "var(--ink-3)" }}>
+                <label htmlFor="confirm" className="block text-[10px] font-bold tracking-widest uppercase mb-1.5" style={{ color: "var(--ink-3)" }}>
                   Confirm password
                 </label>
                 <input
+                  id="confirm"
                   type="password"
                   required
                   value={confirm}
@@ -146,12 +149,12 @@ export default function AuthModal({ onClose, signIn, signUp, signInAnonymously }
             )}
 
             {error && (
-              <div className="text-[13px] p-3 r-md fade-in" style={{ background: "var(--danger-tint)", color: "var(--danger)", border: "1px solid rgba(225,29,72,0.18)" }}>
+              <div role="alert" className="text-[13px] p-3 r-md fade-in" style={{ background: "var(--danger-tint)", color: "var(--danger)", border: "1px solid rgba(225,29,72,0.18)" }}>
                 {error}
               </div>
             )}
             {success && (
-              <div className="text-[13px] p-3 r-md fade-in" style={{ background: "var(--success-tint)", color: "var(--success)", border: "1px solid rgba(5,150,105,0.20)" }}>
+              <div role="status" className="text-[13px] p-3 r-md fade-in" style={{ background: "var(--success-tint)", color: "var(--success)", border: "1px solid rgba(5,150,105,0.20)" }}>
                 {success}
               </div>
             )}
