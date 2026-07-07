@@ -215,6 +215,7 @@ export default function ModuleCard({
                   >
                     <input
                       type="checkbox"
+                      aria-label={`Mark ${course.title} as ${done ? 'incomplete' : 'complete'}`}
                       checked={done}
                       onChange={() => onToggle(course.id)}
                       className="checkbox"
