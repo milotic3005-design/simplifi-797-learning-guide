@@ -45,9 +45,14 @@
         "items": [
           "SCA vs cleanroom suite → which category of BUD is achievable",
           "Category 1: 12h room temp / 24h refrigerated — no frozen",
-          "Category 2 aqueous without sterility testing: 45h / 60h / 365h (RT/refrig/frozen)",
-          "Category 2 aqueous with sterility testing: 90d / 120d / 365d",
-          "Sterility testing extends Category 2 BUD ONLY — not Category 1",
+          "Category 2 axis is METHOD (aseptic vs terminally sterilized), not aqueous vs nonaqueous",
+          "Cat 2 aseptic, all sterile components, no sterility test: 4d / 10d / 45d (RT/refrig/frozen)",
+          "Cat 2 aseptic, ≥1 nonsterile component, no sterility test: 1d / 4d / 45d",
+          "Cat 2 terminally sterilized, no sterility test: 14d / 28d / 45d",
+          "Cat 2 aseptic + passing sterility test: 30d / 45d / 60d",
+          "Cat 2 terminally sterilized + passing sterility test: 45d / 60d / 90d",
+          "Category 3 (sterility tested, required): aseptic 60d / 90d / 120d · terminally sterilized 90d / 120d / 180d",
+          "Sterility testing extends Category 2 BUD and is mandatory for Category 3 — it does nothing for Category 1",
           "BUD assigned at time of compounding — cannot be extended retroactively"
         ]
       },
@@ -55,10 +60,12 @@
         "category": "Most Frequently Tested — Personnel Qualification",
         "priority": "high",
         "items": [
-          "Initial qualification = 3 separate passing GFS AND 3 separate passing media fills",
-          "GFS action level ≤1 CFU per gloved hand at ISO 5",
-          "Ongoing qualification frequency: every 6 months",
-          "Media fill failure = immediate suspension, 3 consecutive re-qualifications to return",
+          "Initial garbing competency = 3 separate successful evaluations, each with a passing GFS; media fill is completed initially, then on the ongoing cycle",
+          "GFS after garbing (initial competency): 0 CFU, total from both hands",
+          "GFS performed after a media-fill test: ≤3 CFU, total from both hands",
+          "Ongoing GFS + media fill: every 6 months (Cat 1/2) · every 3 months (Cat 3)",
+          "Garbing competency re-evaluation: every 12 months (Cat 1/2) · every 6 months (Cat 3)",
+          "Media fill failure = immediate suspension, documented investigation, retraining, and successful re-qualification before independent compounding resumes",
           "Who may observe garbing: trained assessor — cannot self-assess"
         ]
       },
@@ -69,9 +76,10 @@
           "LAF (positive pressure) = never for HDs",
           "BSC Class II = for hazardous drug compounding",
           "Certification frequency: every 6 months",
-          "ISO 5 inside ISO 7 = Category 2 possible",
+          "ISO 5 inside ISO 7 = Category 2 and 3 possible",
           "ISO 5 in unclassified space (SCA) = Category 1 only",
-          "ACPH requirement: ≥30 total, ≥15 from HEPA in ISO 7"
+          "ACPH requirement: ≥30 total with ≥15 from HEPA in ISO 7; ≥20 in the ISO 8 anteroom",
+          "Buffer room ≥+0.020 in WC positive vs anteroom (non-HD); buffer temp ≤20 °C"
         ]
       },
       {
@@ -80,7 +88,7 @@
         "items": [
           "Cleaning always before disinfection — organic matter neutralizes disinfectant",
           "Sterile 70% IPA required in ISO 5 and ISO 7 — non-sterile IPA is NOT compliant",
-          "Sporicidal agent: minimum monthly, documented, rotated",
+          "Sporicidal agent: monthly minimum for Cat 1/2, weekly for Cat 3 — documented and rotated",
           "Dwell time must be observed — most commonly skipped step",
           "Cleaning direction: cleanest to most contaminated, top to bottom"
         ]
@@ -90,10 +98,11 @@
         "priority": "critical",
         "items": [
           "Deactivation before decontamination — order is not interchangeable",
-          "C-PEC must be negative pressure — no exceptions",
-          "NIOSH list Group 1 = antineoplastics (highest occupational risk)",
-          "USP 800 training required for ALL HD handlers (not just pharmacy)",
-          "Double chemo-rated gloves (ASTM D6978), chemo gown (AAMI PB70 Level 2 minimum)",
+          "C-PEC must be negative pressure and externally vented — no exceptions",
+          "NIOSH 2024 list uses TWO tables (Table 1 / Table 2); it replaced the 2016 three-group structure",
+          "USP 800 training required for ALL HD handlers (not just pharmacy), refreshed at least every 12 months",
+          "Double chemo-rated gloves (ASTM D6978); gown must be documented HD-resistant (ASTM F739 / F903 permeation data)",
+          "CSTD: should be used when compounding, must be used when administering antineoplastic HDs (when the dosage form allows)",
           "C-SEC: -0.01 to -0.03 inches WC negative pressure"
         ]
       },
@@ -123,8 +132,8 @@
     },
     {
       "topic": "BUD categories",
-      "mnemonic": "SCA = Short (12/24), Suite = Sixty days (45/60/365)",
-      "detail": "SCA gives Category 1 (12h/24h). Full cleanroom suite gives Category 2 (45d/60d/365d without sterility test)"
+      "mnemonic": "SCA = Short (12 h / 24 h) · Suite = Sterilize-and-Test to stretch it",
+      "detail": "SCA gives Category 1 only (12h/24h). A full cleanroom suite unlocks Category 2 — but the length depends on method and testing: aseptic + no test = 4d/10d/45d; terminally sterilized + passing sterility test = 45d/60d/90d"
     },
     {
       "topic": "Sterility vs endotoxin",
@@ -147,10 +156,10 @@
     "Sporicidal agent rotation not documented or schedule not written",
     "Personnel qualification records incomplete or not immediately retrievable",
     "Category 2 BUDs assigned to CSPs prepared in an SCA",
-    "SOPs not reviewed within 2-year cycle or not accessible at point of use",
+    "SOPs not reviewed within the 12-month cycle or not accessible at point of use",
     "Garbing sequence deviation observed but not documented or corrected",
     "PEC certification lapsed or CO credentials not verified",
-    "Endotoxin testing not performed for Category 2 aqueous CSPs",
+    "Endotoxin testing not performed for Category 3 CSPs or for CSPs made from nonsterile starting components",
     "USP 800 training records absent for non-pharmacy staff handling HDs",
     "EM program lacks defined sample map with pre-specified locations"
   ]

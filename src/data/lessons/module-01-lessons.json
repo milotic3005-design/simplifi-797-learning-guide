@@ -91,7 +91,7 @@
       ],
       "clinicalExample": {
         "scenario": "During a ACHC accreditation survey, the surveyor asks to see the environmental monitoring records for the past 6 months and the personnel qualification file for a specific technician who compounded that morning.",
-        "analysis": "If your documentation ecosystem is functioning correctly: EM logs are in a dedicated binder or electronic folder organized by date and location, showing monthly viable sampling results with any excursion investigations; the technician's file contains initial GFS results (3 passes), initial media fill results (3 passes), ongoing 6-month results, garbing observation records, and training sign-offs. The surveyor can verify compliance within minutes. If any of these are missing or disorganized, it becomes a finding regardless of whether the actual practice was compliant.",
+        "analysis": "If your documentation ecosystem is functioning correctly: EM logs are in a dedicated binder or electronic folder organized by date and location, showing monthly surface sampling and at-least-6-monthly viable air sampling results with any excursion investigations; the technician's file contains the three initial garbing competency evaluations with their passing GFS results, the initial media fill result, ongoing 6-month GFS and media fill results, and training sign-offs. The surveyor can verify compliance within minutes. If any of these are missing or disorganized, it becomes a finding regardless of whether the actual practice was compliant.",
         "takeaway": "Documentation compliance is not separate from clinical compliance — it is the proof of clinical compliance. A perfect process that isn't documented is indistinguishable from a process that didn't happen."
       },
       "selfCheck": [
@@ -139,7 +139,7 @@
         },
         {
           "heading": "USP 797 evolution",
-          "body": "The first version of USP 797 was published in 2004, establishing the first national standards for sterile compounding. It was revised in 2008. A major revision process began in the mid-2010s and was finalized in 2023. The 2023 revision — currently enforceable — made significant changes to BUD categories, EM programs, and personnel qualification requirements. Simplifi 797 teaches the 2023 revised standard, which is what your pharmacy must comply with today."
+          "body": "The first version of USP 797 was published in 2004, establishing the first national standards for sterile compounding. It was revised in 2008. A major revision process began in the mid-2010s and was finalized in 2023. The 2023 revision became official on November 1, 2023 and is currently enforceable. It replaced the old low/medium/high risk levels with Category 1, 2, and 3 CSPs, restructured the BUD tables around preparation method and sterility testing, added Category 3 with mandatory release testing, tightened personnel qualification and environmental monitoring, and extended the immediate-use window from 1 hour to 4 hours. First Air teaches the 2023 revised standard, which is what your pharmacy must comply with today."
         }
       ],
       "keyTerms": [
@@ -231,7 +231,7 @@
       "title": "Standard Operating Procedures for Sterile Compounding",
       "objectives": [
         "Explain what a Standard Operating Procedure (SOP) must contain to comply with USP 797",
-        "State the minimum review frequency for SOPs under USP 797 (2023)",
+        "State the minimum review frequency for SOPs under USP 797 (2023) and who must perform it",
         "Describe why SOPs must be accessible at the point of use"
       ],
       "sections": [
@@ -244,8 +244,8 @@
           "body": "A compliant SOP for sterile compounding must contain: a title clearly identifying the process; a stated purpose or scope explaining what the SOP covers and why it exists; applicability (which staff, which areas, which scenarios it applies to); materials and equipment required; a numbered, sequential procedure in enough detail that a trained person can follow it without ambiguity; documentation requirements (what gets recorded, where, and by whom); references to applicable regulations or guidelines; and version control information — the SOP number, version number, effective date, author, and the date and signature of the pharmacist or director who approved it. Each revision creates a new version; old versions are archived, not destroyed."
         },
         {
-          "heading": "Review frequency and the 2-year requirement",
-          "body": "USP 797 (2023) requires that all SOPs be reviewed at minimum every 2 years. The review process must be documented — a reviewer signature and date on the SOP or in a SOP review log confirms that a qualified person examined the SOP, found it current and accurate, and approved its continued use. Reviews triggered by events (a new piece of equipment, a regulatory update, an adverse finding) happen in addition to the scheduled 2-year cycle, not instead of it. During an accreditation survey, inspectors routinely ask to see the SOP review log. An SOP with an effective date more than 2 years old and no documented review is an immediate finding."
+          "heading": "Review frequency — the 12-month requirement",
+          "body": "USP 797 (2023) requires that all SOPs be reviewed at least once every 12 months by the designated person(s), and that the review be documented. This is one of the intervals the 2023 revision tightened, and it is a frequent source of confusion for pharmacies carrying forward older policies. A reviewer signature and date on the SOP or in an SOP review log confirms that a qualified person examined the SOP, found it current and accurate, and approved its continued use. Reviews triggered by events (a new piece of equipment, a regulatory update, an adverse finding) happen in addition to the scheduled annual cycle, not instead of it. During an accreditation survey, inspectors routinely ask to see the SOP review log. An SOP with a documented review more than 12 months old is an immediate finding."
         },
         {
           "heading": "Accessible at the point of use",
@@ -255,24 +255,24 @@
       "keyTerms": [
         { "term": "Standard Operating Procedure (SOP)", "definition": "A written, approved, step-by-step instruction for performing a critical process — must be specific, current, versioned, and accessible at point of use." },
         { "term": "Version control", "definition": "The system for managing SOP revisions — each version has a unique version number, effective date, and approval signature; superseded versions are archived." },
-        { "term": "Review cycle", "definition": "The scheduled interval at which SOPs are re-examined for accuracy and currency — minimum every 2 years per USP 797 (2023), with event-triggered reviews as needed." },
+        { "term": "Review cycle", "definition": "The scheduled interval at which SOPs are re-examined for accuracy and currency — at least every 12 months by the designated person per USP 797 (2023), documented, with event-triggered reviews as needed." },
         { "term": "Point of use", "definition": "The physical location where a process is performed — SOPs must be immediately accessible there, not stored remotely." }
       ],
       "clinicalExample": {
         "scenario": "During a surprise state board inspection, an inspector asks the technician currently cleaning the LAF workbench to show where the cleaning SOP is. The technician says the SOP is in the pharmacist's office and they will go get it.",
-        "analysis": "This is a finding. The cleaning SOP must be accessible in or immediately adjacent to the area where cleaning occurs — the cleanroom, the anteroom, or mounted near the PEC. If the technician cannot reference the SOP without leaving the work area, the requirement for point-of-use access has not been met. Additionally, the inspector will then ask to see the SOP itself — if it has not been reviewed in the last 2 years, that is a second finding.",
+        "analysis": "This is a finding. The cleaning SOP must be accessible in or immediately adjacent to the area where cleaning occurs — the cleanroom, the anteroom, or mounted near the PEC. If the technician cannot reference the SOP without leaving the work area, the requirement for point-of-use access has not been met. Additionally, the inspector will then ask to see the SOP itself — if it has not been reviewed in the last 12 months, that is a second finding.",
         "takeaway": "SOPs locked in offices are not compliant SOPs regardless of how well-written they are. Accessibility is a requirement, not a convenience."
       },
       "selfCheck": [
         {
-          "question": "Your pharmacy's SOP for viable environmental monitoring was last updated and approved on March 1, 2022. It is now April 15, 2024. Is this SOP compliant?",
-          "answer": "No — the 2-year review cycle has been exceeded; the SOP is overdue for documented review",
-          "explanation": "March 2022 + 2 years = March 2024. As of April 2024, the review is one month overdue. Even if the content is still accurate, the absence of a documented review within the 2-year window is a compliance failure."
+          "question": "Your pharmacy's SOP for viable environmental monitoring was last reviewed and approved on March 1, 2023. It is now April 15, 2024. Is this SOP compliant?",
+          "answer": "No — the 12-month review cycle has been exceeded; the SOP is overdue for documented review",
+          "explanation": "March 2023 + 12 months = March 2024. As of April 2024, the review is six weeks overdue. Even if the content is still accurate, the absence of a documented review within the 12-month window is a compliance failure."
         },
         {
           "question": "A new automated compounder is installed in the IV room. When should the corresponding SOP be updated?",
           "answer": "Before the equipment is put into use for patient preparations",
-          "explanation": "New equipment or processes require SOP updates triggered by the change event, independent of the scheduled 2-year review cycle. Staff should not use new equipment in production without an approved SOP governing its use."
+          "explanation": "New equipment or processes require SOP updates triggered by the change event, independent of the scheduled 12-month review cycle. Staff should not use new equipment in production without an approved SOP governing its use."
         },
         {
           "question": "What happens to an old version of an SOP when it is replaced by a new version?",

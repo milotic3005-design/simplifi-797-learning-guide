@@ -166,7 +166,7 @@
         },
         {
           "heading": "The strict criteria — ALL must be met simultaneously",
-          "body": "Immediate-use compounding is only permissible when ALL of the following criteria are met simultaneously: (1) The preparation involves simple aseptic mixing — no complex manipulations, no dissolution, no pH adjustment; (2) The preparation contains no more than three commercially manufactured sterile products and involves no more than two entries into any one container; (3) Administration begins within 4 hours of the start of preparation per USP 797 (2023 revised) — not 4 hours from completion, from preparation start (the legacy 1-hour window was extended to 4 hours in the 2023 revision); (4) The preparation is for a specific patient — not for a group of patients, not for stock; (5) No antimicrobial preservatives are required; (6) The preparation is not a hazardous drug as defined by NIOSH. If any single criterion is not met, the immediate-use pathway is not available and the preparation must be obtained from a licensed sterile compounding pharmacy."
+          "body": "Immediate-use compounding is only permissible when ALL of the following criteria are met simultaneously: (1) The preparation involves simple aseptic mixing — no complex manipulations, no dissolution, no pH adjustment; (2) The preparation contains no more than three commercially manufactured sterile products and involves no more than two entries into any one container; (3) Administration begins within 4 hours of the start of preparation per USP 797 (2023 revised) — not 4 hours from completion, from preparation start (the legacy 1-hour window was extended to 4 hours in the 2023 revision); (4) The preparation is for a specific patient — not for a group of patients, not for stock; (5) No antimicrobial preservatives are required; (6) Any hazardous drug involved is handled in compliance with USP <800> — and antineoplastic HDs that require full HD handling precautions must not be prepared as immediate-use CSPs at all. If any single criterion is not met, the immediate-use pathway is not available and the preparation must be obtained from a licensed sterile compounding pharmacy."
         },
         {
           "heading": "Common misuses of immediate-use",
@@ -178,7 +178,7 @@
         }
       ],
       "keyTerms": [
-        { "term": "Immediate-use CSP", "definition": "A CSP prepared outside classified conditions under strict criteria — single patient, single dose, ≤3 sterile components and ≤2 entries per container, administration starts within 4 hours of prep start (USP 797 2023), no preservatives required, no hazardous drugs." },
+        { "term": "Immediate-use CSP", "definition": "A CSP prepared outside classified conditions under strict criteria — single patient, single dose, ≤3 different sterile products and ≤2 entries per container, administration starts within 4 hours of prep start (USP 797 2023), no preservatives required, and any HD handled per USP <800> (antineoplastic HDs requiring full handling precautions are excluded outright)." },
         { "term": "4-hour rule", "definition": "Administration of an immediate-use CSP must begin within 4 hours of preparation start — not completion; the clock starts when the first component is accessed. (Legacy 1-hour limit was extended to 4 hours in the 2023 USP 797 revision.)" }
       ],
       "clinicalExample": {
@@ -199,7 +199,7 @@
       "title": "Quality Management of Sterile Compounding",
       "objectives": [
         "Describe the key components of a quality management system for sterile compounding",
-        "Explain what a Sterility Assurance Level (SAL) represents for Category 1 and Category 2 CSPs",
+        "Explain what a Sterility Assurance Level (SAL) is, where it legitimately applies, and why it is not a property USP 797 assigns to CSP categories",
         "Explain the role of error reporting and near-miss capture in a quality management system"
       ],
       "sections": [
@@ -208,8 +208,8 @@
           "body": "Quality management in sterile compounding is the systematic, documented program that ensures every CSP consistently meets its specifications for identity, strength, quality, and purity. It is not a single checkpoint or a final inspection — it is a continuous cycle of planning, execution, monitoring, deviation detection, and improvement that encompasses every aspect of the compounding operation. The quality management system (QMS) includes: the documentation ecosystem (MFRs, CRs, SOPs, logs); personnel qualification; environmental monitoring; equipment calibration and maintenance; supplier qualification; and error management. A functioning QMS is what transforms a collection of compliant individual practices into a reliable, safe compounding system."
         },
         {
-          "heading": "Sterility Assurance Level (SAL)",
-          "body": "Sterility Assurance Level (SAL) is the probability that a CSP is non-sterile. It is expressed as a negative power of 10: SAL 10⁻³ means a 1 in 1,000 probability of a non-sterile unit; SAL 10⁻⁶ means a 1 in 1,000,000 probability. Category 1 CSPs are prepared in an SCA without sterility testing — they carry a SAL of 10⁻³ (1:1,000 probability of non-sterility). Category 2 CSPs prepared in a full cleanroom suite with sterility testing carry a SAL of 10⁻⁶ (1:1,000,000 probability). This is why the BUD difference is so dramatic: the ISO 7 infrastructure and sterility testing together reduce the probability of non-sterility by three orders of magnitude, justifying much longer BUDs. Understanding SAL helps you communicate with medical staff about the inherent risk in compounded products."
+          "heading": "Sterility Assurance Level (SAL) — and what it does not mean here",
+          "body": "Sterility Assurance Level (SAL) is the probability that a single unit remains non-sterile after a sterilization process. It is expressed as a negative power of 10: SAL 10⁻⁶ means a 1-in-1,000,000 probability of a non-sterile unit, and it is the conventional target for a validated terminal sterilization cycle. SAL is a property of a physical sterilization process whose lethality can be calculated — steam, dry heat, irradiation. It is worth being precise about the limits of the concept, because SAL numbers are often quoted loosely in compounding education. USP 797 does not assign a SAL to Category 1, 2, or 3 CSPs, and aseptic processing does not produce a SAL at all: you cannot compute a kill probability for a process whose entire premise is that no lethal step is applied to the finished product. What separates the categories is environmental control, personnel qualification, monitoring, and — for Categories 2 and 3 — release testing and stability evidence. That is the honest basis for the BUD differences, and it is the basis you should use when explaining CSP risk to medical staff. If you compound anything terminally sterilized, SAL becomes a real and useful number for validating that specific cycle."
         },
         {
           "heading": "Error reporting and near-miss capture",
@@ -221,7 +221,7 @@
         }
       ],
       "keyTerms": [
-        { "term": "Sterility Assurance Level (SAL)", "definition": "The probability that a CSP is non-sterile — Category 1 SAL is 10⁻³ (1:1,000); Category 2 SAL is 10⁻⁶ (1:1,000,000)." },
+        { "term": "Sterility Assurance Level (SAL)", "definition": "The probability that a unit remains non-sterile after a validated sterilization process; 10⁻⁶ is the conventional target for terminal sterilization. It applies to sterilization cycles, not to aseptic processing, and USP 797 does not assign a SAL to CSP categories." },
         { "term": "Quality Management System (QMS)", "definition": "The complete, systematic, documented program ensuring every CSP consistently meets quality specifications — encompasses documentation, personnel, EM, equipment, suppliers, and error management." },
         { "term": "Near-miss", "definition": "An event that could have caused patient harm but was caught before reaching the patient — as valuable as actual errors for identifying system vulnerabilities." },
         { "term": "PDCA cycle", "definition": "Plan-Do-Check-Act — the continuous improvement framework underlying quality management; applies to all compounding processes." }
@@ -233,9 +233,9 @@
       },
       "selfCheck": [
         {
-          "question": "What is the Sterility Assurance Level for a Category 2 CSP?",
-          "answer": "SAL 10⁻⁶ — a 1 in 1,000,000 probability of non-sterility",
-          "explanation": "The ISO 7 cleanroom infrastructure, personnel qualification, EM program, and sterility testing that support Category 2 BUDs collectively reduce the probability of a non-sterile unit to 1:1,000,000 — three orders of magnitude safer than Category 1 SCA compounding."
+          "question": "A colleague states that Category 2 CSPs 'have a SAL of 10⁻⁶.' Is that correct?",
+          "answer": "No — USP 797 assigns no SAL to any CSP category, and an aseptically processed CSP has no SAL at all",
+          "explanation": "SAL quantifies the residual probability of non-sterility after a validated sterilization process with calculable lethality; 10⁻⁶ is the conventional target for terminal sterilization. Aseptic processing applies no lethal step to the finished preparation, so there is no cycle to compute a SAL from. Category 2's longer BUDs come from the ISO 7 infrastructure, personnel qualification, environmental monitoring, and release testing — not from a stated sterility probability. If your pharmacy terminally sterilizes a preparation, SAL is then a meaningful validation target for that cycle."
         },
         {
           "question": "Why is a punitive response to compounding errors counterproductive to patient safety?",

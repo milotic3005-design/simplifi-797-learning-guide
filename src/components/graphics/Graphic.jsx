@@ -38,7 +38,7 @@ const REGISTRY = {
   "endotoxin-limits": { component: Diagrams.EndotoxinLimits, title: "BET limits by route" },
   "sterility-test-timeline": { component: Diagrams.SterilityTestTimeline, title: "USP <71> sterility test" },
 
-  "niosh-groups": { component: Diagrams.NioshGroups, title: "NIOSH HD list — 3 groups" },
+  "niosh-groups": { component: Diagrams.NioshGroups, title: "NIOSH HD list (2024) — 2 tables" },
   "cpec-vs-pec": { component: Diagrams.CpecVsPec, title: "C-PEC vs standard PEC" },
   "deactivation-flow": { component: Diagrams.DeactivationFlow, title: "Deactivation → decontamination → disinfection" },
   "ppe-layering": { component: Diagrams.PpeLayering, title: "HD PPE layering" },

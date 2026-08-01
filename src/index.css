@@ -54,6 +54,18 @@
 
   /* Highlight (still useful for self-check answers) */
   --highlight: rgba(251, 191, 36, 0.32);
+
+  /* Typography — Apple system stack.
+     -apple-system / BlinkMacSystemFont resolve to San Francisco on Apple
+     platforms and automatically switch between the SF Pro Text and SF Pro
+     Display optical sizes. ui-serif resolves to New York, ui-monospace to
+     SF Mono. Non-Apple platforms fall through to their own system UI face. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue",
+               "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Helvetica Neue",
+               "Segoe UI Variable Display", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-serif: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .dark {
@@ -102,12 +114,12 @@ html, body, #root { min-height: 100vh; }
 body {
   margin: 0;
   color: var(--ink);
-  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-feature-settings: "ss01", "cv11", "cv05";
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  letter-spacing: -0.005em;
+  /* SF ships its own optical tracking — leave body text untracked. */
+  letter-spacing: normal;
 
   /* Ambient gradient mesh — softer than a flat bg */
   background:
@@ -132,13 +144,13 @@ body {
    Type scale
    ============================================================= */
 .font-display {
-  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
-  letter-spacing: -0.025em;
-  font-feature-settings: "ss01", "cv11";
+  font-family: var(--font-display);
+  /* Matches SF Pro Display's own tightening at headline sizes. */
+  letter-spacing: -0.021em;
 }
 .font-num {
-  font-feature-settings: "ss01", "tnum";
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
 }
 
 /* =============================================================
@@ -578,9 +590,9 @@ body {
   --ed-hl-3:  #f0c1c1;
 
   /* Type */
-  --ed-serif: "Source Serif 4", "Source Serif Pro", "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --ed-sans:  "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --ed-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ed-serif: var(--font-serif);
+  --ed-sans:  var(--font-display);
+  --ed-mono:  var(--font-mono);
 
   background: var(--paper);
   color: var(--ed-ink);

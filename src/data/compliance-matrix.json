@@ -7,7 +7,7 @@
       "USP General Chapter <800> Hazardous Drugs — Handling in Healthcare Settings (effective 2019-12-01)",
       "USP General Chapter <795> (2023 Revised) — referenced for nonsterile-to-sterile",
       "TJC Comprehensive Accreditation Manual — Medication Management (MM) and Environment of Care (EC) chapters",
-      "NIOSH HD List (current edition)"
+      "NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (supersedes the 2016 list)"
     ],
     "version": "1.0",
     "validationNote": "Verify TJC standard numbers against your facility's current edition; standards renumber between accreditation cycles."
@@ -27,7 +27,7 @@
         "TJC MM.04.01.01"
       ],
       "keyMetrics": [
-        { "label": "ISO 5 (PEC)", "value": "≤3,520 particles/m³ at ≥0.5 µm · ≤29 particles/m³ at ≥5 µm" },
+        { "label": "ISO 5 (PEC)", "value": "≤3,520 particles/m³ at ≥0.5 µm (ISO 14644-1:2015 sets no ≥5 µm limit at ISO 5)" },
         { "label": "ISO 7 (buffer)", "value": "≤352,000 particles/m³ at ≥0.5 µm" },
         { "label": "ISO 8 (anteroom)", "value": "≤3,520,000 particles/m³ at ≥0.5 µm" },
         { "label": "ISO 7 ACPH", "value": "≥30 total · ≥15 from HEPA-filtered supply" },
@@ -41,7 +41,7 @@
         {
           "id": "FAC-01",
           "objective": "ISO classification verified by current particle-count certification",
-          "criterion": "Certificate dated within 6 months on file; counts at ISO 5 ≤3,520/m³ at 0.5 µm and ≤29/m³ at 5 µm; ISO 7 ≤352,000/m³; ISO 8 ≤3,520,000/m³",
+          "criterion": "Certificate dated within 6 months on file; counts at ISO 5 ≤3,520/m³ at ≥0.5 µm; ISO 7 ≤352,000/m³; ISO 8 ≤3,520,000/m³ — all measured under dynamic operating conditions",
           "evidence": ["Certificate from qualified Certifying Organization (CO)", "Particle-count printout per zone"],
           "tjcFocus": "EC.02.05.01 EP 14"
         },
@@ -69,7 +69,7 @@
         {
           "id": "FAC-05",
           "objective": "HD facility separation and external venting",
-          "criterion": "C-PEC for HD compounding is BSC II Type B2 or CACI externally vented (no recirculation); HD storage in dedicated negative-pressure room or in negative C-SEC if low-volume; segregated from non-HD active pharmaceuticals",
+          "criterion": "C-PEC for HD compounding is a Class II BSC (A2 canopy-connected or B2 hard-ducted) or CACI, externally vented; HD storage in a dedicated externally vented negative-pressure room (≥12 ACPH) or in the negative C-SEC if low-volume; segregated from non-HD active pharmaceuticals",
           "evidence": ["Floor plan with pressure annotations", "Mechanical drawings showing exhaust path", "Storage segregation walkthrough"],
           "tjcFocus": "EC.02.02.01"
         }
@@ -90,21 +90,22 @@
       ],
       "keyMetrics": [
         { "label": "Garbing order", "value": "Outer items off → shoe covers → hair/beard cover → mask → 30-s wash → gown → alcohol hand-rub → sterile gloves LAST → sanitize gloves with sterile 70% IPA on entering PEC" },
-        { "label": "Initial qualification (Cat 1/2)", "value": "3 separate passing events: garbing observation + GFS + media fill" },
+        { "label": "Initial qualification (Cat 1/2)", "value": "Garbing competency demonstrated 3 separate times, each with a passing GFS · plus an initial media fill with its follow-up GFS" },
         { "label": "Initial qualification (Cat 3)", "value": "All Cat 1/2 + media fill under most stressful conditions + endotoxin/sterility expertise verification" },
         { "label": "GFS / media-fill (Cat 1/2)", "value": "Every 6 months" },
         { "label": "GFS / media-fill (Cat 3)", "value": "Every 3 months" },
-        { "label": "Garbing observation (Cat 1/2)", "value": "Every 12 months" },
-        { "label": "Garbing observation (Cat 3)", "value": "Every 6 months" },
-        { "label": "GFS action level", "value": "Initial: any growth = fail · Ongoing: >3 CFU per hand → action-level excursion" },
-        { "label": "Media-fill action", "value": "Any growth in any container after 14-day incubation at 20–25 °C and 30–35 °C = immediate suspension" },
+        { "label": "Garbing competency (Cat 1/2)", "value": "Every 12 months" },
+        { "label": "Garbing competency (Cat 3)", "value": "Every 6 months" },
+        { "label": "GFS thresholds", "value": "After garbing: 0 CFU total from BOTH hands · After media-fill test: ≤3 CFU total from BOTH hands" },
+        { "label": "GFS plate incubation", "value": "Neutralizer-containing agar · 30–35 °C ≥48 h, then 20–25 °C ≥5 days" },
+        { "label": "Media-fill action", "value": "Any growth in any container after 20–25 °C × 7 d then 30–35 °C × 7 d = immediate suspension" },
         { "label": "USP 800 training", "value": "Required for ALL HD handlers (pharmacy, nursing, receiving, transport) — refresh every 12 months" }
       ],
       "checkpoints": [
         {
           "id": "PER-01",
           "objective": "Each compounder's initial qualification packet is complete and immediately retrievable",
-          "criterion": "On file for every compounder: garbing observation + 3 separate passing GFS + 3 separate passing media fills + didactic record + PIC sign-off; retrievable by name within minutes",
+          "criterion": "On file for every compounder: 3 separate garbing competency evaluations each with a passing GFS (0 CFU) + initial media fill with its follow-up GFS (≤3 CFU) + didactic record + designated-person sign-off; retrievable by name within minutes",
           "evidence": ["Personnel competency binder / electronic records", "Pull a random name and produce within 5 minutes"],
           "tjcFocus": "HR.01.05.03 EP 1–4"
         },
@@ -125,7 +126,7 @@
         {
           "id": "PER-04",
           "objective": "GFS and media-fill action-level excursions are investigated and documented",
-          "criterion": "Any GFS >3 CFU/hand or media-fill growth triggers documented suspension, root-cause investigation, retraining, and 3 consecutive passing re-qualifications before resuming independent compounding",
+          "criterion": "Any GFS above its applicable threshold (0 CFU after garbing, >3 CFU after media fill — both totals across both hands) or any media-fill growth triggers documented suspension, root-cause investigation, retraining, and successful re-qualification before resuming independent compounding. USP does not fix the number of passing re-quals — the facility SOP must state it and practice must match",
           "evidence": ["CAPA log entries", "Re-qualification records"],
           "tjcFocus": "MM.05.01.07 EP 2 / LD.04.04.05"
         },
@@ -154,7 +155,7 @@
         { "label": "Sequence (CSP)", "value": "Clean → Disinfect → Apply Sporicidal · always cleanest → dirtiest, top → bottom" },
         { "label": "Sequence (HD)", "value": "Deactivate → Decontaminate → Clean → Disinfect · order is NOT interchangeable" },
         { "label": "Inside ISO 5 / ISO 7", "value": "Sterile 70% IPA only — non-sterile IPA is non-compliant" },
-        { "label": "PEC frequency", "value": "Start of shift · before each batch · every 30 min of continuous use · after contamination · end of shift" },
+        { "label": "PEC frequency", "value": "Full clean + disinfect daily on compounding days (start of shift) · before each batch · after contamination · end of shift. Separately: sterile 70% IPA re-applied to the work surface at least every 30 min during compounding" },
         { "label": "Sporicidal", "value": "Monthly minimum (Cat 1/2) · Weekly (Cat 3 and HD areas)" },
         { "label": "Buffer + anteroom daily", "value": "Floors · work surfaces · sinks · walls within 1 m of work surface · equipment exteriors" },
         { "label": "Buffer + anteroom monthly", "value": "Walls (full) · ceilings · doors · light fixtures · storage shelving" },
@@ -214,13 +215,13 @@
         "TJC MM.06.01.01"
       ],
       "keyMetrics": [
-        { "label": "NIOSH groups", "value": "Group 1 antineoplastics · Group 2 non-antineoplastics meeting NIOSH criteria · Group 3 reproductive-only" },
-        { "label": "C-PEC", "value": "BSC Class II Type B2 (100 % HEPA-exhausted to outside) OR CACI externally vented" },
+        { "label": "NIOSH list structure", "value": "2024 edition: Table 1 (manufacturer special handling info and/or NTP/IARC carcinogen) · Table 2 (all other drugs meeting NIOSH criteria) — superseded the 2016 Group 1/2/3 structure" },
+        { "label": "C-PEC", "value": "Externally vented negative-pressure ISO 5 device — Class II BSC (Type A2 canopy-connected or B2 hard-ducted at 100 % exhaust) OR CACI" },
         { "label": "C-SEC", "value": "ISO 7 with negative pressure −0.01 to −0.03 in WC · ≥30 ACPH · externally vented (no recirculation)" },
         { "label": "C-SCA alternative", "value": "Permitted for low-volume HD compounding · LIMITS all HD CSPs to maximum 12-hour BUD" },
         { "label": "CSTD compounding", "value": "RECOMMENDED in C-PEC where chemical/physical compatibility allows" },
         { "label": "CSTD administration", "value": "REQUIRED for antineoplastic HD administration when dosage form allows" },
-        { "label": "Compounding PPE", "value": "Two pairs chemo gloves (ASTM D6978) · chemo gown (ASTM F739 or equivalent) · two pairs shoe covers · hair, beard, mask · eye/face protection · ≥N95 (P100 for volatile HDs)" },
+        { "label": "Compounding PPE", "value": "Two pairs chemo gloves (ASTM D6978) · disposable gown with documented HD permeation resistance (ASTM F739 / F903 data) · two pairs shoe covers · hair, beard, mask · eye/face protection · ≥N95 (organic-vapour + P100 combination for volatile HDs)" },
         { "label": "Glove change", "value": "Every 30 minutes or sooner if torn / contaminated" },
         { "label": "Gown change", "value": "Every 2–3 hours or sooner if contaminated · single-use only" },
         { "label": "Spill kits", "value": "At every HD touchpoint — receiving, storage, prep, transport, administration" },
@@ -238,7 +239,7 @@
         {
           "id": "HD-02",
           "objective": "C-PEC externally vented and certified",
-          "criterion": "BSC II Type B2 or CACI externally vented (no recirculation); certification within 6 months; airflow alarm functional; HEPA pre-filter change-out documented per manufacturer",
+          "criterion": "Class II BSC (A2 canopy-connected or B2 hard-ducted) or CACI, externally vented; certification within 6 months; airflow alarm functional; HEPA pre-filter change-out documented per manufacturer",
           "evidence": ["Manufacturer specification sheet", "Most recent CO certification", "Airflow alarm test record"],
           "tjcFocus": "EC.02.05.01 / EC.02.02.01"
         },
@@ -281,10 +282,10 @@
         "TJC NPSG.03.04.01"
       ],
       "keyMetrics": [
-        { "label": "Immediate-use", "value": "≤4 h administration window from prep start (USP 797 2023 — extended from 1 h legacy) · single patient/single dose · ≤3 sterile components · ≤2 entries per container · no HDs" },
+        { "label": "Immediate-use", "value": "≤4 h administration window from prep start (USP 797 2023 — extended from 1 h legacy) · single patient/single dose · ≤3 different sterile products · ≤2 entries per container · HDs only per USP <800>, antineoplastics requiring full HD handling excluded" },
         { "label": "Category 1", "value": "ISO 5 PEC in unclassified SCA · 12 h CRT / 24 h refrigerated · no frozen" },
-        { "label": "Category 2", "value": "ISO 5 in ISO 7 + ISO 8 cleanroom · BUD per method × component status × storage × sterility test" },
-        { "label": "Category 3 (NEW 2023)", "value": "Cleanroom + enhanced controls · sterility + endotoxin + container-closure integrity + stability data · personnel q3 mo · max BUDs aqueous 60/90/120 d, nonaqueous 180/180" },
+        { "label": "Category 2", "value": "ISO 5 in ISO 7 + ISO 8 cleanroom · BUD per method × component status × storage × sterility test. No test: aseptic all-sterile 4/10/45 d · aseptic with ≥1 nonsterile component 1/4/45 d · terminally sterilized 14/28/45 d. Sterility tested: aseptic 30/45/60 d · terminally sterilized 45/60/90 d (RT/refrig/frozen)" },
+        { "label": "Category 3 (NEW 2023)", "value": "Cleanroom + enhanced controls · sterility + endotoxin + container-closure integrity + stability data (all mandatory) · personnel q3 mo · max BUDs aseptically processed 60/90/120 d, terminally sterilized 90/120/180 d" },
         { "label": "Label required", "value": "Patient ID · drug + amount · diluent + volume · route · storage · BUD (date AND time) · facility · lot · auxiliary labeling" },
         { "label": "Pharmacist quality release", "value": "Verifies labeling · identity · quantity · integrity · BUD · documentation BEFORE every dispense" },
         { "label": "Documentation retention", "value": "Minimum 3 years (state may require longer — apply more stringent standard)" }

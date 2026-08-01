@@ -77,7 +77,7 @@
         },
         {
           "heading": "The 0.22 µm filter",
-          "body": "The standard sterilizing-grade filter has a pore size of 0.22 µm (also specified as 0.2 µm by some manufacturers — functionally equivalent). This pore size is sufficient to retain all bacteria and fungi, whose minimum sizes are well above 0.22 µm. The smallest bacteria (Pseudomonas diminuta is the reference organism for filter validation) measures approximately 0.3 µm and is retained by a validated 0.22 µm filter. The filter is only effective when used at appropriate pressure differentials and appropriate flow rates — excessive pressure can deform filter membranes and allow passage of organisms. Filters must be used within their validated conditions and must be discarded if any integrity test failure occurs."
+          "body": "The standard sterilizing-grade filter has a pore size of 0.22 µm (also specified as 0.2 µm by some manufacturers — functionally equivalent). This pore size is sufficient to retain all bacteria and fungi, whose minimum sizes are well above 0.22 µm. The reference organism for sterilizing-filter validation is Brevundimonas diminuta (still widely referenced by its former name, Pseudomonas diminuta), which measures approximately 0.3 µm and is retained by a validated 0.22 µm filter. The filter is only effective when used at appropriate pressure differentials and appropriate flow rates — excessive pressure can deform filter membranes and allow passage of organisms. Filters must be used within their validated conditions and must be discarded if any integrity test failure occurs."
         },
         {
           "heading": "What filtration does NOT remove",
@@ -91,7 +91,7 @@
       "keyTerms": [
         { "term": "Sterilizing-grade filter", "definition": "A 0.22 µm (or 0.2 µm) membrane filter validated to retain all bacteria and fungi — does not remove endotoxins, viruses, or prions." },
         { "term": "Bubble point test", "definition": "Filter integrity test performed after filtration — identifies membrane defects that would compromise sterility assurance; a failed bubble point requires the batch to be re-filtered." },
-        { "term": "Pseudomonas diminuta", "definition": "The reference organism (smallest gram-negative rod) used to validate sterilizing-grade 0.22 µm filters — retained by an intact 0.22 µm membrane." }
+        { "term": "Brevundimonas diminuta", "definition": "The reference organism (formerly Pseudomonas diminuta) used to validate sterilizing-grade 0.22 µm filters — approximately 0.3 µm, retained by an intact membrane." }
       ],
       "clinicalExample": {
         "scenario": "Your pharmacy filters a batch of 5-fluorouracil solution through a 0.22 µm filter. The post-filtration bubble point test shows a result 15% below the expected minimum for that filter type.",
@@ -100,9 +100,9 @@
       },
       "selfCheck": [
         {
-          "question": "A pharmacist filters a solution through a validated 0.22 µm filter. Can she assign a BUD based on sterility testing without also performing bacterial endotoxin testing?",
-          "answer": "No — filtration provides sterility but does not remove endotoxins; BET is required independently; the preparation may be sterile but pyrogenic without passing BET",
-          "explanation": "Sterility and pyrogenicity are independent quality attributes. Both must be confirmed independently — a preparation is not acceptable for injection unless it meets both requirements."
+          "question": "A pharmacist sterilizes a solution containing a nonsterile API by filtering it through a validated 0.22 µm filter, then passes sterility testing. Is endotoxin testing still needed?",
+          "answer": "Yes — filtration provides sterility but does not remove endotoxins, and USP 797 requires BET for CSPs prepared from nonsterile starting components",
+          "explanation": "Sterility and pyrogenicity are independent quality attributes, and a passing sterility test says nothing about endotoxin content. A nonsterile API is exactly the situation where endotoxin can be carried into the preparation, which is why the chapter ties the BET requirement to nonsterile starting components (and to all Category 3 CSPs) rather than to the sterilization method used."
         },
         {
           "question": "Why is the filter integrity test performed AFTER filtration rather than before?",
@@ -134,13 +134,13 @@
         },
         {
           "heading": "BET in compounding practice",
-          "body": "For Category 2 CSPs that require sterility testing to achieve extended BUDs, BET is also required for all aqueous parenteral preparations. In practice, many compounding pharmacies outsource BET to certified analytical testing laboratories rather than performing it in-house, as the equipment and validated testing protocols require significant investment. The pharmacy retains the chain of custody documentation and the laboratory certificates of analysis as part of the batch CR. BET results must be received and confirmed as passing before the extended BUD can be assigned — a batch cannot be labeled with a Category 2 BUD if BET is still pending."
+          "body": "USP 797 (2023) requires bacterial endotoxin testing for all Category 3 CSPs, and for any Category 2 or 3 CSP prepared from one or more nonsterile starting components — the situations where endotoxin can plausibly be introduced. It is not a blanket requirement for every aqueous CSP made from sterile commercial products. In practice, many compounding pharmacies outsource BET to certified analytical testing laboratories rather than performing it in-house, as the equipment and validated testing protocols require significant investment. The pharmacy retains the chain of custody documentation and the laboratory certificates of analysis as part of the batch CR. BET results must be received and confirmed as passing before the extended BUD can be assigned — a batch cannot be labeled with a Category 2 BUD if BET is still pending."
         }
       ],
       "keyTerms": [
         { "term": "Endotoxin", "definition": "Lipopolysaccharide (LPS) from gram-negative bacterial outer membranes — heat-stable, not removed by filtration, causes fever and hemodynamic compromise intravascularly even without viable organisms." },
         { "term": "LAL test", "definition": "Limulus Amebocyte Lysate test — the standard BET method using horseshoe crab blood protein that clots in the presence of endotoxin; available as gel-clot, turbidimetric, and chromogenic formats." },
-        { "term": "Endotoxin Unit (EU)", "definition": "The unit of endotoxin biological activity — defined relative to an international reference standard; IV limit is 5 EU/kg/hr; intrathecal limit is 0.2 EU/kg/hr." },
+        { "term": "Endotoxin Unit (EU)", "definition": "The unit of endotoxin biological activity, defined relative to an international reference standard. USP <85> sets the threshold pyrogenic dose K at 5.0 EU/kg/hr for parenteral routes and 0.2 EU/kg/hr for intrathecal; the per-product limit is calculated as K ÷ M, where M is the maximum dose per kg per hour." },
         { "term": "Pyrogen", "definition": "Any substance that causes fever when administered parenterally — endotoxins are the most clinically important pyrogens in pharmaceutical compounding." }
       ],
       "clinicalExample": {
@@ -155,9 +155,9 @@
           "explanation": "The CNS has far less capacity to clear endotoxins than the systemic circulation. Even small amounts of endotoxin in the intrathecal space cause severe inflammatory reactions. The 0.2 EU/kg/hr limit reflects this pharmacological reality."
         },
         {
-          "question": "Can you substitute a sterility test result for a bacterial endotoxin test when assigning a Category 2 BUD to an aqueous IV preparation?",
-          "answer": "No — sterility testing and BET are independent requirements; a passing sterility test does not demonstrate the absence of endotoxins, and both must be performed and passed",
-          "explanation": "Sterility testing confirms no viable organisms grow from the sample. BET confirms endotoxin content is below the applicable limit. These are orthogonal quality attributes — passing one says nothing about the other."
+          "question": "A Category 3 batch passes sterility testing. Can that result stand in for the bacterial endotoxin test?",
+          "answer": "No — sterility testing and BET are independent requirements, and USP 797 mandates both for every Category 3 CSP",
+          "explanation": "Sterility testing confirms no viable organisms grow from the sample. BET confirms endotoxin content is below the applicable limit. These are orthogonal quality attributes — passing one says nothing about the other. Category 3 requires sterility testing, endotoxin testing, container-closure integrity testing, and stability data, all of them, before the extended BUD can be assigned."
         }
       ]
     },
@@ -167,7 +167,7 @@
       "objectives": [
         "Describe the two methods of sterility testing and state the required incubation conditions",
         "Explain how a positive sterility test result is handled",
-        "State which CSP categories benefit from sterility testing in terms of BUD extension"
+        "State which CSP categories benefit from sterility testing, and by how much, in terms of BUD extension"
       ],
       "sections": [
         {
@@ -187,8 +187,8 @@
           "body": "A positive sterility test result means the batch is presumed non-sterile and must not be dispensed. The positive result initiates: (1) immediate quarantine of all remaining units from the batch; (2) investigation — is the positive result a true positive (actual contamination) or a false positive (contamination of the test procedure itself)? A false positive is demonstrated by invaliding the test per USP <71> criteria and retesting; (3) if the positive is confirmed as true, the batch is destroyed and a full investigation and CAPA is initiated; (4) any units of the batch already dispensed must be recalled and prescribers and patients notified."
         },
         {
-          "heading": "BUD extension — Category 2 only",
-          "body": "Passing sterility testing extends the BUD for Category 2 CSPs only — not Category 1. This is the clinical lever that matters for batch-compounding programs: without sterility testing, Category 2 aqueous CSPs are limited to 45 days at room temperature/60 days refrigerated; with a passing sterility test, these limits extend to 90 days/120 days. For high-volume OPAT preparations (vancomycin, cefepime, ceftriaxone home infusion batches), this difference has major operational implications. Category 1 CSPs prepared in an SCA do not benefit from sterility testing — even if tested and passed, they cannot exceed 12 hours at room temperature."
+          "heading": "BUD extension — Category 2 and 3, never Category 1",
+          "body": "Passing sterility testing extends the BUD for Category 2 CSPs, and is a mandatory precondition for Category 3. It does nothing for Category 1. The size of that extension depends on how the batch was prepared, and the numbers are larger than most people expect. For an aseptically processed Category 2 batch made entirely from sterile starting components, no sterility testing means 4 days at controlled room temperature, 10 days refrigerated, 45 days frozen; a passing sterility test moves that to 30 days, 45 days, and 60 days. For a terminally sterilized Category 2 batch, no sterility testing means 14/28/45 days, and a passing test moves it to 45/60/90 days. Category 3, which requires sterility testing along with endotoxin testing, container-closure integrity testing, and stability data, reaches 60/90/120 days aseptically processed and 90/120/180 days terminally sterilized. For high-volume OPAT preparations (vancomycin, cefepime, ceftriaxone home infusion batches), moving from a 4-day to a 30-day room-temperature BUD is the difference between compounding twice a week and compounding monthly. Category 1 CSPs prepared in an SCA do not benefit at all — even if tested and passed, they cannot exceed 12 hours at room temperature, because the limit reflects the uncontrolled background environment rather than the tested sterility of the batch."
         }
       ],
       "keyTerms": [
@@ -199,9 +199,9 @@
         { "term": "Invalid test", "definition": "A sterility test result that is considered unreliable due to a procedural error or contamination of the test system — requires repeat testing; does not release the batch." }
       ],
       "clinicalExample": {
-        "scenario": "Your pharmacy batches vancomycin 1.25 g/250 mL bags and wants to assign a 90-day refrigerated BUD. You submit a sample of the batch for sterility testing. On day 7, one SCD tube shows faint turbidity. What happens next?",
+        "scenario": "Your pharmacy aseptically batches vancomycin 1.25 g/250 mL bags from sterile starting components and wants to assign the 45-day refrigerated BUD that a passing sterility test would allow. You submit a sample of the batch for sterility testing. On day 7, one SCD tube shows faint turbidity. What happens next?",
         "analysis": "This is a presumptive positive sterility test result. The batch must be immediately quarantined. The positive is investigated — is this a true positive or a false positive due to contamination of the test environment? If the laboratory can demonstrate that the testing conditions were compromised (e.g., a positive growth promotion test in the negative control), the test may be invalidated and repeated. If no invalidation criterion is met, the positive is confirmed and the batch is not released. The batch is destroyed, and a CAPA is initiated examining the compounding environment, personnel technique, and sterilization process for that batch.",
-        "takeaway": "A positive sterility test result at any time point requires immediate batch quarantine. The 90-day BUD cannot be assigned to a batch with an unresolved positive sterility test — ever."
+        "takeaway": "A positive sterility test result at any time point requires immediate batch quarantine. An extended BUD cannot be assigned to a batch with an unresolved positive sterility test — ever. Without a passing test this batch would fall back to the 10-day refrigerated limit, and with a confirmed positive it is not releasable at all."
       },
       "selfCheck": [
         {
@@ -212,7 +212,7 @@
         {
           "question": "A Category 1 CSP prepared in an SCA passes a sterility test. Can the BUD now be extended beyond 12 hours at room temperature?",
           "answer": "No — sterility testing does not extend BUD for Category 1 CSPs; the 12h/24h limits are determined by the SCA environment, not by sterility testing results",
-          "explanation": "BUD extension from sterility testing is a benefit available to Category 2 CSPs only. The Category 1 BUD limits are a function of the SCA environment's lower cleanliness level — a passing sterility test does not change the environmental classification."
+          "explanation": "BUD extension from sterility testing is available to Category 2, and testing is a prerequisite for Category 3 — but Category 1 gains nothing. The Category 1 limits are a function of the uncontrolled background environment, not of the batch's tested sterility, and a passing test does not change the environmental classification."
         },
         {
           "question": "How long must sterility testing incubation continue before a negative result can be declared?",

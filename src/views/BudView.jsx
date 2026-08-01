@@ -34,9 +34,18 @@ function BudCell({ label, value, accent }) {
   );
 }
 
+// A category either carries a single BUD triple (roomTemp/refrigerated/frozen)
+// or a set of labelled rows — one per preparation method, which is how the
+// USP 797 (2023) Category 2 and 3 tables are actually structured.
+function budRows(bud) {
+  if (!bud) return [];
+  if (bud.roomTemp) return [{ label: null, ...bud }];
+  return Object.values(bud).filter((r) => r && r.roomTemp);
+}
+
 function CategoryTile({ cat, idx, span }) {
   const c = tagFor(cat);
-  const isCompound = cat.bud && (cat.bud.aqueous || cat.bud.nonaqueous);
+  const rows = budRows(cat.bud);
 
   return (
     <article
@@ -99,46 +108,23 @@ function CategoryTile({ cat, idx, span }) {
       )}
 
       <div className="mt-5 space-y-4">
-        {isCompound ? (
-          <>
-            {cat.bud.aqueous && (
-              <div>
-                <div
-                  className="text-[10px] font-bold tracking-widest uppercase mb-2"
-                  style={{ color: c.accent }}
-                >
-                  Aqueous
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <BudCell label="Room temp" value={cat.bud.aqueous.roomTemp} />
-                  <BudCell label="Refrigerated" value={cat.bud.aqueous.refrigerated} />
-                  <BudCell label="Frozen" value={cat.bud.aqueous.frozen} />
-                </div>
+        {rows.map((row, i) => (
+          <div key={i}>
+            {row.label && (
+              <div
+                className="text-[10px] font-bold tracking-widest uppercase mb-2"
+                style={{ color: c.accent }}
+              >
+                {row.label}
               </div>
             )}
-            {cat.bud.nonaqueous && (
-              <div>
-                <div
-                  className="text-[10px] font-bold tracking-widest uppercase mb-2"
-                  style={{ color: c.accent }}
-                >
-                  Non-aqueous
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <BudCell label="Room temp" value={cat.bud.nonaqueous.roomTemp} />
-                  <BudCell label="Refrigerated" value={cat.bud.nonaqueous.refrigerated} />
-                  <BudCell label="Frozen" value={cat.bud.nonaqueous.frozen} />
-                </div>
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="grid grid-cols-3 gap-2">
-            <BudCell label="Room temp" value={cat.bud.roomTemp} />
-            <BudCell label="Refrigerated" value={cat.bud.refrigerated} />
-            <BudCell label="Frozen" value={cat.bud.frozen} />
+            <div className="grid grid-cols-3 gap-2">
+              <BudCell label="Room temp" value={row.roomTemp} />
+              <BudCell label="Refrigerated" value={row.refrigerated} />
+              <BudCell label="Frozen" value={row.frozen} />
+            </div>
           </div>
-        )}
+        ))}
       </div>
 
       {cat.note && (

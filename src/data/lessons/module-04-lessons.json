@@ -8,7 +8,7 @@
       "objectives": [
         "Distinguish between viable and non-viable environmental monitoring and state the purpose of each",
         "Describe the types of viable sampling methods and where each is used",
-        "State the minimum sampling frequency for each ISO classification under USP 797 (2023)"
+        "State the minimum viable air and surface sampling frequencies under USP 797 (2023) and how they differ by CSP category"
       ],
       "sections": [
         {
@@ -25,7 +25,7 @@
         },
         {
           "heading": "Sampling frequency under USP 797 (2023)",
-          "body": "USP 797 (2023) requires viable EM sampling at minimum monthly for ISO 5 (PEC) and ISO 7 (buffer room) areas. ISO 8 anteroom requires sampling at minimum quarterly. Sampling should occur during active compounding to capture the worst-case contamination conditions — sampling an empty cleanroom during off hours systematically underestimates bioburden and does not represent actual risk. Additionally, sampling events must be conducted when personnel are actively present, since personnel are the primary source of microbial contamination in classified environments."
+          "body": "The frequency is driven by sample type and CSP category, not by ISO class — this trips up a lot of programs that assume 'monthly everything.' For facilities compounding Category 1 and Category 2 CSPs: viable AIR sampling (settle plates or active air) in all classified areas at least every 6 months, and SURFACE sampling of all classified areas and of pass-through chambers connecting to them at least monthly. For any facility compounding Category 3 CSPs the cadence tightens sharply: viable air sampling within 30 days before Category 3 compounding begins and at least monthly thereafter, with surface sampling weekly. Non-viable particle counting sits on its own schedule — it is performed as part of the every-6-month facility recertification. Whatever the interval, sampling must occur under dynamic operating conditions, during active compounding with personnel present. Sampling an empty, freshly cleaned cleanroom during off hours systematically underestimates bioburden and tells you nothing about actual patient risk."
         },
         {
           "heading": "Alert and action levels",
@@ -42,7 +42,7 @@
         { "term": "Alert level", "definition": "A lower CFU threshold signaling a potential trend — triggers enhanced monitoring and investigation but does not mandate operational halt." }
       ],
       "clinicalExample": {
-        "scenario": "Monthly EM results for the past 3 months show 0 CFU on ISO 7 settle plates in January, 1 CFU in February, and 3 CFU in March. None of these values individually exceed your pharmacy's written action level of 5 CFU.",
+        "scenario": "Your pharmacy samples ISO 7 air monthly as internal policy, above the 6-month minimum. Settle plate results show 0 CFU in January, 1 CFU in February, and 3 CFU in March. None of these values individually exceed your pharmacy's written action level of 5 CFU.",
         "analysis": "Even though no individual result exceeds the action level, the upward trend (0 → 1 → 3 CFU over 3 months) is a signal that should trigger investigation before an action-level excursion occurs. A well-designed EM program includes trend analysis as a separate review step from single-point action level assessment. The trend analysis should prompt: reviewing cleaning records for the past 3 months, reviewing personnel changes in the cleanroom, checking HVAC maintenance logs, and increasing sampling frequency to monthly active air sampling until the trend reverses.",
         "takeaway": "Trend analysis is as important as single-result threshold monitoring. An EM program that only reacts to action-level excursions misses the early warning signals that precede them."
       },
@@ -53,9 +53,9 @@
           "explanation": "An empty, cleaned room will almost always show low or zero CFU. This does not represent the contamination risk during actual operations. Sampling during active use gives you the data that reflects real patient risk."
         },
         {
-          "question": "What is the minimum viable EM sampling frequency for an ISO 5 PEC under USP 797 (2023)?",
-          "answer": "Monthly",
-          "explanation": "Both ISO 5 (PEC) and ISO 7 (buffer room) require monthly viable sampling at minimum. ISO 8 anteroom requires quarterly sampling at minimum."
+          "question": "A pharmacy compounds Category 1 and Category 2 CSPs. What are the minimum viable EM frequencies for the ISO 5 PEC?",
+          "answer": "Viable air sampling at least every 6 months; surface sampling at least monthly",
+          "explanation": "USP 797 (2023) sets the frequency by sample type, not ISO class. Air and surface sampling are on different clocks — 6-monthly and monthly respectively for Category 1 and 2. A facility that also compounds Category 3 moves to monthly air sampling and weekly surface sampling. Many pharmacies sample air monthly anyway as good practice, which is fine — but know which part is the requirement and which part is your own policy."
         },
         {
           "question": "A settle plate in the ISO 5 PEC shows 2 CFU after a compounding session. The action level is 3 CFU. What is the required response?",
@@ -91,7 +91,7 @@
         },
         {
           "heading": "GFS excursion — personnel-level response",
-          "body": "A GFS action-level excursion by a specific compounder triggers a personnel-level investigation rather than a facility investigation. The likely cause is a garbing technique error — inadequate hand washing, improper glove donning, contaminating the glove exterior during gowning, or failure to re-sanitize after breaks. The response includes: suspending that individual from independent compounding, reviewing their garbing technique via direct observation, retraining on hand hygiene and garbing sequence, and requiring them to complete a re-qualification sequence (3 passing GFS). The goal is not punitive — it is to identify and correct the specific technique error before that individual's next patient-facing compounding event."
+          "body": "A GFS action-level excursion by a specific compounder triggers a personnel-level investigation rather than a facility investigation. The likely cause is a garbing technique error — inadequate hand washing, improper glove donning, contaminating the glove exterior during gowning, or failure to re-sanitize after breaks. The response includes: suspending that individual from independent compounding, reviewing their garbing technique via direct observation, retraining on hand hygiene and garbing sequence, and requiring them to successfully re-pass the competency evaluation before resuming. USP 797 does not fix the number of passing re-evaluations required, so your SOP must state it — many programs mirror the 3-evaluation initial requirement. The goal is not punitive — it is to identify and correct the specific technique error before that individual's next patient-facing compounding event."
         }
       ],
       "keyTerms": [

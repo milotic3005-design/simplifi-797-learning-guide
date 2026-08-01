@@ -29,7 +29,7 @@
         },
         {
           "heading": "Sporicidal agents — when and why",
-          "body": "Standard disinfectants like IPA have no significant activity against bacterial spores (Bacillus and Clostridium species produce highly resistant dormant spore forms). Sporicide agents — sodium hypochlorite (bleach), peracetic acid, vaporized hydrogen peroxide (VHP) — are required to address spore-forming organisms that could establish in the cleanroom environment. USP 797 (2023) requires sporicidal agent application at minimum monthly for all ISO-classified areas. The sporicidal agent rotation schedule must be documented. Using the same disinfectant agent repeatedly without rotation can allow surviving organisms with reduced susceptibility to establish — agent rotation prevents this. The sporicidal program is typically a distinct, scheduled cleaning event separate from routine daily cleaning."
+          "body": "Standard disinfectants like IPA have no significant activity against bacterial spores (Bacillus and Clostridium species produce highly resistant dormant spore forms). Sporicide agents — sodium hypochlorite (bleach), peracetic acid, vaporized hydrogen peroxide (VHP) — are required to address spore-forming organisms that could establish in the cleanroom environment. USP 797 (2023) requires sporicidal agent application at minimum monthly in classified areas for facilities compounding Category 1 and Category 2 CSPs, and at least weekly for Category 3. The sporicidal agent rotation schedule must be documented. Using the same disinfectant agent repeatedly without rotation can allow surviving organisms with reduced susceptibility to establish — agent rotation prevents this. The sporicidal program is typically a distinct, scheduled cleaning event separate from routine daily cleaning."
         }
       ],
       "keyTerms": [
@@ -37,7 +37,7 @@
         { "term": "Disinfection", "definition": "Application of a chemical agent to destroy or inactivate microorganisms on a pre-cleaned surface — does not eliminate spores without a sporicidal agent." },
         { "term": "Dwell time", "definition": "The minimum time a disinfectant must remain wet on a surface to achieve validated microbicidal activity — varies by agent; the most commonly violated disinfection requirement." },
         { "term": "Sterile IPA", "definition": "Sterile 70% isopropyl alcohol — the required disinfectant for use inside ISO 5 and ISO 7 classified areas; non-sterile IPA is prohibited in these areas." },
-        { "term": "Sporicidal agent", "definition": "A chemical agent capable of killing bacterial spores — sodium hypochlorite, peracetic acid, VHP; required monthly at minimum in ISO-classified areas." },
+        { "term": "Sporicidal agent", "definition": "A chemical agent capable of killing bacterial spores — sodium hypochlorite, peracetic acid, VHP; required at least monthly in classified areas for Category 1 and 2, at least weekly for Category 3." },
         { "term": "Agent rotation", "definition": "The practice of alternating between different disinfectant agents to prevent selection of resistant organisms — documented and scheduled as part of the cleaning program." }
       ],
       "clinicalExample": {
@@ -58,8 +58,8 @@
         },
         {
           "question": "Your pharmacy has used only sterile 70% IPA for all routine cleaning for 6 months. What additional agent is now required?",
-          "answer": "A sporicidal agent — required at minimum monthly for all ISO-classified areas; IPA has no significant sporicidal activity",
-          "explanation": "Six months of IPA-only cleaning means no spore-killing has occurred in the classified environment. Spore-forming organisms (Bacillus species) that enter via air, personnel, or supplies would not be eliminated. Monthly sporicidal agent application is mandatory under USP 797 (2023)."
+          "answer": "A sporicidal agent — required at least monthly in classified areas (weekly if you compound Category 3); IPA has no significant sporicidal activity",
+          "explanation": "Six months of IPA-only cleaning means no spore-killing has occurred in the classified environment. Spore-forming organisms (Bacillus species) that enter via air, personnel, or supplies would not be eliminated. Sporicidal application on at least a monthly cycle is mandatory under USP 797 (2023)."
         }
       ]
     },
@@ -74,7 +74,7 @@
       "sections": [
         {
           "heading": "PEC cleaning frequency",
-          "body": "The PEC must be cleaned and disinfected: at the beginning of each production shift (before any compounding begins); after any spill or suspected contamination event; when moving from non-hazardous to hazardous drug preparation (additional decontamination required); after approximately every 30 minutes of continuous compounding (per USP 797 guidance for active compounding sessions); and at the end of each production shift. The beginning-of-shift cleaning event is non-negotiable — the PEC may have been idle overnight or over a weekend, during which time particles and microorganisms from HVAC air can settle on surfaces. Compounding without a beginning-of-shift clean is compounding in an environment of unknown cleanliness."
+          "body": "USP 797 (2023) separates two things that are easy to conflate. A full clean-and-disinfect of the PEC is required daily on days when compounding occurs — in practice at the start of the production shift — plus before each batch, after any spill or suspected contamination event, when moving from non-hazardous to hazardous drug preparation (additional decontamination required), and at the end of the shift. Separately, sterile 70% IPA must be applied to the work surface (including any removable trays) immediately before compounding begins and then at least every 30 minutes throughout the compounding session. That 30-minute item is an IPA re-application, not a repeat of the full cleaning cycle. The start-of-shift clean is non-negotiable — the PEC may have been idle overnight or over a weekend, during which time particles and microorganisms can settle on surfaces. Compounding without it is compounding in an environment of unknown cleanliness."
         },
         {
           "heading": "LAF workbench cleaning technique",
@@ -102,9 +102,9 @@
       },
       "selfCheck": [
         {
-          "question": "At what minimum frequency must the PEC be cleaned during an active compounding session?",
-          "answer": "Approximately every 30 minutes of continuous compounding, plus at the beginning and end of each shift",
-          "explanation": "Ongoing compounding activity generates particles from personnel proximity, manipulations, and normal hood operation. Periodic cleaning during active use maintains the ISO 5 environment and prevents progressive accumulation of drug residue and particulates on the work surface."
+          "question": "During an active compounding session, what must happen to the PEC work surface at least every 30 minutes?",
+          "answer": "Sterile 70% IPA must be re-applied to the work surface and removable trays — this is a re-application, not a repeat of the full daily clean-and-disinfect",
+          "explanation": "Ongoing compounding activity generates particles from personnel proximity, manipulations, and normal hood operation. The every-30-minute sterile IPA application maintains the ISO 5 work surface between the daily full cleaning events. Knowing which requirement is which matters when writing your SOP: describing the 30-minute step as a full clean sets a standard your staff cannot realistically meet and your surveyor will hold you to."
         },
         {
           "question": "A pharmacist technician finishes cleaning the LAF hood at 7:55 AM. Compounding begins at 8:00 AM. At 8:30 AM, a vial of cefepime breaks on the work surface during preparation. What must happen before compounding resumes?",

@@ -27,7 +27,7 @@
       "mustKnow": [
         "MFR (template) vs CR (batch record) — both required; each has specific required elements that must be verified before CSP release",
         "Quality release requires pharmacist verification of labeling, identity, quantity, integrity, and BUD before dispensing every CSP",
-        "SOPs must cover all critical operations and be reviewed at minimum every 2 years per USP 797 (2023)",
+        "SOPs must cover all critical operations and be reviewed — with the review documented — at least every 12 months per USP 797 (2023)",
         "2012 NECC fungal meningitis outbreak (64 deaths) → Drug Quality and Security Act 2013 → current regulatory framework"
       ],
       "keyConcepts": [
@@ -67,7 +67,7 @@
       ],
       "mustKnow": [
         "PEC type determines HD suitability — positive-pressure LAF is NEVER appropriate for hazardous drug compounding; must use BSC or CACI",
-        "SEC design determines your max achievable BUD: SCA = Category 1 only (12h/24h), ISO 7 cleanroom suite = Category 2 eligible (45+ days)",
+        "SEC design determines your max achievable BUD: SCA = Category 1 only (12h/24h); an ISO 7 cleanroom suite is the prerequisite for Category 2 and 3",
         "ISO 7 buffer room: ≥30 ACPH total with ≥15 ACPH from HEPA; maintained at positive pressure relative to anteroom",
         "PEC and SEC must be certified every 6 months by a qualified Certifying Organization (CO) — airflow velocity, HEPA integrity, particle counts"
       ],
@@ -78,7 +78,7 @@
         },
         {
           "term": "SEC configurations",
-          "definition": "ISO 7 buffer room + ISO 8 anteroom = full cleanroom suite (Category 2 eligible) vs SCA = ISO 5 PEC in non-classified room (Category 1 only)"
+          "definition": "ISO 7 buffer room + ISO 8 anteroom = full cleanroom suite (Category 2 and 3 eligible) vs SCA = ISO 5 PEC in non-classified room (Category 1 only)"
         },
         {
           "term": "SCA limitation",
@@ -106,23 +106,23 @@
         { "id": "3-1", "title": "Personnel Competency Testing in Aseptic Manipulation" }
       ],
       "mustKnow": [
-        "Initial qualification requires 3 separate satisfactory passes for both GFS and media fill before any independent compounding is permitted",
-        "GFS action level: ≤1 CFU per gloved hand at ISO 5 — any growth above this triggers investigation, retraining, and re-qualification",
-        "Media fill failure = immediate suspension from independent compounding; 3 consecutive passing re-qualifications required to return",
-        "Ongoing competency: every 6 months for all compounders — both GFS and media fill; triggered earlier by any technique failure or EM excursion"
+        "Initial garbing competency requires 3 separate successful evaluations, each with a passing gloved fingertip sample, before any independent compounding is permitted",
+        "GFS thresholds: 0 CFU (total, both hands) after garbing for initial competency; ≤3 CFU (total, both hands) for the GFS taken after a media-fill test",
+        "Media fill failure = immediate suspension from independent compounding pending documented investigation, retraining, and successful re-qualification",
+        "Ongoing competency: GFS + media fill every 6 months (Cat 1/2) or every 3 months (Cat 3); garbing competency re-evaluated every 12 months (Cat 1/2) or 6 months (Cat 3)"
       ],
       "keyConcepts": [
         {
           "term": "Gloved fingertip sampling (GFS)",
-          "definition": "Both hands, all 5 fingertips + thumbs imprinted on TSA contact plates immediately after final garbing step — tests garbing quality and hand hygiene technique"
+          "definition": "Both hands, all fingertips and thumbs imprinted on neutralizer-containing agar plates immediately after the final garbing step — tests garbing quality and hand hygiene technique. Plates incubate at 30–35 °C for ≥48 h, then 20–25 °C for ≥5 more days"
         },
         {
           "term": "Media fill / process simulation test",
-          "definition": "Fills simulated doses using soybean-casein digest (SCD) broth under actual compounding conditions; incubated 14 days at two temperature ranges (20–25°C and 30–35°C)"
+          "definition": "Fills simulated doses using soybean-casein digest (SCD) broth under actual compounding conditions; incubated 20–25 °C for 7 days, then 30–35 °C for 7 days (14 days total)"
         },
         {
           "term": "Initial vs ongoing qualification",
-          "definition": "3 passes required to establish initial qualification; then every 6 months regardless of role — any growth = failure, any gap in documentation = unqualified"
+          "definition": "3 successful garbing competency evaluations (each with a passing GFS) plus an initial media fill establish qualification; then GFS + media fill every 6 months (3 months for Cat 3) — any growth = failure, any gap in documentation = unqualified"
         },
         {
           "term": "Garbing observation",
@@ -133,7 +133,7 @@
           "definition": "All qualification records (dates, results, pass/fail, remediation, sign-offs) must be maintained, organized, and immediately retrievable on request"
         }
       ],
-      "clinicalConnection": "As the supervising pharmacist, you are accountable for every compounder's qualification status. Before allowing a technician to compound independently, verify documented initial qualification exists (3 passes, all signed). Accreditation surveyors will ask for these records by individual name. A gap in any record = immediate finding. Build a living tracker and audit it quarterly."
+      "clinicalConnection": "As the supervising pharmacist, you are accountable for every compounder's qualification status. Before allowing a technician to compound independently, verify the full initial packet exists and is signed: three garbing competency evaluations each with a passing gloved fingertip sample, and an initial media fill with its own follow-up sample. Accreditation surveyors will ask for these records by individual name. A gap in any record = immediate finding. Build a living tracker and audit it quarterly."
     },
     {
       "id": 4,
@@ -149,7 +149,7 @@
       "mustKnow": [
         "Action level excursion = immediate cessation of compounding, root cause investigation, CAPA, documentation, and re-sampling — in that order",
         "Alert level = signal requiring investigation and increased monitoring frequency — does not automatically halt operations",
-        "USP 797 (2023) viable EM sampling frequency: monthly for ISO 5 and ISO 7; quarterly minimum for ISO 8 anteroom",
+        "USP 797 (2023) viable EM frequency splits by sample type: viable AIR sampling at least every 6 months (Cat 1/2) or monthly (Cat 3); SURFACE sampling monthly in all classified areas (Cat 1/2) or weekly (Cat 3)",
         "Common EM excursion sources: garbing failures, poor aseptic technique, HVAC issues, inadequate cleaning, excessive traffic in classified areas"
       ],
       "keyConcepts": [
@@ -191,8 +191,8 @@
       "mustKnow": [
         "Cleaning must always precede disinfection — organic debris neutralizes disinfectant activity; skipping or reversing this order is a critical compliance failure",
         "Sterile 70% IPA (not standard unsterilized IPA) is required inside ISO 5 and ISO 7 classified areas — the word 'sterile' is load-bearing",
-        "Sporicidal agent required at minimum monthly for all ISO-classified areas per USP 797 (2023); must be documented and rotated to prevent resistance",
-        "PEC cleaning: at beginning of each production shift, after any potential contamination event, after every ~30 min of continuous use, and at end of shift"
+        "Sporicidal agent required at minimum monthly for classified areas (weekly for Category 3) per USP 797 (2023); must be documented and rotated",
+        "PEC: cleaned and disinfected daily on days compounding occurs, plus before each batch, after spills or suspected contamination, and at end of shift — with sterile 70% IPA reapplied to the work surface at least every 30 minutes during compounding"
       ],
       "keyConcepts": [
         {
@@ -257,7 +257,7 @@
         },
         {
           "term": "Quality management framework",
-          "definition": "Sterility assurance level (SAL) targets — Category 1 SAL 10⁻³, Category 2 SAL 10⁻⁶; includes error reporting, near-miss capture, and corrective action loops"
+          "definition": "Documented program covering SOPs, personnel qualification, EM, equipment, supplier qualification, error and near-miss reporting, and CAPA loops — reviewed formally at least annually"
         }
       ],
       "clinicalConnection": "As the final quality gate before dispensing, you must recognize aseptic technique breaks during technician observation in real time. Shadowing is subtle and often unconscious — technicians frequently shadow without awareness. Train your eye to watch the critical sites continuously, not the compounding action. That shift in focus is the difference between catching a break and missing one."
@@ -278,7 +278,7 @@
       "mustKnow": [
         "0.22 µm filtration removes bacteria but NOT endotoxins — filtration sterilization and bacterial endotoxin testing (BET) are two separate, independent requirements",
         "Autoclaving (121°C, 15 psi, ≥15 min) sterilizes but does NOT depyrogenate — dry heat at 250°C required to destroy endotoxins from glassware and equipment",
-        "Sterility testing (USP <71>) extends BUD for Category 2 CSPs only — no effect on Category 1; this is the pathway from 45-day to 90-day room temperature BUD",
+        "Sterility testing (USP <71>) extends BUD for Category 2 CSPs and is mandatory for Category 3 — no effect on Category 1; for an aseptically processed Category 2 batch it moves room-temperature BUD from 4 days to 30 days",
         "Intrathecal route carries the most stringent endotoxin limit (0.2 EU/kg/hr) — errors here cause fever, seizures, and death; no tolerance for BET failure"
       ],
       "keyConcepts": [
@@ -296,11 +296,11 @@
         },
         {
           "term": "BET / LAL test (USP <85>)",
-          "definition": "Limulus Amebocyte Lysate detects gram-negative bacterial endotoxins; required for all aqueous parenterals; intrathecal limit = 0.2 EU/kg/hr (most stringent)"
+          "definition": "Limulus Amebocyte Lysate detects gram-negative bacterial endotoxins; required for Category 3 CSPs and for CSPs made from nonsterile starting components; intrathecal limit K = 0.2 EU/kg/hr vs 5.0 EU/kg/hr for other parenteral routes"
         },
         {
           "term": "Sterility testing (USP <71>)",
-          "definition": "14-day incubation at two temperature ranges (20–25°C and 30–35°C); direct inoculation or membrane filtration method; any growth = failure, batch rejection"
+          "definition": "14-day incubation; FTM at 30–35 °C and SCD broth at 20–25 °C; direct inoculation or membrane filtration method; any growth = failure, batch rejection"
         }
       ],
       "clinicalConnection": "For OPAT or specialty programs that batch-compound at scale (vancomycin, cefepime, etc.), sterility testing is the operational lever that extends BUD from 45 to 90 days at room temperature. That difference nearly doubles your shelf life, directly impacting batch planning, waste rates, and patient care continuity. Understanding when and how to implement sterility testing is a high-value pharmacist competency."
@@ -322,17 +322,17 @@
       "mustKnow": [
         "C-PEC must be negative pressure — a standard positive-pressure LAF workbench is categorically never acceptable for HD compounding under any circumstances",
         "Deactivation precedes decontamination — deactivation chemically neutralizes the HD; decontamination then physically removes residue; reversing the order defeats both steps",
-        "NIOSH HD list: Group 1 = antineoplastics (highest risk), Group 2 = non-antineoplastics requiring special handling, Group 3 = reproductive hazard only",
+        "NIOSH HD list (2024) uses two tables: Table 1 = drugs with manufacturer special handling information and/or NTP/IARC carcinogen classification; Table 2 = all other drugs meeting NIOSH hazard criteria. It superseded the 2016 three-group structure",
         "USP 800 applies to ALL personnel handling HDs — receiving staff, nursing staff hanging chemo, transport staff — not pharmacy only; documented training required for everyone"
       ],
       "keyConcepts": [
         {
           "term": "NIOSH HD list",
-          "definition": "Updated annually — verify your facility's HD list against the current NIOSH publication; drugs are added and reclassified; your policy must reflect the current list"
+          "definition": "Updated periodically, not on a fixed annual cycle (2016 → 2024) — verify your facility's HD list against the current NIOSH publication and assess any newly marketed drug yourself between editions"
         },
         {
           "term": "C-PEC",
-          "definition": "BSC Class II Type B2 (100% HEPA-exhausted to outside) or negative-pressure closed-system isolator — must maintain negative pressure relative to the room at all times"
+          "definition": "Externally vented negative-pressure ISO 5 device — Class II BSC (Type A2 with canopy connection, or B2 hard-ducted at 100% exhaust) or a CACI; must maintain negative pressure relative to the room at all times"
         },
         {
           "term": "C-SEC",
@@ -340,7 +340,7 @@
         },
         {
           "term": "PPE hierarchy",
-          "definition": "Double chemotherapy-rated gloves (ASTM D6978 tested) + chemo gown (AAMI PB70 Level 2 minimum) + eye/face protection for splash risk + N95/P100 respirator for volatile HDs"
+          "definition": "Double chemotherapy-rated gloves (ASTM D6978 tested) + disposable gown with documented HD permeation resistance (ASTM F739 / F903 data) + eye/face protection for splash risk + N95/P100 respirator, or an organic-vapour combination cartridge for volatile HDs"
         },
         {
           "term": "Deactivation → decontamination → disinfection",

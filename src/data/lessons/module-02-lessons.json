@@ -41,7 +41,7 @@
       ],
       "clinicalExample": {
         "scenario": "Your infusion pharmacy's current setup uses a horizontal laminar airflow workbench for all IV preparations including weekly cyclophosphamide and paclitaxel for your oncology patients. A newly hired pharmacist tells you this is incorrect.",
-        "analysis": "The newly hired pharmacist is correct. Cyclophosphamide and paclitaxel are both NIOSH Group 1 hazardous drugs. Preparing them in a horizontal LAF workbench directs aerosolized drug particles from the work surface directly toward the operator and into the room environment — exposing the compounding pharmacist and technician to carcinogenic agents. Preparation of these drugs requires a Class II BSC or CACI. This is a serious occupational safety and regulatory violation that must be corrected immediately.",
+        "analysis": "The newly hired pharmacist is correct. Cyclophosphamide and paclitaxel are both NIOSH-listed antineoplastic hazardous drugs. Preparing them in a horizontal LAF workbench directs aerosolized drug particles from the work surface directly toward the operator and into the room environment — exposing the compounding pharmacist and technician to carcinogenic agents. Preparation of these drugs requires a Class II BSC or CACI. This is a serious occupational safety and regulatory violation that must be corrected immediately.",
         "takeaway": "PEC type is not a preference — it is a safety requirement determined by the drugs being compounded. Hazardous drugs require negative-pressure containment. No technique or PPE compensates for the wrong PEC type."
       },
       "selfCheck": [
@@ -100,9 +100,9 @@
         { "term": "Pressure differential", "definition": "The maintained difference in air pressure between adjacent spaces — positive pressure (cleaner space at higher pressure) prevents contamination migration; negative pressure (for HD areas) contains drug aerosols." }
       ],
       "clinicalExample": {
-        "scenario": "A hospital pharmacy director proposes a cost-saving measure: because the cleanroom suite renovation is expensive, the pharmacy will instead install a high-quality ISO 5 BSC in a designated corner of the IV room and assign 45-day BUDs to all Category 2 aqueous preparations made in it.",
-        "analysis": "This plan is non-compliant. A designated corner of the IV room — regardless of how clean it appears or how sophisticated the BSC — is an SCA by definition because it lacks the ISO 7 buffer room and ISO 8 anteroom infrastructure. Category 2 BUDs (45+ days) are only achievable in a full cleanroom suite. Assigning 45-day BUDs to SCA-prepared CSPs is a critical compliance failure that exposes patients to preparations that have not been validated for that BUD.",
-        "takeaway": "You cannot engineer your way around the SEC requirement with a better PEC. The SEC infrastructure — the cleanroom suite — is the prerequisite for Category 2 BUDs, not an optional enhancement."
+        "scenario": "A hospital pharmacy director proposes a cost-saving measure: because the cleanroom suite renovation is expensive, the pharmacy will instead install a high-quality ISO 5 BSC in a designated corner of the IV room and assign 30-day room-temperature BUDs to its aseptically compounded, sterility-tested batches.",
+        "analysis": "This plan is non-compliant. A designated corner of the IV room — regardless of how clean it appears or how sophisticated the BSC — is an SCA by definition because it lacks the ISO 7 buffer room and ISO 8 anteroom infrastructure. Any Category 2 BUD is only achievable in a full cleanroom suite, and sterility testing does not substitute for the missing infrastructure. CSPs prepared here are capped at Category 1: 12 hours at room temperature, 24 hours refrigerated. Assigning a 30-day BUD to SCA-prepared CSPs is a critical compliance failure that exposes patients to preparations whose background environment was never controlled to support that dating.",
+        "takeaway": "You cannot engineer your way around the SEC requirement with a better PEC, and you cannot test your way around it either. The SEC infrastructure — the cleanroom suite — is the prerequisite for Category 2 and 3 BUDs, not an optional enhancement."
       },
       "selfCheck": [
         {
