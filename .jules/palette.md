@@ -1,0 +1,3 @@
+## 2025-02-18 - Missing label-input associations in Auth Modal
+**Learning:** Found that custom `auth-input` elements inside `AuthModal.jsx` were missing explicit `id` attributes and their corresponding `<label>` elements lacked the `htmlFor` association, causing a gap in basic form accessibility (screen readers could not associate the labels, and clicking the label did not focus the input).
+**Action:** Always verify that every custom form input has a unique `id` and a directly associated `<label htmlFor="...">` in this project, as this simple pattern is often overlooked when creating stylized modal forms.
