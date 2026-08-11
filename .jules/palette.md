@@ -1,0 +1,3 @@
+## 2024-06-02 - Custom forms lack explicit a11y attributes
+**Learning:** The custom forms in this application (like AuthModal) use `<label>` elements that visually precede inputs but lack explicit `htmlFor` and `id` bindings, breaking screen reader association. Additionally, dynamic success/error messages lack semantic ARIA roles like `role="alert"` and `role="status"`, meaning screen readers will not announce them when they appear.
+**Action:** Always check custom forms for explicit `htmlFor`/`id` pairings and ensure dynamic message containers use appropriate ARIA roles to notify screen reader users of state changes.
