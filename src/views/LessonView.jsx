@@ -23,8 +23,20 @@ const THEME_FOR_MODULE = {
 };
 
 // ── helpers ───────────────────────────────────────────────────
+// Optimize nested O(N) lookup with O(1) map
+const courseToModuleMap = {};
+if (courses?.modules) {
+  for (const m of courses.modules) {
+    if (m.courses) {
+      for (const c of m.courses) {
+        courseToModuleMap[c.id] = m;
+      }
+    }
+  }
+}
+
 function findModule(courseId) {
-  return courses.modules.find((m) => m.courses.some((c) => c.id === courseId));
+  return courseToModuleMap[courseId];
 }
 function getWordCount(lesson) {
   return lesson.sections.reduce((n, s) => n + s.body.trim().split(/\s+/).length, 0);
