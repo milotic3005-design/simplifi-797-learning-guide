@@ -1,0 +1,3 @@
+## 2024-11-20 - [Optimize scroll layout thrashing]
+**Learning:** Found a scroll-tracking layout thrashing issue in `useScrollSpy`. The event handler was getting `.getBoundingClientRect()` inside a `.forEach()` loop for each section reference during a scroll event.
+**Action:** Extract parent element caching out of loops. Cache `root.getBoundingClientRect()` and `root.clientHeight` before mapping over elements and throttle with `requestAnimationFrame`.
