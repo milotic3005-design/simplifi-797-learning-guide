@@ -256,28 +256,39 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
+    let rafId = null;
     const onScroll = () => {
-      const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
-      setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+      if (rafId) return;
+      // ⚡ Bolt: Throttled scroll event with requestAnimationFrame and cached rootRect to prevent layout thrashing
+      rafId = requestAnimationFrame(() => {
+        const top = root.scrollTop;
+        const h = root.scrollHeight - root.clientHeight;
+        setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
 
-      let activeIdx = 0;
-      let bestPos = -Infinity;
-      sectionRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const rootRect = root.getBoundingClientRect();
-        const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
-          bestPos = rel;
-          activeIdx = i;
-        }
+        let activeIdx = 0;
+        let bestPos = -Infinity;
+        const rootRect = root.getBoundingClientRect(); // Cached rootRect outside loop
+        const rootClientHeight = root.clientHeight;
+
+        sectionRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const rel = rect.top - rootRect.top;
+          if (rel < rootClientHeight * 0.3 && rel > bestPos) {
+            bestPos = rel;
+            activeIdx = i;
+          }
+        });
+        setActive(activeIdx);
+        rafId = null;
       });
-      setActive(activeIdx);
     };
     root.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => root.removeEventListener("scroll", onScroll);
+    return () => {
+      root.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [sectionRefs, scrollEl]);
 
   return { active, progress };
