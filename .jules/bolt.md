@@ -1,0 +1,3 @@
+## 2024-06-09 - Scroll Event Layout Thrashing Prevention
+**Learning:** In React components relying on `scroll` events, pulling DOM property getters like `root.getBoundingClientRect()` outside of looping structures prevents O(n) layout thrashing. Wrapping `scroll` handlers in `requestAnimationFrame` is highly effective in avoiding unthrottled state updates and keeping the UI responsive.
+**Action:** When working on scroll-tracking hooks (like `useScrollSpy`), proactively identify inner loop geometry calculations and cache them prior to the loop. Always throttle high-frequency DOM event handlers (like `scroll` or `resize`) using `requestAnimationFrame` or lodash `throttle`.
