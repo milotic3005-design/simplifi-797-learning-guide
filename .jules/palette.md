@@ -1,0 +1,3 @@
+## 2024-06-26 - Improve AuthModal Form Accessibility
+**Learning:** React form labels mapped incorrectly to fields (without matching `htmlFor` and `id` attributes) prevent screen-reader users from identifying inputs accurately and break the click-to-focus behavior. Dynamic validation messages (like errors or success notifications) without proper ARIA roles (`role="alert"` and `role="status"`) are not automatically announced.
+**Action:** When adding or verifying form inputs in this app, explicitly check for `<label htmlFor="id">` and `<input id="id">` pairing. Apply `role="alert"` and `role="status"` to dynamic error/success message divs within modal forms to enhance screen-reader experience.
