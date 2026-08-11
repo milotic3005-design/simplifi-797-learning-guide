@@ -1,0 +1,3 @@
+## 2024-06-25 - Layout Thrashing in Scroll Spies
+**Learning:** `getBoundingClientRect()` within a `forEach` loop iterating over multiple DOM nodes inside a scroll listener causes severe O(n) layout thrashing. Because the scroll container (`root`) remains fixed while scrolling, calling `root.getBoundingClientRect()` inside the loop forces redundant layout recalculations for every single child section.
+**Action:** Always cache the bounding rect and dimensions of stationary/parent containers *before* entering iteration loops. Furthermore, always throttle high-frequency events like `scroll` using `requestAnimationFrame` to ensure layout updates are synchronized with display refresh rates, preventing jank.
