@@ -1,0 +1,3 @@
+## 2024-05-18 - Repeated RegExp creation during React render loop
+**Learning:** `renderTermAwareProse` dynamically rebuilt a `RegExp` by mapping and sorting the `keyTerms` array inside every paragraph block render for `LessonSection`. This led to high parsing/compilation overhead (O(N) where N is number of paragraphs * length of text). Object reference based cache solves this simply.
+**Action:** Always check helper functions called within loops or renders to ensure expensive operations like sorting strings or instantiating `RegExp` objects are either cached using stable keys (like object identities via `WeakMap`) or memoized properly.
