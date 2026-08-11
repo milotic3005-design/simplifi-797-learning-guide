@@ -1,0 +1,3 @@
+## 2025-02-23 - Scroll Tracking Layout Thrashing
+**Learning:** Combining scroll event listeners that query DOM geometries (`getBoundingClientRect()`) with expensive render cycles (like `renderTermAwareProse`) creates severe layout thrashing bottlenecks. Every scroll event triggers reflows, and without memoization, causes redundant heavy text processing.
+**Action:** Always throttle scroll listeners using `requestAnimationFrame`, cache parent geometries outside loop boundaries, and aggressively wrap expensive component calculations in `useMemo` when they exist inside scroll-dependent parent views.
