@@ -256,28 +256,43 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
-      const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
-      setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+    let rafId;
 
-      let activeIdx = 0;
-      let bestPos = -Infinity;
-      sectionRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
+    const onScroll = () => {
+      // ⚡ Bolt: Throttle scroll event to frame rate using requestAnimationFrame
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const top = root.scrollTop;
+        const rootClientHeight = root.clientHeight;
+        const h = root.scrollHeight - rootClientHeight;
+        setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+
+        let activeIdx = 0;
+        let bestPos = -Infinity;
+        // ⚡ Bolt: Cache stationary layout dimensions outside of loop to prevent O(n) layout thrashing
         const rootRect = root.getBoundingClientRect();
-        const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
-          bestPos = rel;
-          activeIdx = i;
-        }
+
+        sectionRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const rel = rect.top - rootRect.top;
+          if (rel < rootClientHeight * 0.3 && rel > bestPos) {
+            bestPos = rel;
+            activeIdx = i;
+          }
+        });
+        setActive(activeIdx);
       });
-      setActive(activeIdx);
     };
+
     root.addEventListener("scroll", onScroll, { passive: true });
+    // Trigger an initial check
     onScroll();
-    return () => root.removeEventListener("scroll", onScroll);
+
+    return () => {
+      root.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [sectionRefs, scrollEl]);
 
   return { active, progress };

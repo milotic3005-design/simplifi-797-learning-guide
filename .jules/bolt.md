@@ -1,0 +1,3 @@
+## 2024-06-17 - Prevent layout thrashing in scroll event handlers
+**Learning:** Found a performance anti-pattern in `useScrollSpy` where a stationary parent element's layout property (`root.getBoundingClientRect()`) is recalculated repeatedly inside an iteration loop (O(n) layout thrashing) over its children during high-frequency scroll events.
+**Action:** Cache stationary layout dimensions (like root bounding rects and clientHeights) outside the loop, and wrap the entire scroll event handler logic in `requestAnimationFrame` to ensure it only runs once per render frame. Make sure to cancel the animation frame in the `useEffect` cleanup to prevent memory leaks.
