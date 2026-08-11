@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import courses from "../data/courses.json";
 
 /* =============================================================
@@ -60,11 +61,18 @@ export default function ModulesView({
   user,
   onOpenAuth,
 }) {
-  const totalCourses = courses.modules.reduce((n, m) => n + m.courses.length, 0);
-  const completedCount = courses.modules.reduce(
-    (n, m) => n + m.courses.filter((c) => completed[c.id]).length,
-    0
-  );
+  // Memoize total courses calculation to avoid recomputing on every render.
+  const totalCourses = useMemo(() => {
+    return courses.modules.reduce((n, m) => n + m.courses.length, 0);
+  }, []); // courses data is static
+
+  // Memoize completed count calculation to only recompute when completed state changes.
+  const completedCount = useMemo(() => {
+    return courses.modules.reduce(
+      (n, m) => n + m.courses.filter((c) => completed[c.id]).length,
+      0
+    );
+  }, [completed]);
 
   return (
     <div className="editorial" style={{ background: "var(--paper)", minHeight: "calc(100vh - 140px)", margin: "-24px -16px 0", padding: "48px 64px 96px" }}>
