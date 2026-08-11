@@ -1,0 +1,3 @@
+## 2024-03-05 - Missing Semantic Label Associations
+**Learning:** Found a pattern in the app's forms (specifically `AuthModal.jsx`) where `<label>` elements were wrapping or preceding `<input>` elements but missing the critical `htmlFor` and `id` bindings. This breaks screen reader associations and prevents users from clicking the label to focus the input.
+**Action:** When creating or modifying forms, always ensure explicit `<label htmlFor="xyz">` and `<input id="xyz">` bindings are used rather than relying on implicit context.
