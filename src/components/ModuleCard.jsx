@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useId } from "react";
 import { cls } from "../themes";
 import { lessonMap } from "../data/lessons";
 import { buildModuleGuide } from "../data/guidance";
@@ -31,6 +31,7 @@ export default function ModuleCard({
 }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("guided");
+  const contentId = useId();
   const c = cls(module.theme);
   const completedCount = module.courses.filter((co) => completed[co.id]).length;
   const total = module.courses.length;
@@ -105,6 +106,8 @@ export default function ModuleCard({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={contentId}
         className="text-left flex-1 min-w-0 group"
       >
         <h3
@@ -141,6 +144,8 @@ export default function ModuleCard({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={contentId}
         className="mt-4 flex items-center justify-between text-[12px] font-medium pt-3 hairline-t"
         style={{ color: "var(--ink-2)" }}
       >
@@ -160,7 +165,7 @@ export default function ModuleCard({
 
       {/* Expanded body */}
       {open && (
-        <div className="mt-5 fade-in">
+        <div id={contentId} className="mt-5 fade-in">
           {featured && (
             <div
               className="mb-5 p-4 r-md text-[13.5px] leading-relaxed"
