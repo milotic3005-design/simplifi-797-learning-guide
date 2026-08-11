@@ -256,28 +256,44 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
-      const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
-      setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+    let rafId = null;
 
-      let activeIdx = 0;
-      let bestPos = -Infinity;
-      sectionRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const rootRect = root.getBoundingClientRect();
-        const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
-          bestPos = rel;
-          activeIdx = i;
-        }
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        const top = root.scrollTop;
+        const clientHeight = root.clientHeight;
+        const h = root.scrollHeight - clientHeight;
+        setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+
+        let activeIdx = 0;
+        let bestPos = -Infinity;
+        // Hoist expensive layout measurements out of the loop
+        const rootRectTop = root.getBoundingClientRect().top;
+        const threshold = clientHeight * 0.3;
+
+        sectionRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const rectTop = el.getBoundingClientRect().top;
+          const rel = rectTop - rootRectTop;
+          if (rel < threshold && rel > bestPos) {
+            bestPos = rel;
+            activeIdx = i;
+          }
+        });
+        setActive(activeIdx);
+        rafId = null;
       });
-      setActive(activeIdx);
     };
+
     root.addEventListener("scroll", onScroll, { passive: true });
+    // Trigger an initial calculation synchronously or on next frame
     onScroll();
-    return () => root.removeEventListener("scroll", onScroll);
+
+    return () => {
+      root.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [sectionRefs, scrollEl]);
 
   return { active, progress };
