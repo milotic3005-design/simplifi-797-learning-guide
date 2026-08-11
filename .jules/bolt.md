@@ -1,0 +1,3 @@
+## 2024-06-16 - Scroll-Tracking Layout Thrashing Bottleneck
+**Learning:** Calling `getBoundingClientRect()` on both the root container and target elements inside a tight `scroll` event iteration loop causes severe layout thrashing (O(n) layout calculation). Combining this with unthrottled React state updates (`setActive`) creates a major rendering bottleneck during scrolling.
+**Action:** Always wrap scroll event handlers in `requestAnimationFrame` for throttling. Extract stationary parent layout properties (like `root.getBoundingClientRect()`) outside the iteration loop, and ensure `requestAnimationFrame` is properly cancelled in the hook's cleanup function to prevent memory leaks.
