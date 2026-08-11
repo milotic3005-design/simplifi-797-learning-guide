@@ -1,0 +1,3 @@
+## 2024-05-06 - Regex compilation on scroll
+**Learning:** In a React application, scroll-spy hooks that trigger state updates (like `useScrollSpy` setting `active` and `progress`) cause frequent component re-renders during scrolling. Inline computations, such as rebuilding large regular expressions inside the render cycle (e.g. `renderTermAwareProse`), can severely degrade scroll performance and cause jank.
+**Action:** Always extract and memoize expensive computations (like `RegExp` compilations) to `useMemo` when they are inside components that re-render frequently (e.g., due to scroll events). Only compute them when the underlying data changes, not on every render.
