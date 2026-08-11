@@ -34,11 +34,20 @@ function getReadingMinutes(words) {
 }
 
 // ── term-aware prose: wrap key-term phrases inline ────────────
+const termCache = new WeakMap();
+
 function renderTermAwareProse(body, keyTerms) {
   if (!keyTerms?.length) return body;
-  const terms = [...keyTerms].sort((a, b) => b.term.length - a.term.length);
-  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp("\\b(" + terms.map((t) => escape(t.term)).join("|") + ")\\b", "i");
+
+  let cached = termCache.get(keyTerms);
+  if (!cached) {
+    const terms = [...keyTerms].sort((a, b) => b.term.length - a.term.length);
+    const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp("\\b(" + terms.map((t) => escape(t.term)).join("|") + ")\\b", "i");
+    cached = { terms, pattern };
+    termCache.set(keyTerms, cached);
+  }
+  const { terms, pattern } = cached;
 
   const parts = [];
   let remaining = body;
