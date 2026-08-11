@@ -1,0 +1,3 @@
+## 2024-03-24 - Scroll Spy Layout Thrashing
+**Learning:** Found a performance bottleneck in `src/views/LessonView.jsx`. The `useScrollSpy` hook uses an O(n) loop to calculate element bounding rectangles inside a `scroll` event handler. The `rootRect` was also recalculated every iteration. It can also be optimized by throttling via `requestAnimationFrame` and caching the static `rootRect` bounding box outside of the section iteration loop.
+**Action:** Optimize `useScrollSpy` by adding `requestAnimationFrame` to throttle scroll events, and moving the `rootRect` calculation outside of the `forEach` loop. Ensure the `requestAnimationFrame` is cancelled on cleanup.
