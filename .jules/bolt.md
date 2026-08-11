@@ -1,0 +1,3 @@
+## 2025-05-17 - Throttling DOM Queries in Scroll Handlers
+**Learning:** In React scroll-spy implementations, synchronous DOM queries (like `getBoundingClientRect()`) executed inside a loop on every scroll event can cause severe layout thrashing and block the main thread.
+**Action:** Always throttle scroll handlers using `requestAnimationFrame` (or similar) and hoist expensive, static DOM queries outside of loops to minimize re-calculations per frame.
