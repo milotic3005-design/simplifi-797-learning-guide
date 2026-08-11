@@ -1,0 +1,3 @@
+## 2024-05-24 - Layout Thrashing in useScrollSpy
+**Learning:** Calling getBoundingClientRect() repeatedly inside an iteration loop during a scroll event handler causes severe O(n) layout thrashing and performance degradation, exacerbated by lack of throttling.
+**Action:** Optimize scroll event handlers by caching stationary parent layout properties outside loops, and throttle scroll handlers using requestAnimationFrame to sync with display updates.
