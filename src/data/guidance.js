@@ -2,10 +2,9 @@
 // computed from the course/lesson source files. Keeps lesson and module
 // JSON files unchanged.
 
-import courses from "./courses.json";
-import studyPath from "./study-path-and-exam-prep.json";
+import courses from "./courses.json" with { type: "json" };
+import studyPath from "./study-path-and-exam-prep.json" with { type: "json" };
 
-const ORDER = courses.modules.map((m) => m.id);
 
 // Map module id → its phase metadata (phase number, label, theme).
 const PHASE_BY_MODULE = {};
