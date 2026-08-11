@@ -1,0 +1,3 @@
+## 2025-02-18 - LessonView Scroll Performance Insight
+**Learning:** The `useScrollSpy` hook inside `LessonView.jsx` processes scroll events asynchronously, but reading DOM properties like `root.getBoundingClientRect()` inside a large iteration loop (like iterating through many `sectionRefs`) can cause O(n) layout thrashing, severely dropping frames.
+**Action:** Always extract layout measurements for parent container/stationary elements outside of loops when computing scroll tracking positions. Use `requestAnimationFrame` strictly with a cancellation ID in the cleanup effect to avoid React state updates on unmounted components during fast navigation.
