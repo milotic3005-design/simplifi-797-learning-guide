@@ -249,6 +249,8 @@ function LessonSection({ section, idx, total, refEl, lesson }) {
 }
 
 // ── scroll-spy hook ───────────────────────────────────────────
+// ⚡ Bolt: Throttled scroll event with requestAnimationFrame to minimize state updates,
+// and cached parent bounds outside of the inner loop to prevent O(n) layout thrashing.
 function useScrollSpy(sectionRefs, scrollEl) {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -256,28 +258,39 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
+    let rafId;
     const onScroll = () => {
-      const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
-      setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const top = root.scrollTop;
+        const h = root.scrollHeight - root.clientHeight;
+        setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
 
-      let activeIdx = 0;
-      let bestPos = -Infinity;
-      sectionRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
+        let activeIdx = 0;
+        let bestPos = -Infinity;
+
+        // Cache parent calculations outside loop to prevent layout thrashing
         const rootRect = root.getBoundingClientRect();
-        const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
-          bestPos = rel;
-          activeIdx = i;
-        }
+        const threshold = root.clientHeight * 0.3;
+
+        sectionRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const rel = rect.top - rootRect.top;
+          if (rel < threshold && rel > bestPos) {
+            bestPos = rel;
+            activeIdx = i;
+          }
+        });
+        setActive(activeIdx);
       });
-      setActive(activeIdx);
     };
     root.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => root.removeEventListener("scroll", onScroll);
+    return () => {
+      root.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [sectionRefs, scrollEl]);
 
   return { active, progress };
