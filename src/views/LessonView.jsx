@@ -256,25 +256,36 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
-      const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
-      setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
 
-      let activeIdx = 0;
-      let bestPos = -Infinity;
-      sectionRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const rootRect = root.getBoundingClientRect();
-        const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
-          bestPos = rel;
-          activeIdx = i;
-        }
-      });
-      setActive(activeIdx);
+    let ticking = false;
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const top = root.scrollTop;
+          const h = root.scrollHeight - root.clientHeight;
+          setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
+
+          let activeIdx = 0;
+          let bestPos = -Infinity;
+          const rootRect = root.getBoundingClientRect();
+
+          sectionRefs.current.forEach((el, i) => {
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            const rel = rect.top - rootRect.top;
+            if (rel < root.clientHeight * 0.3 && rel > bestPos) {
+              bestPos = rel;
+              activeIdx = i;
+            }
+          });
+          setActive(activeIdx);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
+
     root.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => root.removeEventListener("scroll", onScroll);
