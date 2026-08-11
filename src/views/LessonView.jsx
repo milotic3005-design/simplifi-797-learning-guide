@@ -256,27 +256,45 @@ function useScrollSpy(sectionRefs, scrollEl) {
   useEffect(() => {
     const root = scrollEl?.current;
     if (!root) return;
-    const onScroll = () => {
+
+    let ticking = false;
+
+    const updateScroll = () => {
+      // ⚡ Bolt: Cache values to prevent redundant calculations
       const top = root.scrollTop;
-      const h = root.scrollHeight - root.clientHeight;
+      const clientHeight = root.clientHeight;
+      const h = root.scrollHeight - clientHeight;
       setProgress(h > 0 ? Math.min(1, Math.max(0, top / h)) : 0);
 
       let activeIdx = 0;
       let bestPos = -Infinity;
+
+      // ⚡ Bolt: Cache rootRect once outside loop to eliminate O(n) layout thrashing
+      const rootRect = root.getBoundingClientRect();
+
       sectionRefs.current.forEach((el, i) => {
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        const rootRect = root.getBoundingClientRect();
         const rel = rect.top - rootRect.top;
-        if (rel < root.clientHeight * 0.3 && rel > bestPos) {
+        if (rel < clientHeight * 0.3 && rel > bestPos) {
           bestPos = rel;
           activeIdx = i;
         }
       });
       setActive(activeIdx);
+      ticking = false;
     };
+
+    const onScroll = () => {
+      // ⚡ Bolt: Throttle scroll event handling with requestAnimationFrame
+      if (!ticking) {
+        requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
+    };
+
     root.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    updateScroll();
     return () => root.removeEventListener("scroll", onScroll);
   }, [sectionRefs, scrollEl]);
 
