@@ -60,6 +60,7 @@
 .lv-fig-title { font-weight: 650; margin-bottom: 12px; }
 .lv-fig figcaption { font-size: 15px; line-height: 1.5; color: var(--ed-ink-2); margin-top: 12px; }
 .lv-svg { display: block; width: 100%; height: auto; margin: 0 auto; font-family: var(--ed-sans); }
+.lv-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: #0d2b42; }
 .lv-toggle { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .lv-toggle button { min-height: 44px; padding: 0 14px; font: 600 15px var(--ed-sans); color: var(--ed-ink); background: var(--paper); border: 1.5px solid var(--ed-ink-4); border-radius: 3px; cursor: pointer; }
 .lv-toggle button[aria-pressed="true"] { background: var(--ed-ink); color: var(--paper); border-color: var(--ed-ink); }

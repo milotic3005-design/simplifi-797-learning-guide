@@ -226,7 +226,7 @@ export const MODULES = [
           "**First air** is the air leaving the HEPA filter before it meets any object. It is the cleanest air you will ever work in. Once it passes your hand, a vial or a sleeve, it can carry particles.",
           "So ask one question at every move: **is anything between the filter and my critical site?** In a horizontal hood, the filter is behind the work. In a vertical hood, it is above.",
         ],
-        visuals: ["firstair"],
+        visuals: ["firstairvideo", "firstair"],
       },
       {
         h: "Critical sites are where germs get in",
