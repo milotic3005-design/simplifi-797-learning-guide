@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { lessonMap } from "../data/lessons";
 import courses from "../data/courses.json";
+import { DisclaimerStrip, ReferenceNotice } from "../learn/Disclaimer";
 
 /* =============================================================
    Editorial Lesson View
@@ -358,7 +359,7 @@ export default function LessonView({
 
   return (
     <div
-      className={`editorial theme-${theme.name}`}
+      className={`editorial ed-lesson theme-${theme.name}`}
       style={{
         // Break out of the parent container's max-width and padding
         position: "fixed",
@@ -493,6 +494,12 @@ export default function LessonView({
           scrollBehavior: "smooth",
         }}
       >
+        {/* This view covers the page, so it repeats the site-wide notices. */}
+        <div style={{ maxWidth: 680, margin: "0 auto 32px" }}>
+          <DisclaimerStrip />
+          <ReferenceNotice />
+        </div>
+
         {/* Title block */}
         <div style={{ maxWidth: 680, margin: "0 auto 64px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>

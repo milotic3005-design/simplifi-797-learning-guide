@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import "./learn/learn.css";
 import courses from "./data/courses.json";
 import { useAuth } from "./useAuth";
 import { useProgress } from "./useProgress";
@@ -13,9 +14,15 @@ import StudyPathView from "./views/StudyPathView";
 import ExamPrepView from "./views/ExamPrepView";
 import LessonView from "./views/LessonView";
 import ComplianceView from "./views/ComplianceView";
+import { useHashRoute } from "./useHashRoute";
+import { MODULES } from "./learn/content";
+import LearnHome from "./learn/LearnHome";
+import LearnLesson from "./learn/LearnLesson";
+import { DisclaimerFooter, DisclaimerStrip, ReferenceNotice } from "./learn/Disclaimer";
 
 const TABS = [
-  { id: "modules",    label: "Modules" },
+  { id: "learn",      label: "Learn" },
+  { id: "modules",    label: "Reference" },
   { id: "bud",        label: "BUD" },
   { id: "iso",        label: "ISO" },
   { id: "study",      label: "Study" },
@@ -72,7 +79,7 @@ function Header({ dark, setDark, tab, setTab, inLesson, onHome, user, signOut, o
             type="button"
             onClick={onHome}
             aria-label="Home"
-            title="Home — back to modules"
+            title="Home"
             className="brand-home flex items-center gap-2.5 shrink-0 rounded-full -ml-1 pl-1 pr-2 py-0.5 transition-colors"
           >
             <div
@@ -127,7 +134,9 @@ function Header({ dark, setDark, tab, setTab, inLesson, onHome, user, signOut, o
 }
 
 export default function App() {
-  const [tab, setTab]               = useState("modules");
+  const route = useHashRoute();
+  const tab = TABS.some((t) => t.id === route.page) ? route.page : "learn";
+  const learnModule = tab === "learn" ? MODULES.find((m) => String(m.n) === route.item) : undefined;
   const [activeModule, setActiveModule] = useState(null);
   const [activeLesson, setActiveLesson] = useState(null);
   const [dark, setDark]             = useDarkMode();
@@ -154,15 +163,20 @@ export default function App() {
     if (user) setShowAuth(false);
   }, [user]);
 
-  const handleTab = (id) => { setActiveLesson(null); setActiveModule(null); setTab(id); };
+  // Leaving a page by any route (tab, link or Back button) closes an open reference lesson.
+  useEffect(() => {
+    const close = () => { setActiveLesson(null); setActiveModule(null); };
+    window.addEventListener("hashchange", close);
+    return () => window.removeEventListener("hashchange", close);
+  }, []);
+
+  const handleTab = (id) => { setActiveLesson(null); setActiveModule(null); window.location.hash = `/${id}`; };
   const handleHome = () => {
-    setActiveLesson(null);
-    setActiveModule(null);
-    setTab("modules");
+    handleTab("learn");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const inLesson = !!activeLesson;
+  const inLesson = tab === "modules" && !!activeLesson;
 
   if (authLoading) return null; // wait for session check before rendering
 
@@ -173,15 +187,21 @@ export default function App() {
         setDark={setDark}
         tab={tab}
         setTab={handleTab}
-        inLesson={inLesson}
+        inLesson={inLesson || !!learnModule}
         onHome={handleHome}
         user={user}
         signOut={signOut}
         onOpenAuth={() => setShowAuth(true)}
       />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {inLesson ? (
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-6 sm:pb-8">
+        <DisclaimerStrip />
+        {tab !== "learn" && <ReferenceNotice />}
+        {learnModule ? (
+          <LearnLesson module={learnModule} lessonState={lessonState} updateLesson={updateLesson} />
+        ) : tab === "learn" ? (
+          <LearnHome lessonState={lessonState} />
+        ) : inLesson ? (
           <LessonView
             courseId={activeLesson}
             onBack={() => setActiveLesson(null)}
@@ -221,7 +241,9 @@ export default function App() {
       </main>
 
       <footer className="max-w-6xl mx-auto px-6 py-10 text-center">
+        <DisclaimerFooter />
         <div className="smallcaps">
+          Reference: 
           {courses.meta.totalCourses} courses · {courses.meta.totalModules} modules · v{courses.meta.version}
         </div>
       </footer>

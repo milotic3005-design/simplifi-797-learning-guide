@@ -1,16 +1,27 @@
-# React + Vite
+# First Air: USP <797> & <800> learning guide
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive study site for students, technicians and pharmacists.
+**It is a study aid only.** Official USP chapters, state board rules and facility SOPs take precedence.
 
-Currently, two official plugins are available:
+## See the site on your own computer (Mac or Windows)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install Node.js (the "LTS" version) from https://nodejs.org. This is the program that runs the site's tools.
+2. Download this project from GitHub: green **Code** button, then **Download ZIP**, then unzip it.
+3. Open a terminal. On a Mac, open **Terminal**. On Windows, open **PowerShell**.
+4. Type `cd` and a space, drag the unzipped folder into the window, and press Enter.
+5. Type `npm install` and press Enter. You only need to do this once.
+6. Type `npm run dev` and press Enter, then open the `http://localhost:...` address it prints.
+7. Press Ctrl+C in the terminal to stop.
 
-## React Compiler
+## Where things are
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| To change | Open |
+|---|---|
+| Lesson text, steps, mistakes, rules, quizzes | `src/learn/content.js` |
+| Diagrams | `src/learn/visuals/` |
+| Disclaimer wording | `src/learn/Disclaimer.jsx` |
+| Colors and spacing of the lessons | `src/learn/learn.css` |
+| Older reference section | `src/data/` and `src/views/` |
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+In `content.js`, `{v}` prints "[Verify in current USP chapter & state board rules]".
+Use it in place of any CFU level, BUD limit, pressure, temperature or interval that has not been checked against the official text.
