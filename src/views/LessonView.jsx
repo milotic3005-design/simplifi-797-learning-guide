@@ -2,6 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { lessonMap } from "../data/lessons";
 import courses from "../data/courses.json";
 import { DisclaimerStrip, ReferenceNotice } from "../learn/Disclaimer";
+import Graphic from "../components/graphics/Graphic";
+import { lessonGraphics } from "../data/lessonGraphics";
+import Picture from "../learn/art/Picture";
+import { LESSON_PIC } from "../learn/art/refPicIds";
+import "../learn/art/art.css";
+import "./reference.css";
 
 /* =============================================================
    Editorial Lesson View
@@ -342,9 +348,11 @@ export default function LessonView({
   const isComplete = !!completed[courseId];
 
   // ── interleave sections + checkpoints + clinical ──
+  const graphics = lessonGraphics[courseId] || [];
   const sectionStream = [];
   lesson.sections.forEach((s, i) => {
     sectionStream.push({ kind: "section", section: s, idx: i });
+    if (graphics[i]) sectionStream.push({ kind: "graphic", id: graphics[i] });
     if (lesson.selfCheck[Math.floor(i / 2)] && i % 2 === 1) {
       const qIdx = Math.floor(i / 2);
       sectionStream.push({ kind: "check", q: lesson.selfCheck[qIdx], idx: qIdx });
@@ -352,7 +360,7 @@ export default function LessonView({
   });
   sectionStream.push({ kind: "clinical" });
   lesson.selfCheck.forEach((q, qi) => {
-    if (qi >= Math.ceil(lesson.sections.length / 2)) {
+    if (qi >= Math.floor(lesson.sections.length / 2)) {
       sectionStream.push({ kind: "check", q, idx: qi });
     }
   });
@@ -526,6 +534,7 @@ export default function LessonView({
           >
             {lesson.title}
           </h1>
+          {LESSON_PIC[courseId] && <div className="pc" style={{ marginBottom: 28 }}><Picture id={LESSON_PIC[courseId]} /></div>}
 
           <div style={{
             borderTop: "1px solid var(--ed-ink)",
@@ -588,6 +597,7 @@ export default function LessonView({
                 />
               );
             }
+            if (item.kind === "graphic") return <Graphic key={item.id} id={item.id} />;
             if (item.kind === "check") {
               return (
                 <Checkpoint

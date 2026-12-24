@@ -1,5 +1,8 @@
 import { lessonMap } from "../data/lessons";
 import courses from "../data/courses.json";
+import Picture from "../learn/art/Picture";
+import "../learn/art/art.css";
+import "./reference.css";
 
 const THEME_FOR_MODULE = {
   1: { name: "info",    label: "Foundations",    color: "var(--ed-info)",    soft: "var(--ed-info-soft)" },
@@ -48,22 +51,11 @@ export default function ModuleDetailView({ moduleId, onBack, onOpenLesson, compl
 
       <div style={{ padding: "56px 64px 120px", maxWidth: 1100, margin: "0 auto" }}>
         {/* ── Chapter opener ── */}
-        <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: 48, marginBottom: 56 }} className="ed-chapter-grid">
+        <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: 48, marginBottom: 56 }} className="ed-chapter-grid">
           <div>
-            <div
-              className="ed-numeral ed-serif ed-num"
-              style={{
-                fontSize: "clamp(120px, 18vw, 200px)",
-                lineHeight: 0.85,
-                fontWeight: 500,
-                color: t.color,
-                letterSpacing: "-0.05em",
-              }}
-            >
-              {m.number}
-            </div>
+            <div className="pc"><Picture id={`r-mod${m.id}`} decorative /></div>
             <div className="ed-eyebrow-accent" style={{ color: t.color, marginTop: 8 }}>
-              Chapter {m.number}
+              Module {m.number}
             </div>
           </div>
 
@@ -116,7 +108,7 @@ export default function ModuleDetailView({ moduleId, onBack, onOpenLesson, compl
               }}
             >
               <h2 className="ed-serif" style={{ fontSize: 22, fontWeight: 500, letterSpacing: "-0.01em", margin: 0, color: "var(--ed-ink)" }}>
-                Lessons in this chapter
+                Lessons in this module
               </h2>
               <span className="ed-eyebrow ed-num">{m.courses.length} total</span>
             </div>

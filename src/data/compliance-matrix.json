@@ -3,14 +3,16 @@
     "title": "TJC IV Room Inspection Readiness — Compliance Matrix",
     "subtitle": "Survey-aligned checkpoints mapped to USP <797> (2023 Revised), USP <800>, and current TJC standards",
     "primarySources": [
-      "USP General Chapter <797> Pharmaceutical Compounding — Sterile Preparations (2023 Revised, official 2023-11-01)",
-      "USP General Chapter <800> Hazardous Drugs — Handling in Healthcare Settings (effective 2019-12-01)",
-      "USP General Chapter <795> (2023 Revised) — referenced for nonsterile-to-sterile",
-      "TJC Comprehensive Accreditation Manual — Medication Management (MM) and Environment of Care (EC) chapters",
+      "USP General Chapter <797> Pharmaceutical Compounding — Sterile Preparations (2023 revision). Checked through the public inspection forms and FAQs below, not the chapter itself",
+      "USP General Chapter <800> Hazardous Drugs — Handling in Healthcare Settings. Checked the same way",
+      "Washington State PQAC self-inspection worksheets for USP <797> and <800>, January 2026 (they quote the chapters)",
+      "NABP Universal Inspection Form, Sterile Compounding (USP <797>), revised February 2026",
+      "USP <797> Frequently Asked Questions, December 2023, and the USP beyond-use date fact sheet",
+      "Joint Commission National Performance Goals, effective January 2026",
       "NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (supersedes the 2016 list)"
     ],
-    "version": "1.0",
-    "validationNote": "Verify TJC standard numbers against your facility's current edition; standards renumber between accreditation cycles."
+    "version": "2.0 · checked December 2026",
+    "validationNote": "The Joint Commission rebuilt its hospital standards for January 2026. Codes marked “pre-2026” below are the older numbers and no confirmed new number was found, so look them up in your current manual. Only NPG.14.03.01 was checked."
   },
   "modules": [
     {
@@ -20,56 +22,56 @@
       "tag": "Air quality · pressure · ISO classifications · PEC/SEC",
       "theme": "info",
       "primaryRefs": [
-        "USP <797> §3, §4",
+        "USP <797> §4–6",
         "USP <800> §5",
         "ISO 14644-1:2015",
-        "TJC EC.02.05.01",
-        "TJC MM.04.01.01"
+        "TJC EC.02.05.01 (pre-2026)",
+        "TJC MM.04.01.01 (pre-2026)"
       ],
       "keyMetrics": [
         { "label": "ISO 5 (PEC)", "value": "≤3,520 particles/m³ at ≥0.5 µm (ISO 14644-1:2015 sets no ≥5 µm limit at ISO 5)" },
         { "label": "ISO 7 (buffer)", "value": "≤352,000 particles/m³ at ≥0.5 µm" },
         { "label": "ISO 8 (anteroom)", "value": "≤3,520,000 particles/m³ at ≥0.5 µm" },
-        { "label": "ISO 7 ACPH", "value": "≥30 total · ≥15 from HEPA-filtered supply" },
-        { "label": "ISO 8 ACPH", "value": "≥20 total" },
+        { "label": "ISO 7 ACPH", "value": "≥30 total · ≥15 from the HVAC through ceiling HEPA filters (the PEC may supply the rest)" },
+        { "label": "ISO 8 ACPH", "value": "≥20 total · ≥15 from the HVAC through ceiling HEPA filters" },
         { "label": "Buffer pressure (non-HD)", "value": "≥+0.020 in WC vs anteroom (positive)" },
         { "label": "C-SEC pressure (HD)", "value": "−0.01 to −0.03 in WC (negative)" },
-        { "label": "Buffer temp / RH", "value": "≤20 °C / ≤60 % RH" },
-        { "label": "Cert frequency", "value": "Every 6 months by qualified Certifying Organization" }
+        { "label": "Cleanroom temp / RH (recommended)", "value": "Should be ≤20 °C and ≤60 % RH" },
+        { "label": "Cert frequency", "value": "Initially, then at least every 6 months, under dynamic conditions" }
       ],
       "checkpoints": [
         {
-          "id": "FAC-01",
+          "id": "FAC-01", "level": "usp",
           "objective": "ISO classification verified by current particle-count certification",
           "criterion": "Certificate dated within 6 months on file; counts at ISO 5 ≤3,520/m³ at ≥0.5 µm; ISO 7 ≤352,000/m³; ISO 8 ≤3,520,000/m³ — all measured under dynamic operating conditions",
           "evidence": ["Certificate from qualified Certifying Organization (CO)", "Particle-count printout per zone"],
-          "tjcFocus": "EC.02.05.01 EP 14"
+          "tjcFocus": "EC.02.05.01"
         },
         {
-          "id": "FAC-02",
+          "id": "FAC-02", "level": "usp",
           "objective": "Buffer-room ACPH and HEPA contribution meet minima",
-          "criterion": "ISO 7 buffer ≥30 ACPH total with ≥15 ACPH from HEPA-filtered supply; ISO 8 anteroom ≥20 ACPH",
+          "criterion": "ISO 7 buffer ≥30 ACPH total ; ISO 8 anteroom ≥20 ACPH; in both, ≥15 ACPH from the HVAC through ceiling HEPA filters. The report lists HVAC, PEC and total ACPH for ISO 7 rooms",
           "evidence": ["Most recent CO certification report", "HVAC commissioning documentation"],
           "tjcFocus": "EC.02.05.01"
         },
         {
-          "id": "FAC-03",
-          "objective": "Continuous pressure-differential monitoring with alarms",
-          "criterion": "Buffer room ≥+0.020 in WC vs anteroom (non-HD); C-SEC HD buffer −0.01 to −0.03 in WC; documented daily review with audible/visual alarm on excursion",
-          "evidence": ["Magnehelic/digital gauge log", "Alarm test record", "Pressure-monitoring SOP"],
-          "tjcFocus": "EC.02.05.01 EP 15"
+          "id": "FAC-03", "level": "mixed",
+          "objective": "Continuous pressure-differential monitoring",
+          "criterion": "Buffer room ≥+0.020 in WC vs anteroom (non-HD); C-SEC HD buffer −0.01 to −0.03 in WC; readings reviewed and documented at least daily on compounding days. An audible or visual alarm is good practice, not a USP requirement",
+          "evidence": ["Magnehelic/digital gauge log", "Alarm test record, if alarms are fitted", "Pressure-monitoring SOP"],
+          "tjcFocus": "EC.02.05.01"
         },
         {
-          "id": "FAC-04",
-          "objective": "Temperature and humidity controls within tolerances",
-          "criterion": "Buffer ≤20 °C and ≤60 % RH; refrigerator 2–8 °C; freezer −25 to −10 °C; logs reviewed and signed daily",
+          "id": "FAC-04", "level": "mixed",
+          "objective": "Temperature and humidity monitored and controlled",
+          "criterion": "Drug storage areas (refrigerator 2–8 °C, freezer −25 to −10 °C) are checked at least once each open day or recorded continuously, and documented. The cleanroom suite should be ≤20 °C and ≤60 % RH. Monitoring devices are verified every 12 months or as the manufacturer requires",
           "evidence": ["Daily temperature/humidity log", "Calibrated thermometer/hygrometer record"],
-          "tjcFocus": "MM.04.01.01 EP 4"
+          "tjcFocus": "MM.04.01.01"
         },
         {
-          "id": "FAC-05",
+          "id": "FAC-05", "level": "usp",
           "objective": "HD facility separation and external venting",
-          "criterion": "C-PEC for HD compounding is a Class II BSC (A2 canopy-connected or B2 hard-ducted) or CACI, externally vented; HD storage in a dedicated externally vented negative-pressure room (≥12 ACPH) or in the negative C-SEC if low-volume; segregated from non-HD active pharmaceuticals",
+          "criterion": "C-PEC for HD compounding is a Class II BSC (A2 canopy-connected or B2 hard-ducted) or CACI, externally vented; antineoplastic HDs that need more than counting or packaging, and all HD API, are stored apart from other stock in an externally vented, negative-pressure room with ≥12 ACPH",
           "evidence": ["Floor plan with pressure annotations", "Mechanical drawings showing exhaust path", "Storage segregation walkthrough"],
           "tjcFocus": "EC.02.02.01"
         }
@@ -83,57 +85,54 @@
       "theme": "neutral",
       "primaryRefs": [
         "USP <797> §2, §3",
-        "USP <800> §7",
-        "TJC HR.01.05.03",
-        "TJC MM.05.01.07",
-        "TJC LD.03.06.01"
+        "USP <800> §7, §9",
+        "TJC HR.01.05.03 (pre-2026)",
+        "TJC MM.05.01.07 (pre-2026)"
       ],
       "keyMetrics": [
-        { "label": "Garbing order", "value": "Outer items off → shoe covers → hair/beard cover → mask → 30-s wash → gown → alcohol hand-rub → sterile gloves LAST → sanitize gloves with sterile 70% IPA on entering PEC" },
-        { "label": "Initial qualification (Cat 1/2)", "value": "Garbing competency demonstrated 3 separate times, each with a passing GFS · plus an initial media fill with its follow-up GFS" },
-        { "label": "Initial qualification (Cat 3)", "value": "All Cat 1/2 + media fill under most stressful conditions + endotoxin/sterility expertise verification" },
-        { "label": "GFS / media-fill (Cat 1/2)", "value": "Every 6 months" },
-        { "label": "GFS / media-fill (Cat 3)", "value": "Every 3 months" },
-        { "label": "Garbing competency (Cat 1/2)", "value": "Every 12 months" },
-        { "label": "Garbing competency (Cat 3)", "value": "Every 6 months" },
-        { "label": "GFS thresholds", "value": "After garbing: 0 CFU total from BOTH hands · After media-fill test: ≤3 CFU total from BOTH hands" },
-        { "label": "GFS plate incubation", "value": "Neutralizer-containing agar · 30–35 °C ≥48 h, then 20–25 °C ≥5 days" },
-        { "label": "Media-fill action", "value": "Any growth in any container after 20–25 °C × 7 d then 30–35 °C × 7 d = immediate suspension" },
-        { "label": "USP 800 training", "value": "Required for ALL HD handlers (pharmacy, nursing, receiving, transport) — refresh every 12 months" }
+        { "label": "Garbing order (example)", "value": "Shoe covers → hair/beard cover → mask → 30-s wash to the elbows → gown → alcohol hand rub → sterile gloves. Your SOP sets the order, because it depends on where the sink is" },
+        { "label": "Initial qualification (all categories)", "value": "Garbing competency passed 3 times in a row, each with a passing GFS · plus one aseptic manipulation competency: observation, media fill, follow-up GFS and a surface sample of the direct compounding area" },
+        { "label": "Garbing + aseptic competency (Cat 1/2)", "value": "Every 6 months" },
+        { "label": "Garbing + aseptic competency (Cat 3)", "value": "Every 3 months" },
+        { "label": "Written / knowledge training", "value": "Initially, then every 12 months" },
+        { "label": "GFS thresholds", "value": "Act if: more than 0 CFU after garbing, or more than 3 CFU after media fill (total for both hands)" },
+        { "label": "GFS plate incubation", "value": "Neutralizer-containing agar · 30–35 °C ≥48 h, then 20–25 °C for at least 5 more days" },
+        { "label": "Media-fill action", "value": "7 days at 20–25 °C and 7 days at 30–35 °C, in the order your SOP sets. Any growth is a failure: find the cause, correct it, document it, re-test. Stopping independent compounding meanwhile is facility policy" },
+        { "label": "USP 800 training", "value": "Required for ALL HD handlers (pharmacy, nursing, receiving, transport) — reassess every 12 months, documented" }
       ],
       "checkpoints": [
         {
-          "id": "PER-01",
+          "id": "PER-01", "level": "mixed",
           "objective": "Each compounder's initial qualification packet is complete and immediately retrievable",
-          "criterion": "On file for every compounder: 3 separate garbing competency evaluations each with a passing GFS (0 CFU) + initial media fill with its follow-up GFS (≤3 CFU) + didactic record + designated-person sign-off; retrievable by name within minutes",
+          "criterion": "On file for every compounder: 3 consecutive passing garbing evaluations, each with a GFS of 0 CFU + a passing aseptic manipulation competency (observation, media fill, GFS ≤3 CFU, surface sample) + knowledge and core-competency training. Being able to pull any name within minutes is good practice",
           "evidence": ["Personnel competency binder / electronic records", "Pull a random name and produce within 5 minutes"],
-          "tjcFocus": "HR.01.05.03 EP 1–4"
+          "tjcFocus": "HR.01.05.03"
         },
         {
-          "id": "PER-02",
+          "id": "PER-02", "level": "usp",
           "objective": "Ongoing competency cadence matches category",
-          "criterion": "Cat 1/2: GFS + media fill every 6 months · garbing every 12 months. Cat 3: every 3 months / 6 months. HD personnel: USP 800 retraining at minimum every 12 months and after any HD-list or facility change.",
+          "criterion": "Garbing and aseptic manipulation competency every 6 months for Cat 1/2 and every 3 months for Cat 3. Staff who only oversee compounding: every 12 months. HD personnel: reassessed at least every 12 months and before using a new HD or new equipment, or after a significant process change.",
           "evidence": ["Competency calendar", "Most recent results within frequency window"],
-          "tjcFocus": "MM.05.01.07 EP 1"
+          "tjcFocus": "MM.05.01.07"
         },
         {
-          "id": "PER-03",
+          "id": "PER-03", "level": "usp",
           "objective": "Garbing sequence performance matches written SOP",
-          "criterion": "Direct observation matches the USP 797 garbing order; sterile gloves donned LAST; gloves sanitized with sterile 70% IPA upon entering PEC; observed by trained assessor (no self-assessment)",
+          "criterion": "Direct observation matches the order in the facility SOP; alcohol hand rub before sterile gloves; sterile gloves put on in a classified room or SCA; sterile 70% IPA on gloves right before compounding and regularly during it; no self-assessment",
           "evidence": ["SOP version controlled and signed", "Observation checklist with assessor signature and date"],
           "tjcFocus": "MM.05.01.07"
         },
         {
-          "id": "PER-04",
+          "id": "PER-04", "level": "mixed",
           "objective": "GFS and media-fill action-level excursions are investigated and documented",
-          "criterion": "Any GFS above its applicable threshold (0 CFU after garbing, >3 CFU after media fill — both totals across both hands) or any media-fill growth triggers documented suspension, root-cause investigation, retraining, and successful re-qualification before resuming independent compounding. USP does not fix the number of passing re-quals — the facility SOP must state it and practice must match",
+          "criterion": "Any GFS above its applicable threshold (0 CFU after garbing, >3 CFU after media fill — both totals across both hands) or any media-fill growth has a documented evaluation of the cause, corrective action and a passing re-test. USP does not order an automatic suspension; many facilities do in policy, so practice must match your SOP",
           "evidence": ["CAPA log entries", "Re-qualification records"],
-          "tjcFocus": "MM.05.01.07 EP 2 / LD.04.04.05"
+          "tjcFocus": "MM.05.01.07"
         },
         {
-          "id": "PER-05",
+          "id": "PER-05", "level": "usp",
           "objective": "USP 800 training extends beyond pharmacy",
-          "criterion": "Training records on file for ALL personnel handling HDs — receiving, materials management, pharmacy, nursing, environmental services, transport — with annual refresher and current NIOSH-list comparison",
+          "criterion": "Training records on file for ALL personnel handling HDs — receiving, materials management, pharmacy, nursing, environmental services, transport — with reassessment at least every 12 months; the facility HD list is also reviewed every 12 months",
           "evidence": ["Multi-department training matrix", "Current HD list reviewed within 12 months"],
           "tjcFocus": "EC.02.02.01 / HR.01.05.03"
         }
@@ -146,56 +145,55 @@
       "tag": "Frequencies · agents · contact times · sequence",
       "theme": "success",
       "primaryRefs": [
-        "USP <797> §3 (cleaning subsection)",
-        "USP <800> §5.5",
-        "TJC IC.02.02.01",
-        "TJC EC.02.06.01"
+        "USP <797> §7, §8",
+        "USP <800> §15",
+        "TJC IC.02.02.01 (pre-2026)"
       ],
       "keyMetrics": [
-        { "label": "Sequence (CSP)", "value": "Clean → Disinfect → Apply Sporicidal · always cleanest → dirtiest, top → bottom" },
+        { "label": "Sequence (CSP)", "value": "Clean → disinfect → sporicidal when due · always from clean areas to dirty areas. An EPA-registered one-step product may do two steps at once" },
         { "label": "Sequence (HD)", "value": "Deactivate → Decontaminate → Clean → Disinfect · order is NOT interchangeable" },
-        { "label": "Inside ISO 5 / ISO 7", "value": "Sterile 70% IPA only — non-sterile IPA is non-compliant" },
-        { "label": "PEC frequency", "value": "Full clean + disinfect daily on compounding days (start of shift) · before each batch · after contamination · end of shift. Separately: sterile 70% IPA re-applied to the work surface at least every 30 min during compounding" },
-        { "label": "Sporicidal", "value": "Monthly minimum (Cat 1/2) · Weekly (Cat 3 and HD areas)" },
-        { "label": "Buffer + anteroom daily", "value": "Floors · work surfaces · sinks · walls within 1 m of work surface · equipment exteriors" },
-        { "label": "Buffer + anteroom monthly", "value": "Walls (full) · ceilings · doors · light fixtures · storage shelving" },
-        { "label": "Pass-through", "value": "Both surfaces wiped with sterile 70% IPA between every transfer · daily full clean · monthly sporicidal" },
-        { "label": "Wiping supplies", "value": "Sterile, low-lint, single-use; one direction only with overlapping strokes" },
-        { "label": "Dwell time", "value": "Disinfectant must remain visibly wet for the full manufacturer contact time (most-missed step in surveys)" }
+        { "label": "Sterile agents", "value": "Required for every cleaner, disinfectant, sporicidal and IPA used inside the PEC · recommended elsewhere in the cleanroom" },
+        { "label": "PEC frequency", "value": "Clean + disinfect every compounding day and whenever contamination is known or suspected. Sterile 70% IPA before starting, after each batch, and every 30 min on the work surface; if one process runs longer than 30 min, right after it ends" },
+        { "label": "Sporicidal", "value": "At least monthly (Cat 1/2). If you make any Cat 3: weekly for PEC, equipment in it, work surfaces, pass-throughs and floors; monthly elsewhere" },
+        { "label": "Buffer + anteroom daily", "value": "Each compounding day: floors · work surfaces outside the PEC · pass-throughs · sinks (each day of use)" },
+        { "label": "Buffer + anteroom monthly", "value": "Walls · doors · ceilings · storage shelves and bins · equipment outside the PEC. SCA ceilings: only when visibly soiled or contamination is suspected" },
+        { "label": "Pass-through", "value": "Never open both doors at once · clean + disinfect each compounding day · sporicidal monthly (weekly if any Cat 3)" },
+        { "label": "Wiping supplies", "value": "Low-lint everywhere, sterile inside the PEC. Disposable is recommended; reusable tools must be cleaned and disinfected before and after each use" },
+        { "label": "Dwell time", "value": "The surface must stay wet for the minimum contact time on the product label" }
       ],
       "checkpoints": [
         {
-          "id": "CLN-01",
-          "objective": "Sterile 70% IPA used inside ISO 5 and ISO 7",
-          "criterion": "All IPA spray bottles or wipes inside classified areas labeled 'Sterile' with lot number and use-by; non-sterile IPA never enters ISO 5/ISO 7",
-          "evidence": ["Container labels at point of use", "Receiving log showing sterile-grade procurement", "SOP specifying sterile IPA"],
+          "id": "CLN-01", "level": "usp",
+          "objective": "Only sterile agents used inside the ISO 5 PEC",
+          "criterion": "Cleaners, disinfectants, sporicidals, IPA and wipers used in the PEC are sterile and in date; concentrates are diluted with sterile water. Sterile agents in the rest of the cleanroom are recommended, not required",
+          "evidence": ["Container labels at point of use", "Receiving log showing sterile-grade procurement", "SOP naming the sterile agents for the PEC"],
           "tjcFocus": "MM.05.01.07 / IC.02.02.01"
         },
         {
-          "id": "CLN-02",
-          "objective": "Sporicidal-agent rotation and documented monthly application",
-          "criterion": "Sporicidal applied at least monthly (weekly Cat 3 and HD); rotation schedule prevents resistance; agent, date, lot, and personnel documented for every application",
-          "evidence": ["Cleaning log with monthly sporicidal entries", "Written rotation schedule"],
+          "id": "CLN-02", "level": "usp",
+          "objective": "Sporicidal applied on schedule and documented",
+          "criterion": "Sporicidal applied to every surface at least monthly; if any Cat 3 is made, weekly for PEC, work surfaces, pass-throughs and floors. Each application documented as the SOP requires. Rotating disinfectants is a facility choice, not a USP rule",
+          "evidence": ["Cleaning log with monthly sporicidal entries", "Cleaning SOP with the frequency table"],
           "tjcFocus": "IC.02.02.01"
         },
         {
-          "id": "CLN-03",
+          "id": "CLN-03", "level": "mixed",
           "objective": "Dwell-time observance during direct observation",
-          "criterion": "Disinfectant remains visibly wet for the full manufacturer contact time; staff state the dwell time for each agent in use",
+          "criterion": "Agent stays on the surface for the manufacturer’s minimum contact time. Good practice: staff can state the dwell time for each agent in use",
           "evidence": ["Direct observation", "Posted dwell-time reference at point of use", "Staff competency interview"],
           "tjcFocus": "MM.05.01.07"
         },
         {
-          "id": "CLN-04",
+          "id": "CLN-04", "level": "mixed",
           "objective": "Cleaning sequence — clean before disinfect, cleanest to dirtiest",
           "criterion": "Cleaning physically removes debris BEFORE disinfectant applied; direction PEC outward (PEC → buffer → anteroom); SOP explicit; staff demonstrate correct order",
           "evidence": ["SOP", "Direct observation", "Cleaning log signed by performer"],
           "tjcFocus": "MM.05.01.07"
         },
         {
-          "id": "CLN-05",
+          "id": "CLN-05", "level": "usp",
           "objective": "HD areas follow Deactivate → Decontaminate → Clean → Disinfect",
-          "criterion": "Each of the four steps performed in order with appropriate agents; deactivator residue removed before disinfectant applied; performed at start of shift, after every HD batch, after spills, and end of shift",
+          "criterion": "Each of the four steps performed in order with appropriate agents; agents applied with wetted wipes, not spray. C-PEC work surface decontaminated between different HDs; whole C-PEC at least daily when used, after spills, before and after certification, and after any interruption",
           "evidence": ["HD cleaning log", "Spill response documentation", "SOP version-controlled"],
           "tjcFocus": "EC.02.02.01"
         }
@@ -208,59 +206,58 @@
       "tag": "C-PEC/C-SEC · CSTDs · spill kits · PPE · transport",
       "theme": "danger",
       "primaryRefs": [
-        "USP <800> §5–13",
+        "USP <800> §2–18",
         "NIOSH HD List (current)",
-        "TJC EC.02.02.01",
-        "TJC MM.05.01.07",
-        "TJC MM.06.01.01"
+        "TJC EC.02.02.01 (pre-2026)",
+        "TJC MM.06.01.01 (pre-2026)"
       ],
       "keyMetrics": [
-        { "label": "NIOSH list structure", "value": "2024 edition: Table 1 (manufacturer special handling info and/or NTP/IARC carcinogen) · Table 2 (all other drugs meeting NIOSH criteria) — superseded the 2016 Group 1/2/3 structure" },
-        { "label": "C-PEC", "value": "Externally vented negative-pressure ISO 5 device — Class II BSC (Type A2 canopy-connected or B2 hard-ducted at 100 % exhaust) OR CACI" },
+        { "label": "NIOSH list structure", "value": "2024 edition: Table 1 (manufacturer special handling info and/or NTP/IARC carcinogen) · Table 2 (all other drugs meeting NIOSH criteria) — replaced the 2016 Group 1/2/3 structure. NIOSH added drugs in 2025; check its site for the live list [Verify in current USP chapter & state board rules]" },
+        { "label": "C-PEC", "value": "Externally vented negative-pressure ISO 5 device — Class II BSC (Type A2 canopy-connected or B2 hard-ducted at 100 % exhaust) OR CACI. Type A2 suits most HDs; B2 is typically for volatile ones" },
         { "label": "C-SEC", "value": "ISO 7 with negative pressure −0.01 to −0.03 in WC · ≥30 ACPH · externally vented (no recirculation)" },
-        { "label": "C-SCA alternative", "value": "Permitted for low-volume HD compounding · LIMITS all HD CSPs to maximum 12-hour BUD" },
-        { "label": "CSTD compounding", "value": "RECOMMENDED in C-PEC where chemical/physical compatibility allows" },
-        { "label": "CSTD administration", "value": "REQUIRED for antineoplastic HD administration when dosage form allows" },
-        { "label": "Compounding PPE", "value": "Two pairs chemo gloves (ASTM D6978) · disposable gown with documented HD permeation resistance (ASTM F739 / F903 data) · two pairs shoe covers · hair, beard, mask · eye/face protection · ≥N95 (organic-vapour + P100 combination for volatile HDs)" },
-        { "label": "Glove change", "value": "Every 30 minutes or sooner if torn / contaminated" },
-        { "label": "Gown change", "value": "Every 2–3 hours or sooner if contaminated · single-use only" },
-        { "label": "Spill kits", "value": "At every HD touchpoint — receiving, storage, prep, transport, administration" },
-        { "label": "Spill > 5 mL", "value": "Trained spill responders only · consider P100 PAPR · evacuate non-essential staff" },
-        { "label": "Medical surveillance", "value": "Baseline + every 2–3 years for significant HD handlers · post-exposure evaluation triggered by spill / splash events" }
+        { "label": "C-SCA alternative", "value": "Permitted · ≥12 ACPH, fixed walls, negative and externally vented · limits HD CSPs to Category 1 BUDs (12 h room temp / 24 h refrigerated)" },
+        { "label": "CSTD compounding", "value": "Recommended (should) when the dosage form allows. It never replaces the C-PEC" },
+        { "label": "CSTD administration", "value": "Required (must) for antineoplastic HDs when the dosage form allows" },
+        { "label": "Compounding PPE", "value": "Two pairs chemo gloves (ASTM D6978) · disposable gown shown to resist HDs, closing in the BACK, with long sleeves and closed cuffs · head, hair and shoe covers, with a second pair of shoe covers for the C-SEC · goggles for splash risk outside a C-PEC · respirator when the task needs one (a surgical mask is not one)" },
+        { "label": "Glove change", "value": "Must change when torn, punctured or contaminated. Should change every 30 minutes unless the maker’s data say otherwise" },
+        { "label": "Gown change", "value": "Per the manufacturer’s permeation data; with no data, every 2–3 hours, or right after a spill or splash · disposable, never reused" },
+        { "label": "Spill kits", "value": "Wherever HDs are routinely handled, including receiving" },
+        { "label": "HD spills", "value": "Trained people only · warning signs to limit access · suitable PPE and respirator · documented. USP sets no volume cut-off; your SOP defines small and large" },
+        { "label": "Medical surveillance", "value": "USP <800> §18 recommends a program for HD handlers: baseline, periodic and after-exposure checks. Your facility sets the interval [Verify in current USP chapter & state board rules]" }
       ],
       "checkpoints": [
         {
-          "id": "HD-01",
+          "id": "HD-01", "level": "usp",
           "objective": "Current NIOSH HD list adopted and assessment of risk on file",
-          "criterion": "Facility's HD list reviewed against current NIOSH publication within 12 months; written assessment of risk (AOR) on file for any drugs handled in alternative containment",
-          "evidence": ["AOR document signed by P&T or pharmacy leadership", "NIOSH list version on file with comparison date"],
+          "criterion": "Facility's HD list reviewed against current NIOSH publication within 12 months; a written assessment of risk (AoR), reviewed every 12 months, for any drug or dosage form handled without every <800> containment step. No AoR means full containment",
+          "evidence": ["AoR document with review date", "NIOSH list version on file with comparison date"],
           "tjcFocus": "EC.02.02.01"
         },
         {
-          "id": "HD-02",
+          "id": "HD-02", "level": "mixed",
           "objective": "C-PEC externally vented and certified",
-          "criterion": "Class II BSC (A2 canopy-connected or B2 hard-ducted) or CACI, externally vented; certification within 6 months; airflow alarm functional; HEPA pre-filter change-out documented per manufacturer",
-          "evidence": ["Manufacturer specification sheet", "Most recent CO certification", "Airflow alarm test record"],
+          "criterion": "Class II BSC (A2 canopy-connected or B2 hard-ducted) or CACI, externally vented; certification within 6 months; after any power loss, compounding stops until the C-PEC is decontaminated, cleaned, disinfected and recovered",
+          "evidence": ["Manufacturer specification sheet", "Most recent CO certification", "Alarm test record, if fitted (good practice)"],
           "tjcFocus": "EC.02.05.01 / EC.02.02.01"
         },
         {
-          "id": "HD-03",
+          "id": "HD-03", "level": "mixed",
           "objective": "CSTDs used during administration of antineoplastics",
-          "criterion": "Direct observation: CSTD on every antineoplastic line; closed-system maintained from spike to administration; staff explain the closed-system principle and identify CSTD failure modes",
+          "criterion": "Direct observation: a CSTD is used to give antineoplastic HDs whenever the dosage form allows. Good practice: staff can explain how it works and what to do if it fails",
           "evidence": ["Direct observation", "Procurement records for CSTD inventory", "Nursing competency records"],
           "tjcFocus": "MM.06.01.01"
         },
         {
-          "id": "HD-04",
-          "objective": "Spill kits at all HD touchpoints with named, trained responders",
-          "criterion": "Spill kits within reach at every HD receiving, storage, prep, transport, and administration location; contents intact and within expiry; named, trained spill-response personnel posted on each shift",
+          "id": "HD-04", "level": "mixed",
+          "objective": "Spill kits and trained responders where HDs are handled",
+          "criterion": "Kits available wherever HDs are routinely handled, with trained staff available whenever HDs are handled. Good practice: check kit contents on a schedule and post who responds on each shift",
           "evidence": ["Walkthrough of spill-kit locations", "Spill-kit inspection log", "Spill-response training roster"],
-          "tjcFocus": "EC.02.02.01 EP 1, 8"
+          "tjcFocus": "EC.02.02.01"
         },
         {
-          "id": "HD-05",
+          "id": "HD-05", "level": "practice",
           "objective": "Medical surveillance program in place for HD handlers",
-          "criterion": "Baseline health questionnaire on file at hire; reassessment every 2–3 years; post-exposure medical evaluation triggered for spill or splash events; records secured per HIPAA",
+          "criterion": "A written program covers baseline, periodic and after-exposure assessment, with confidential records. USP <800> recommends this rather than fixing an interval [Verify in current USP chapter & state board rules]",
           "evidence": ["Occupational-health partnership documentation", "De-identified surveillance summary", "Post-exposure SOP"],
           "tjcFocus": "EC.02.02.01 / HR.01.04.01"
         }
@@ -270,61 +267,60 @@
       "id": "compounding-bud-labeling",
       "moduleNumber": "05",
       "title": "Compounding · BUD · Security · Labeling",
-      "tag": "Cat 1/2/3 · immediate-use · MFR/CR · NPSG.03.04.01",
+      "tag": "Cat 1/2/3 · immediate-use · MFR/CR · labeling",
       "theme": "warning",
       "primaryRefs": [
-        "USP <797> §9–12",
-        "TJC MM.04.01.01",
-        "TJC MM.05.01.01",
-        "TJC MM.05.01.07",
-        "TJC MM.05.01.09",
-        "TJC MM.05.01.11",
-        "TJC NPSG.03.04.01"
+        "USP <797> §1.3, §11–14, §20",
+        "TJC MM.04.01.01 (pre-2026)",
+        "TJC MM.05.01.07 (pre-2026)",
+        "TJC MM.05.01.09 (pre-2026)",
+        "TJC NPG.14.03.01 (2026)"
       ],
       "keyMetrics": [
-        { "label": "Immediate-use", "value": "≤4 h administration window from prep start (USP 797 2023 — extended from 1 h legacy) · single patient/single dose · ≤3 different sterile products · ≤2 entries per container · HDs only per USP <800>, antineoplastics requiring full HD handling excluded" },
+        { "label": "Immediate-use", "value": "Administration starts within 4 h of beginning preparation · ≤3 different sterile products · trained staff, SOPs and compatibility evidence · single-dose containers for one patient only · labeled unless the preparer gives it or watches · HDs still follow USP <800>" },
         { "label": "Category 1", "value": "ISO 5 PEC in unclassified SCA · 12 h CRT / 24 h refrigerated · no frozen" },
         { "label": "Category 2", "value": "ISO 5 in ISO 7 + ISO 8 cleanroom · BUD per method × component status × storage × sterility test. No test: aseptic all-sterile 4/10/45 d · aseptic with ≥1 nonsterile component 1/4/45 d · terminally sterilized 14/28/45 d. Sterility tested: aseptic 30/45/60 d · terminally sterilized 45/60/90 d (RT/refrig/frozen)" },
-        { "label": "Category 3 (NEW 2023)", "value": "Cleanroom + enhanced controls · sterility + endotoxin + container-closure integrity + stability data (all mandatory) · personnel q3 mo · max BUDs aseptically processed 60/90/120 d, terminally sterilized 90/120/180 d" },
-        { "label": "Label required", "value": "Patient ID · drug + amount · diluent + volume · route · storage · BUD (date AND time) · facility · lot · auxiliary labeling" },
-        { "label": "Pharmacist quality release", "value": "Verifies labeling · identity · quantity · integrity · BUD · documentation BEFORE every dispense" },
-        { "label": "Documentation retention", "value": "Minimum 3 years (state may require longer — apply more stringent standard)" }
+        { "label": "Category 3 (NEW 2023)", "value": "Cleanroom + enhanced controls · sterility test, container-closure integrity, particulate testing for injections and ophthalmic solutions, and a stability study · endotoxin test for injectables from nonsterile components · personnel every 3 months · max BUDs aseptically processed 60/90/120 d, terminally sterilized 90/120/180 d" },
+        { "label": "Container label (USP <797> §13)", "value": "Internal ID number · active ingredients with amount or concentration · storage if not room temperature · BUD · dosage form · total amount if not obvious · single-dose or multiple-dose statement if it applies" },
+        { "label": "Also on the labeling, as it applies", "value": "Route · special handling · warnings · facility name and contact if sent outside. Patient name and other items come from state law or facility policy" },
+        { "label": "Release check (USP <797> §12)", "value": "Look at the CSP, match it and its label to the order, and check the container closure BEFORE release. State law or facility policy says a pharmacist must do it" },
+        { "label": "Documentation retention", "value": "NABP’s inspection form says USP asks for 2 years, readily retrievable. States often ask for longer, so follow the longest rule [Verify in current USP chapter & state board rules]" }
       ],
       "checkpoints": [
         {
-          "id": "BUD-01",
+          "id": "BUD-01", "level": "mixed",
           "objective": "BUD policy reflects USP 797 (2023 revised) including Category 3",
-          "criterion": "Facility policy explicitly references Category 1, 2, AND 3; immediate-use window stated as ≤4 hours from prep start; BUD tables match the 2023 framework",
+          "criterion": "Facility policy explicitly references Category 1, 2, AND 3; immediate-use stated as administration starting within 4 hours of beginning preparation; BUD tables match the 2023 framework",
           "evidence": ["Compounding policy version", "BUD reference table at point of use"],
-          "tjcFocus": "MM.05.01.07 EP 1"
+          "tjcFocus": "MM.05.01.07"
         },
         {
-          "id": "BUD-02",
+          "id": "BUD-02", "level": "usp",
           "objective": "BUDs assigned in Compounding Records match category and storage",
           "criterion": "Random sample of 10 recent CRs: BUD recorded matches the category, storage condition, and (if applicable) sterility-test status. No Category 2 or 3 BUDs assigned to CSPs prepared in an SCA.",
           "evidence": ["10 CR samples", "Cross-reference to MFR BUD basis"],
           "tjcFocus": "MM.05.01.07"
         },
         {
-          "id": "LBL-01",
+          "id": "LBL-01", "level": "mixed",
           "objective": "Every CSP label contains all required elements",
-          "criterion": "Random sample of 5 dispensed CSPs: labels contain patient ID · drug + amount · diluent + volume · route · storage · BUD with date AND time · facility · lot · applicable auxiliary labeling",
+          "criterion": "Random sample of 5 dispensed CSPs: each has the USP <797> §13 items above, plus whatever your state board and facility add (often patient name, diluent and volume, route)",
           "evidence": ["Direct sampling on the dispensing line", "MFR labeling specification"],
-          "tjcFocus": "MM.05.01.11 / NPSG.03.04.01"
+          "tjcFocus": "MM.05.01.09. NPG.14.03.01 covers labeling in procedural areas"
         },
         {
-          "id": "SEC-01",
+          "id": "SEC-01", "level": "practice",
           "objective": "Medication security maintained throughout IV room and storage",
-          "criterion": "All medications inaccessible to unauthorized personnel; controlled substances per DEA + state; HD storage segregated and labeled; high-alert and LASA separation per facility policy; refrigerator/freezer access restricted with continuous temp monitoring and alarming",
+          "criterion": "All medications inaccessible to unauthorized personnel; controlled substances per DEA + state; HD storage segregated and labeled; high-alert and LASA separation per facility policy; temperatures checked each open day or recorded continuously. These come mostly from law, accreditation and facility policy, not USP <797>",
           "evidence": ["Walkthrough", "Access-control records", "Temperature-monitoring system"],
-          "tjcFocus": "MM.04.01.01 EPs 1–6"
+          "tjcFocus": "MM.04.01.01"
         },
         {
-          "id": "REL-01",
-          "objective": "Pharmacist quality release before every dispense",
-          "criterion": "CR shows pharmacist signature confirming labeling, identity, quantity, integrity, BUD, and documentation completeness BEFORE the CSP is released. No CSP released without all five verifications.",
-          "evidence": ["CR samples with verification fields populated", "Quality release SOP"],
-          "tjcFocus": "MM.05.01.01 / MM.05.01.09"
+          "id": "REL-01", "level": "mixed",
+          "objective": "Release check before every dispense",
+          "criterion": "Records show the CSP, its label and its container closure were inspected before release, and again right before dispensing if not released the same day. A pharmacist’s signature is a state or facility rule; follow yours",
+          "evidence": ["CR samples with verification fields populated", "Release SOP"],
+          "tjcFocus": "MM.05.01.01"
         }
       ]
     }
@@ -334,11 +330,11 @@
     { "code": "MM.04.01.01", "topic": "Storage — temperature, security, HD segregation" },
     { "code": "MM.05.01.01", "topic": "Pharmacist review and verification" },
     { "code": "MM.05.01.07", "topic": "Compounding standards (USP 797/800)" },
-    { "code": "MM.05.01.11", "topic": "Labeling completeness" },
+    { "code": "MM.05.01.09", "topic": "Labeling completeness" },
     { "code": "MM.06.01.01", "topic": "Safe administration · CSTDs for HDs" },
     { "code": "IC.02.02.01", "topic": "Cleaning, disinfection, sporicidal program" },
     { "code": "EC.02.02.01", "topic": "HD program · spill kits · training" },
     { "code": "HR.01.05.03", "topic": "Initial and ongoing competency" },
-    { "code": "NPSG.03.04.01", "topic": "Label every medication and container" }
+    { "code": "NPG.14.03.01", "topic": "2026 number, checked. Label medications and containers in perioperative and procedural settings (was NPSG.03.04.01)" }
   ]
 }

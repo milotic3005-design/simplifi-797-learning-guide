@@ -6,14 +6,14 @@
       "id": "2-1",
       "title": "USP 797 Primary Engineering Controls (PEC)",
       "objectives": [
-        "Identify the three major types of PECs and state which types are appropriate for hazardous vs non-hazardous drug compounding",
+        "Identify the major types of PECs and state which types are appropriate for hazardous vs non-hazardous drug compounding",
         "Explain how a laminar airflow workbench maintains an ISO 5 environment",
         "Describe PEC certification requirements under USP 797 (2023)"
       ],
       "sections": [
         {
           "heading": "What is a Primary Engineering Control?",
-          "body": "A Primary Engineering Control (PEC) is the piece of equipment that directly provides the ISO 5 environment in which sterile compounding occurs. It is your first line of defense against microbial and particulate contamination of the CSP. The ISO 5 environment (≤3,520 particles/m³ at ≥0.5 µm and ≤29 particles/m³ at ≥5 µm per ISO 14644-1) is achieved through HEPA-filtered, unidirectional airflow that continuously sweeps the work zone. Every critical site — every needle, vial septum, bag port, and syringe tip — must remain within this HEPA-filtered airstream throughout compounding. There is no substitute for the PEC; if the PEC fails or is offline, compounding stops."
+          "body": "A Primary Engineering Control (PEC) is the piece of equipment that directly provides the ISO 5 environment in which sterile compounding occurs. It is your first line of defense against microbial and particulate contamination of the CSP. The ISO 5 environment (≤3,520 particles/m³ at ≥0.5 µm) is achieved through HEPA-filtered, unidirectional airflow that continuously sweeps the work zone. Every critical site — every needle, vial septum, bag port, and syringe tip — must remain within this HEPA-filtered airstream throughout compounding. There is no substitute for the PEC; if the PEC fails or is offline, compounding stops."
         },
         {
           "heading": "Laminar Airflow Workbench (LAF) — non-hazardous only",
@@ -21,23 +21,23 @@
         },
         {
           "heading": "Biological Safety Cabinet (BSC) — hazardous drugs",
-          "body": "The Biological Safety Cabinet Class II provides both product protection and operator/environmental protection. Unlike a LAF workbench, a BSC draws room air through a front intake grill and recirculates HEPA-filtered air in a negative-pressure design that captures hazardous drug aerosols before they can reach the operator or escape into the room. Class II Type A2 BSCs recirculate 70% of HEPA-filtered air and exhaust 30% through a HEPA filter — these may be used for hazardous drug compounding but ideally in a dedicated C-SEC. Class II Type B2 BSCs exhaust 100% of air to the outside through dedicated hard-duct connection — these provide maximum containment and are the preferred C-PEC for antineoplastic compounding."
+          "body": "The Biological Safety Cabinet Class II provides both product protection and operator/environmental protection. Unlike a LAF workbench, a BSC draws room air through a front intake grill and recirculates HEPA-filtered air in a negative-pressure design that captures hazardous drug aerosols before they can reach the operator or escape into the room. Class II Type A2 BSCs recirculate 70% of HEPA-filtered air and exhaust 30% through a HEPA filter — for sterile HDs these must be externally vented and sit in a negative-pressure C-SEC. USP <800> says type A2 suits most HDs. Class II Type B2 BSCs exhaust 100% of air to the outside through dedicated hard-duct connection — these are typically used for volatile HDs."
         },
         {
-          "heading": "Compounding Aseptic Containment Isolator (CACI) — maximum protection",
-          "body": "The CACI is a glove-box style isolator in which the operator works through permanently attached gloves into a sealed, HEPA-filtered, negative-pressure chamber. Because the operator never directly contacts the compounding environment, the CACI provides the highest level of product protection and operator containment simultaneously. CACIs are increasingly preferred for high-volume hazardous drug compounding. Their limitation is operational — the gloves restrict dexterity and manipulations are slower. Compounding Aseptic Isolators (CAI, non-containment version) are used for non-hazardous drugs and provide ISO 5 through a positive-pressure isolated chamber."
+          "heading": "Compounding Aseptic Containment Isolator (CACI) — an enclosed option",
+          "body": "The CACI is a glove-box style isolator in which the operator works through permanently attached gloves into a sealed, HEPA-filtered, negative-pressure chamber. Because the operator never directly contacts the compounding environment, the CACI protects both the product and the operator. It is a containment option for hazardous drugs, and like a BSC it must be externally vented and sit in a negative-pressure room. Their limitation is operational — the gloves restrict dexterity and manipulations are slower. Compounding Aseptic Isolators (CAI, non-containment version) are used for non-hazardous drugs and provide ISO 5 through a positive-pressure isolated chamber."
         },
         {
           "heading": "PEC certification requirements",
-          "body": "All PECs must be certified by a qualified Certifying Organization (CO) at minimum every 6 months. Certification includes: HEPA filter integrity testing (DOP or PAO challenge), airflow velocity measurement, and particle count verification. Additional certification events are required when a PEC is moved, serviced, repaired, or when routine certification fails. Certification reports must be retained as part of the pharmacy's documentation ecosystem. A PEC with a lapsed certification is not compliant for use — compounding in an uncertified PEC is the same as compounding in an uncontrolled environment."
+          "body": "All PECs must be certified before first use and at least every 6 months, while people are working in them (dynamic conditions). Certification includes: HEPA filter integrity testing (DOP or PAO challenge), airflow velocity measurement, particle counts, and a smoke study that shows air sweeping past the critical sites. Recertification is also needed after changes that could affect airflow or air quality, such as moving the PEC, redesigning the room or a major service. Certification reports must be retained as part of the pharmacy's documentation ecosystem. A PEC with a lapsed certification is out of compliance, because nobody can show that it still gives ISO 5 air."
         }
       ],
       "keyTerms": [
         { "term": "Primary Engineering Control (PEC)", "definition": "Equipment that provides the ISO 5 compounding environment through HEPA-filtered unidirectional airflow — includes LAF workbenches, BSCs, and isolators." },
-        { "term": "ISO 5", "definition": "Airborne particulate cleanliness class per ISO 14644-1: ≤3,520 particles/m³ at ≥0.5 µm and ≤29 particles/m³ at ≥5 µm — required for the direct compounding surface in all sterile compounding. (Legacy 'Class 100' = particles per cubic foot under retired FS 209E.)" },
-        { "term": "HEPA filter", "definition": "High-Efficiency Particulate Air filter capturing ≥99.97% of particles ≥0.3 µm — the core filtration component of all PECs." },
+        { "term": "ISO 5", "definition": "Airborne particulate cleanliness class per ISO 14644-1: ≤3,520 particles/m³ at ≥0.5 µm — required for the direct compounding surface in all sterile compounding. (Legacy 'Class 100' = particles per cubic foot under retired FS 209E.)" },
+        { "term": "HEPA filter", "definition": "High-Efficiency Particulate Air filter capturing at least 99.97% of particles 0.3 µm in size — the core filtration component of all PECs." },
         { "term": "First air", "definition": "Air that exits the HEPA filter before contacting any surface — the cleanest air in the PEC; all critical sites must be in first air during compounding." },
-        { "term": "Certifying Organization (CO)", "definition": "A qualified third-party firm that performs PEC and SEC certification testing per established standards — must be used for all required certification events." }
+        { "term": "Certifying Organization (CO)", "definition": "The qualified people or firm that test PECs and rooms against established standards. The designated person must review their reports." }
       ],
       "clinicalExample": {
         "scenario": "Your infusion pharmacy's current setup uses a horizontal laminar airflow workbench for all IV preparations including weekly cyclophosphamide and paclitaxel for your oncology patients. A newly hired pharmacist tells you this is incorrect.",
@@ -52,8 +52,8 @@
         },
         {
           "question": "How often must a PEC be certified under USP 797 (2023)?",
-          "answer": "At minimum every 6 months by a qualified Certifying Organization",
-          "explanation": "Certification covers HEPA filter integrity, airflow velocity, and particle counts. Any PEC that is moved, serviced, or fails routine certification requires immediate re-certification before being returned to service."
+          "answer": "Before first use and at least every 6 months",
+          "explanation": "Certification covers HEPA filter integrity, airflow, particle counts and a smoke study. A PEC that is moved, has major service or fails must be certified again before use."
         },
         {
           "question": "What is 'first air' and why does it matter for aseptic technique?",
@@ -77,26 +77,26 @@
         },
         {
           "heading": "Full cleanroom suite: ISO 7 buffer room + ISO 8 anteroom",
-          "body": "A full cleanroom suite consists of at minimum an ISO 8 anteroom connected to an ISO 7 buffer room housing the PEC. The anteroom (ISO 8) is where garbing occurs and where supplies are staged before entering the buffer room. The buffer room (ISO 7) houses the PEC and is where compounding takes place. ISO 7 requires ≤352,000 particles/m³ (≥0.5 µm) and must receive ≥30 total air changes per hour (ACPH), with ≥15 ACPH from HEPA-filtered supply air. The buffer room must be maintained at positive pressure relative to the anteroom (and anteroom at positive pressure relative to general pharmacy) for non-hazardous drug compounding. These pressure differentials are maintained to prevent less-clean air from migrating into cleaner zones."
+          "body": "A full cleanroom suite consists of at minimum an ISO 8 anteroom connected to an ISO 7 buffer room housing the PEC. The anteroom (ISO 8) is where garbing occurs and where supplies are staged before entering the buffer room. The buffer room (ISO 7) houses the PEC and is where compounding takes place. ISO 7 requires ≤352,000 particles/m³ (≥0.5 µm) and must receive ≥30 total air changes per hour (ACPH), all HEPA-filtered, with at least 15 of them from the HVAC through ceiling filters. The PEC may supply the rest. The buffer room must be maintained at positive pressure relative to the anteroom (and the anteroom positive to the general pharmacy), by at least 0.020 inch of water column at each step, for non-hazardous drug compounding. These pressure differentials are maintained to prevent less-clean air from migrating into cleaner zones."
         },
         {
           "heading": "Segregated Compounding Area (SCA)",
-          "body": "An SCA is a designated space that contains an ISO 5 PEC but does not meet cleanroom suite specifications — it lacks the ISO 7 buffer room and ISO 8 anteroom. The space is not ISO-classified. Many community pharmacies, small hospitals, and infusion suites operate with SCAs. An SCA is a legitimate and compliant compounding environment — it simply comes with a hard BUD ceiling: Category 1 only, meaning 12 hours at controlled room temperature or 24 hours refrigerated. No matter how sophisticated the PEC or how skilled the compounder, a CSP prepared in an SCA cannot be assigned Category 2 BUDs. This is not punitive — it reflects that the background environment has not been controlled to the level required to support longer-dated preparations."
+          "body": "An SCA is a designated space that contains an ISO 5 PEC but does not meet cleanroom suite specifications — it lacks the ISO 7 buffer room and ISO 8 anteroom. The space is not ISO-classified, but its boundary must be clearly marked and it must be away from doors to the outside, traffic, restrooms and food preparation. Many community pharmacies, small hospitals, and infusion suites operate with SCAs. An SCA is a legitimate and compliant compounding environment — it simply comes with a hard BUD ceiling: Category 1 only, meaning 12 hours at controlled room temperature or 24 hours refrigerated. No matter how sophisticated the PEC or how skilled the compounder, a CSP prepared in an SCA cannot be assigned Category 2 BUDs. This is not punitive — it reflects that the background environment has not been controlled to the level required to support longer-dated preparations."
         },
         {
           "heading": "Pressure differential requirements",
-          "body": "For non-hazardous compounding, pressure differentials must be positive: buffer room is at positive pressure relative to anteroom, and anteroom is at positive pressure relative to general pharmacy. This means air flows outward from the cleaner space to the less clean space, preventing contamination from migrating inward. The differential must be maintained at all times, including during supply deliveries and personnel traffic. For hazardous drug compounding, the C-SEC (containment SEC) must maintain negative pressure relative to adjacent areas — typically -0.01 to -0.03 inches water column — to contain drug aerosols within the hazardous drug preparation area. Pressure differentials must be continuously monitored and documented."
+          "body": "For non-hazardous compounding, pressure differentials must be positive: buffer room is at positive pressure relative to anteroom, and anteroom is at positive pressure relative to general pharmacy. This means air flows outward from the cleaner space to the less clean space, preventing contamination from migrating inward. The differential must be maintained at all times, including during supply deliveries and personnel traffic. For hazardous drug compounding, the C-SEC (containment SEC) must maintain negative pressure relative to adjacent areas — typically -0.01 to -0.03 inches water column — to contain drug aerosols within the hazardous drug preparation area. Pressure must be monitored continuously, and the readings reviewed and documented at least daily on compounding days. An anteroom that opens into a negative-pressure HD room must be ISO 7, because its air is pulled into that room."
         },
         {
           "heading": "Certification of the SEC",
-          "body": "Like the PEC, the SEC must be certified every 6 months by a qualified CO. SEC certification includes: particle count measurements at defined locations throughout the ISO 7 and ISO 8 areas; verification of airflow direction and pressure differentials; HVAC performance verification against the ≥30 ACPH (≥15 ACPH from HEPA supply) requirement; and HEPA filter integrity testing. If the SEC fails certification, it must not be used for Category 2 compounding until corrected and re-certified. During SEC downtime, operations may continue using SCA protocols with Category 1 BUDs only."
+          "body": "Like the PEC, the SEC must be certified before first use and at least every 6 months. SEC certification includes: particle count measurements at defined locations throughout the ISO 7 and ISO 8 areas; verification of airflow direction and pressure differentials; HVAC performance verification against the ACPH minimums (30 for ISO 7, 20 for ISO 8, at least 15 of either from the HVAC); and HEPA filter integrity testing. If the SEC fails certification, it must not be used for Category 2 compounding until corrected and re-certified. During downtime, your SOP decides what happens. One option is Category 1 BUDs only, if the space still meets every SCA requirement and the PEC still gives certified ISO 5 air."
         }
       ],
       "keyTerms": [
-        { "term": "Secondary Engineering Control (SEC)", "definition": "The controlled room environment that contains the PEC — either a full cleanroom suite (ISO 7 + ISO 8) enabling Category 2 BUDs, or an SCA enabling Category 1 BUDs only." },
-        { "term": "Buffer room", "definition": "The ISO 7 classified room housing the PEC where compounding occurs — requires ≥30 ACPH (≥15 from HEPA supply) and positive pressure relative to anteroom." },
-        { "term": "Anteroom", "definition": "The ISO 8 classified transitional space for garbing and material staging between the general pharmacy and the buffer room." },
-        { "term": "Air changes per hour (ACPH)", "definition": "The number of times per hour the total air volume of a room is replaced — ISO 7 buffer rooms require ≥30 ACPH total with ≥15 from HEPA-filtered supply." },
+        { "term": "Secondary Engineering Control (SEC)", "definition": "The controlled room environment that contains the PEC — either a full cleanroom suite (ISO 7 + ISO 8) enabling Category 2 and 3 BUDs, or an SCA enabling Category 1 BUDs only." },
+        { "term": "Buffer room", "definition": "The ISO 7 classified room housing the PEC where compounding occurs — requires ≥30 ACPH (≥15 from the HVAC through ceiling HEPA filters) and positive pressure relative to anteroom." },
+        { "term": "Anteroom", "definition": "The ISO 8 classified transitional space for garbing and material staging between the general pharmacy and the buffer room (ISO 7 if it opens into a negative-pressure HD room)." },
+        { "term": "Air changes per hour (ACPH)", "definition": "The number of times per hour the total air volume of a room is replaced — ISO 7 buffer rooms require ≥30 ACPH total with ≥15 from the HVAC through ceiling HEPA filters." },
         { "term": "Pressure differential", "definition": "The maintained difference in air pressure between adjacent spaces — positive pressure (cleaner space at higher pressure) prevents contamination migration; negative pressure (for HD areas) contains drug aerosols." }
       ],
       "clinicalExample": {
@@ -107,13 +107,13 @@
       "selfCheck": [
         {
           "question": "Your hospital's ISO 7 buffer room HVAC system fails on a Friday afternoon. Patient preparations are urgently needed. What can you do while the HVAC is being repaired?",
-          "answer": "You may continue compounding using SCA protocols — but only Category 1 BUDs (12h room temp / 24h refrigerated) apply until the buffer room is recertified",
-          "explanation": "Without a functioning ISO 7 environment, you cannot support Category 2 BUDs. SCA-level operations are still available if you have an ISO 5 PEC in a designated area. Patient care can continue but preparations must be labeled with Category 1 BUDs and administration timing adjusted accordingly."
+          "answer": "Follow your SOP for HVAC failure. If the space meets every SCA requirement and the PEC still gives ISO 5 air, you may compound with Category 1 BUDs only (12 h room temp / 24 h refrigerated) until the room is back in a certified state",
+          "explanation": "Without a functioning ISO 7 environment, you cannot support Category 2 BUDs. Falling back to SCA rules is only an option when the room layout, airflow and PEC still qualify, so decide this with the designated person and write it into your SOP before it happens. Patient care can continue but preparations must be labeled with Category 1 BUDs and administration timing adjusted accordingly."
         },
         {
-          "question": "What is the minimum ACPH requirement from HEPA-filtered supply air in an ISO 7 buffer room?",
-          "answer": "≥15 ACPH from HEPA-filtered supply air (with ≥30 ACPH total)",
-          "explanation": "The total ACPH requirement is ≥30, but at least half of those must come from HEPA-filtered supply. This ensures that a significant fraction of the buffer room air is continuously being replaced with filtered, clean air."
+          "question": "What is the minimum ACPH requirement from the HVAC system (not the PEC) in an ISO 7 buffer room?",
+          "answer": "≥15 ACPH through HEPA filters in the ceiling (with ≥30 ACPH total)",
+          "explanation": "The total is at least 30 ACPH, all HEPA-filtered. At least 15 must come from the HVAC through ceiling HEPA filters; the PEC may add the rest. If you count the PEC’s share, it must stay on."
         },
         {
           "question": "For non-hazardous compounding, which direction should air flow at the anteroom-to-buffer-room boundary?",
