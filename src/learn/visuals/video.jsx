@@ -1,6 +1,9 @@
 import { Figure } from "./kit";
 
 // Files live in public/video. preload="none" keeps the lesson quick: the video downloads only after Play.
+// Until it has loaded, Chrome ignores a click on the picture itself, so startOnClick handles the first one.
+const startOnClick = (e) => { if (e.currentTarget.readyState === 0) e.currentTarget.play().catch(() => {}); };
+
 export function FirstAirVideo() {
   return (
     <Figure
@@ -12,6 +15,7 @@ export function FirstAirVideo() {
         controls
         playsInline
         preload="none"
+        onClick={startOnClick}
         width="1280"
         height="720"
         poster="/video/clean-air-in-the-hood.webp"
