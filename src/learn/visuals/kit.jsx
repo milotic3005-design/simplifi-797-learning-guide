@@ -22,7 +22,12 @@ export function T({ x, y, t, size = 13, w = 400, fill = C.ink, a = "start", lh =
 }
 
 export function Box({ x, y, w, h, fill = C.paper, stroke = C.ink, sw = 1.5, r = 3, dash }) {
-  return <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} stroke={stroke} strokeWidth={sw} strokeDasharray={dash} />;
+  return (
+    <>
+      {!dash && fill !== "none" && <rect x={x} y={y + 2.4} width={w} height={h} rx={r} className="pa-shadow" />}
+      <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} stroke={stroke} strokeWidth={sw} strokeDasharray={dash} />
+    </>
+  );
 }
 
 // Arrow along a path. Set `flow` for the moving-dash airflow look.

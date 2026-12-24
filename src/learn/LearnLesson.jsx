@@ -4,6 +4,9 @@ import { learnKey } from "./progress";
 import { VISUALS } from "./visuals";
 import Rich from "./Rich";
 import Quiz from "./Quiz";
+import Picture from "./art/Picture";
+import Scene from "./art/Scene";
+import "./art/art.css";
 
 const SECTIONS = [["goals", "Objectives"], ["explain", "Explanation"], ["how", "How-to steps"], ["mistakes", "Common mistakes"], ["rules", "Rules"], ["quiz", "Quiz"]];
 
@@ -52,10 +55,16 @@ export default function LearnLesson({ module: m, lessonState, updateLesson }) {
 
           <section id="lv-explain" tabIndex={-1}>
             <h2>The plain-language explanation</h2>
-            {m.explain.map((e) => (
+            <Scene key={m.n} n={m.n} />
+            {m.explain.map((e, i) => (
               <div key={e.h} className="lv-topic">
-                <h3>{e.h}</h3>
-                {e.p.map((p) => <p key={p}><Rich>{p}</Rich></p>)}
+                <div className="pc pc-idea">
+                  <Picture id={`m${m.n}-e${i}`} />
+                  <div className="pc-words">
+                    <h3>{e.h}</h3>
+                    {e.p.map((p) => <p key={p}><Rich>{p}</Rich></p>)}
+                  </div>
+                </div>
                 {e.visuals.map((v) => <Visual key={v} id={v} />)}
               </div>
             ))}
@@ -77,12 +86,15 @@ export default function LearnLesson({ module: m, lessonState, updateLesson }) {
 
           <section id="lv-mistakes" tabIndex={-1}>
             <h2>Common mistakes and why they matter</h2>
-            <ul className="lv-mistakes">
-              {m.mistakes.map((x) => (
-                <li key={x.m}>
+            <ul className="lv-mistakes pc-grid">
+              {m.mistakes.map((x, i) => (
+                <li key={x.m} className="pc">
+                  <Picture id={`m${m.n}-x${i}`} />
+                  <div className="pc-words">
                   <h3>{x.m}</h3>
                   <p><strong>Why it matters:</strong> {x.why}</p>
                   <p><strong>Instead:</strong> <Rich>{x.fix}</Rich></p>
+                  </div>
                 </li>
               ))}
             </ul>

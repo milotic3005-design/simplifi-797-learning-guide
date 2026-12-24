@@ -19,6 +19,7 @@ An interactive study site for students, technicians and pharmacists.
 |---|---|
 | Lesson text, steps, mistakes, rules, quizzes | `src/learn/content.js` |
 | Diagrams | `src/learn/visuals/` |
+| `src/learn/art/` | The cut-paper pictures (`Picture.jsx`), step-by-step animations (`Scene.jsx`), home page drawing (`HomeScene.jsx`) and their colors (`art.css`) |
 | Disclaimer wording | `src/learn/Disclaimer.jsx` |
 | Colors and spacing of the lessons | `src/learn/learn.css` |
 | Older reference section | `src/data/` and `src/views/` |
