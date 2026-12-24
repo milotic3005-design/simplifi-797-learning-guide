@@ -2,6 +2,7 @@
 // Ids: "m3-e1" is module 3, explanation 2; "m3-x0" is module 3, mistake 1 (both counted from 0, in content.js order).
 // A picture is 320 by 180. Each entry is [description for screen readers, drawing].
 import { Ampule, Bag, Bin, Bottle, Calendar, Card, Clock, Disc, Dots, Drop, Gauge, Germ, Ground, Hand, Hood, Lens, Page, Person, Plate, Put, Seal, Sheet, Sign, Syringe, Union, Vial, Wavy, Way, Wipe, Words } from "./things";
+import REF_PICS from "./refPics";
 
 const Stroke = ({ d, f = "ink-2", sw = 2.4, dash }) => <path d={d} fill="none" stroke={`var(--a-${f})`} strokeWidth={sw} strokeDasharray={dash} strokeLinecap="round" strokeLinejoin="round" />;
 const Door = ({ x, y }) => <Put x={x} y={y}><Card x={0} y={0} w={54} h={112} r={3} f="ink-2" e="ink" /><Sheet d="M4 4L-30 14V118L4 108z" f="blue-floor" e="blue-deep" /><circle cx="-23" cy="66" r="3" fill="var(--a-blue-deep)" /></Put>;
@@ -149,7 +150,7 @@ const PICS = {
 };
 
 export default function Picture({ id, decorative }) {
-  const [label, art] = PICS[id];
+  const [label, art] = PICS[id] || REF_PICS[id];
   return (
     <svg className="pc-pic" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": label })}>
       {art}

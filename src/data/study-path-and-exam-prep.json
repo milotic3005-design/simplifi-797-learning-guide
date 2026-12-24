@@ -34,13 +34,13 @@
         "rationale": "Sterilization methods and BET testing build on everything prior — you need to understand what sterility means before you learn how to verify it. Hazardous drug content is last because it overlays an additional safety layer on top of all preceding concepts."
       }
     ],
-    "studyTip": "After Phase 1, memorize the BUD table until you can recall all limits without looking. BUD category logic is the most frequently tested concept across every USP 797 competency assessment, accreditation survey, and pharmacist interview in sterile compounding."
+    "studyTip": "After Phase 1, memorize the BUD table until you can recall all limits without looking. BUD category logic comes up in competency assessments, surveys and daily work."
   },
   "examPrep": {
     "title": "High-Yield Exam and Accreditation Survey Topics",
     "categories": [
       {
-        "category": "Most Frequently Tested — BUD Rules",
+        "category": "High-yield — BUD Rules",
         "priority": "critical",
         "items": [
           "SCA vs cleanroom suite → which category of BUD is achievable",
@@ -52,67 +52,67 @@
           "Cat 2 aseptic + passing sterility test: 30d / 45d / 60d",
           "Cat 2 terminally sterilized + passing sterility test: 45d / 60d / 90d",
           "Category 3 (sterility tested, required): aseptic 60d / 90d / 120d · terminally sterilized 90d / 120d / 180d",
-          "Sterility testing extends Category 2 BUD and is mandatory for Category 3 — it does nothing for Category 1",
+          "Passing sterility testing allows a longer Category 2 limit and is required for Category 3 — it does nothing for Category 1",
           "BUD assigned at time of compounding — cannot be extended retroactively"
         ]
       },
       {
-        "category": "Most Frequently Tested — Personnel Qualification",
+        "category": "High-yield — Personnel Qualification",
         "priority": "high",
         "items": [
-          "Initial garbing competency = 3 separate successful evaluations, each with a passing GFS; media fill is completed initially, then on the ongoing cycle",
+          "Initial garbing competency = 3 passes in a row, each with a passing GFS. Aseptic manipulation competency (observation + media fill + GFS + surface sample) is done once initially",
           "GFS after garbing (initial competency): 0 CFU, total from both hands",
           "GFS performed after a media-fill test: ≤3 CFU, total from both hands",
-          "Ongoing GFS + media fill: every 6 months (Cat 1/2) · every 3 months (Cat 3)",
-          "Garbing competency re-evaluation: every 12 months (Cat 1/2) · every 6 months (Cat 3)",
-          "Media fill failure = immediate suspension, documented investigation, retraining, and successful re-qualification before independent compounding resumes",
+          "Garbing competency AND aseptic manipulation competency: every 6 months (Cat 1/2) · every 3 months (Cat 3)",
+          "Written training, and competency for staff who only oversee compounding: every 12 months",
+          "Media fill failure = document the cause, correct it, pass the re-test. Pausing that person’s compounding is facility policy, not USP text",
           "Who may observe garbing: trained assessor — cannot self-assess"
         ]
       },
       {
-        "category": "Most Frequently Tested — Engineering Controls",
+        "category": "High-yield — Engineering Controls",
         "priority": "high",
         "items": [
           "LAF (positive pressure) = never for HDs",
-          "BSC Class II = for hazardous drug compounding",
+          "Class II BSC or CACI, externally vented = for hazardous drug compounding",
           "Certification frequency: every 6 months",
           "ISO 5 inside ISO 7 = Category 2 and 3 possible",
           "ISO 5 in unclassified space (SCA) = Category 1 only",
-          "ACPH requirement: ≥30 total with ≥15 from HEPA in ISO 7; ≥20 in the ISO 8 anteroom",
-          "Buffer room ≥+0.020 in WC positive vs anteroom (non-HD); buffer temp ≤20 °C"
+          "ACPH requirement: ≥30 total in ISO 7; ≥20 in the ISO 8 anteroom; in both, ≥15 from the HVAC through ceiling HEPA filters",
+          "Buffer room ≥+0.020 in WC positive vs anteroom (non-HD); cleanroom should be ≤20 °C and ≤60% RH"
         ]
       },
       {
-        "category": "Most Frequently Tested — Cleaning",
+        "category": "High-yield — Cleaning",
         "priority": "high",
         "items": [
           "Cleaning always before disinfection — organic matter neutralizes disinfectant",
-          "Sterile 70% IPA required in ISO 5 and ISO 7 — non-sterile IPA is NOT compliant",
-          "Sporicidal agent: monthly minimum for Cat 1/2, weekly for Cat 3 — documented and rotated",
-          "Dwell time must be observed — most commonly skipped step",
-          "Cleaning direction: cleanest to most contaminated, top to bottom"
+          "Inside the PEC every cleaner, disinfectant and wiper must be sterile; elsewhere in the cleanroom sterile agents are recommended",
+          "Sporicidal agent: at least monthly; weekly for PEC, work surfaces, pass-throughs and floors if any Cat 3 is made — documented",
+          "Contact (dwell) time on the product label must be met",
+          "Cleaning direction: clean to dirty — PEC, then buffer room, then anteroom"
         ]
       },
       {
-        "category": "Most Frequently Tested — Hazardous Drugs",
+        "category": "High-yield — Hazardous Drugs",
         "priority": "critical",
         "items": [
-          "Deactivation before decontamination — order is not interchangeable",
-          "C-PEC must be negative pressure and externally vented — no exceptions",
+          "Deactivate → decontaminate → clean → disinfect, in that order",
+          "A C-PEC for sterile HD compounding must be externally vented and sit in a negative-pressure room",
           "NIOSH 2024 list uses TWO tables (Table 1 / Table 2); it replaced the 2016 three-group structure",
           "USP 800 training required for ALL HD handlers (not just pharmacy), refreshed at least every 12 months",
-          "Double chemo-rated gloves (ASTM D6978); gown must be documented HD-resistant (ASTM F739 / F903 permeation data)",
+          "Double chemo-rated gloves (ASTM D6978); gown must be shown to resist HDs and close in the back",
           "CSTD: should be used when compounding, must be used when administering antineoplastic HDs (when the dosage form allows)",
           "C-SEC: -0.01 to -0.03 inches WC negative pressure"
         ]
       },
       {
-        "category": "Most Frequently Tested — Sterilization",
+        "category": "High-yield — Sterilization",
         "priority": "high",
         "items": [
           "0.22 µm filter removes bacteria — does NOT remove endotoxins",
           "Autoclave: sterilizes but does NOT depyrogenate",
-          "Dry heat 250°C = depyrogenation (endotoxin destruction)",
+          "High dry heat (typically around 250°C) = depyrogenation (endotoxin destruction)",
           "Intrathecal endotoxin limit = 0.2 EU/kg/hr (most stringent route)",
           "Sterility testing: 14-day incubation, two temperature ranges"
         ]
@@ -122,13 +122,13 @@
   "mnemonics": [
     {
       "topic": "Garbing order",
-      "mnemonic": "Shoes → Hair → Face → Wash → Gown → Gloves",
-      "detail": "Shoe covers, hair/beard cover, face mask, 30-sec hand/forearm wash, gown, THEN sterile gloves last"
+      "mnemonic": "Shoes → Hair → Face → Wash → Gown → Rub → Gloves",
+      "detail": "One common order: shoe covers, hair/beard cover, mask, 30-second wash to the elbows, gown, alcohol hand rub, sterile gloves. Follow your SOP: the order depends on where your sink is"
     },
     {
       "topic": "HD cleaning order",
-      "mnemonic": "3 D's in order: Deactivate → Decontaminate → Disinfect",
-      "detail": "Deactivate (chemical neutralization) → Decontaminate (physical removal) → Disinfect (microbial reduction)"
+      "mnemonic": "D-D-C-D: Deactivate → Decontaminate → Clean → Disinfect",
+      "detail": "Deactivate (chemical neutralization) → Decontaminate (lift residue away) → Clean (detergent removes soil) → Disinfect (microbial reduction, in sterile areas)"
     },
     {
       "topic": "BUD categories",
@@ -147,20 +147,20 @@
     },
     {
       "topic": "EM excursion response",
-      "mnemonic": "STOP-FIND-FIX-CHECK: Stop compounding, Find root cause, Fix it (CAPA), Check (re-sample)",
-      "detail": "Action-level excursion requires: halt compounding, root cause investigation, documented CAPA with timeline, verification re-sampling"
+      "mnemonic": "STOP-FIND-FIX-CHECK: Stop and assess, Find the cause, Fix it, Check by re-sampling",
+      "detail": "Over an action level, USP <797> requires finding the cause, corrective action and an attempt to identify the organism to genus. Whether compounding halts is your SOP’s call. Re-sampling shows the fix worked"
     }
   ],
   "commonSurveyorFindings": [
-    "Non-sterile IPA used inside ISO-classified areas (sterile IPA required)",
-    "Sporicidal agent rotation not documented or schedule not written",
-    "Personnel qualification records incomplete or not immediately retrievable",
+    "Nonsterile cleaners, IPA or wipers used inside the PEC",
+    "Sporicidal applications missed or not documented",
+    "Personnel qualification records incomplete or hard to retrieve",
     "Category 2 BUDs assigned to CSPs prepared in an SCA",
-    "SOPs not reviewed within the 12-month cycle or not accessible at point of use",
-    "Garbing sequence deviation observed but not documented or corrected",
-    "PEC certification lapsed or CO credentials not verified",
-    "Endotoxin testing not performed for Category 3 CSPs or for CSPs made from nonsterile starting components",
+    "SOPs not reviewed within 12 months, or the review not documented",
+    "Garbing done in a different order from the facility’s own SOP",
+    "PEC or room certification older than 6 months",
+    "Endotoxin testing missed for injectables made from nonsterile components",
     "USP 800 training records absent for non-pharmacy staff handling HDs",
-    "EM program lacks defined sample map with pre-specified locations"
+    "Monitoring SOP does not list or map the sampling locations"
   ]
 }

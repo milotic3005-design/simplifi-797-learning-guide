@@ -1,17 +1,20 @@
 {
   "budReference": {
     "title": "BUD Quick Reference — USP 797 (2023 Revised)",
-    "note": "BUD is assigned at the time of compounding. Category 2 and 3 BUDs depend on FOUR variables: preparation method (aseptically processed vs terminally sterilized), whether any starting component was nonsterile, storage condition, and whether the batch passed sterility testing. Storage-condition changes after compounding do NOT extend a BUD.",
+    "note": "BUD is assigned at the time of compounding. Category 2 and 3 BUDs depend on FOUR variables: preparation method (aseptically processed vs terminally sterilized), whether any starting component was nonsterile, storage condition, and whether the batch passed sterility testing. The BUD also cannot run past the shortest remaining expiration date of any component, and moving a CSP to colder storage later does NOT extend it. The numbers below are upper limits, not automatic dates: stability data can only make them shorter.",
     "categories": [
       {
         "id": "immediate-use",
         "label": "Immediate-Use CSP",
         "requirements": [
-          "Single patient, single dose only",
-          "No antimicrobial preservatives required",
-          "≤3 different sterile products AND ≤2 entries per container",
-          "Administration MUST begin within 4 hours of preparation start (USP 797 2023 — extended from the 1 h legacy limit)",
-          "Hazardous drugs must be handled per USP <800>; antineoplastic HDs requiring full HD handling must not be prepared as immediate-use"
+          "Administration MUST begin within 4 hours of the start of preparation",
+          "No more than 3 different sterile products",
+          "Aseptic technique and written SOPs that keep contact with nonsterile surfaces to a minimum",
+          "Personnel trained and shown to be competent for the task, and evidence that the drugs are physically and chemically compatible",
+          "A single-dose container is used for one patient only; any unused starting component is discarded",
+          "Labeled with active ingredients and amounts, who prepared it, and the 4-hour limit — unless the preparer gives it, or watches it being given",
+          "More than one dose is allowed if every condition is met. If doses are for more than one patient, a compounding record is also required",
+          "Hazardous drugs still follow USP <800>"
         ],
         "bud": {
           "roomTemp": "Admin start ≤ 4 hours from prep start",
@@ -80,14 +83,15 @@
       {
         "id": "category-3",
         "label": "Category 3 CSP (extended-stability)",
-        "environmentRequired": "ISO 5 PEC within ISO 7 buffer + ISO 8 anteroom cleanroom suite WITH enhanced controls — more frequent monitoring, more stringent personnel qualification, and mandatory release testing",
+        "environmentRequired": "ISO 5 PEC within ISO 7 buffer + ISO 8 anteroom cleanroom suite WITH enhanced controls — more frequent monitoring, more stringent personnel qualification, and required release testing",
         "requirements": [
           "Sterility testing per USP <71> (passing) — required, not optional",
-          "Bacterial endotoxin testing per USP <85> (passing) — required",
-          "Container–closure integrity testing for the formulation",
-          "Stability data supporting the assigned BUD",
-          "Personnel re-qualification (GFS + media fill) every 3 months (vs 6 for Cat 1/2)",
-          "More frequent environmental monitoring than Category 2 — viable air monthly, surface sampling weekly"
+          "Bacterial endotoxin testing per USP <85> — required for injectable CSPs made from one or more nonsterile components",
+          "Container closure evaluated for integrity (USP <1207>) to the end of the BUD, once per formulation and container",
+          "Particulate matter testing once per formulation for injections and ophthalmic solutions",
+          "A stability-indicating study of the same formulation, in the same container-closure materials",
+          "Garbing competency and aseptic manipulation competency every 3 months (every 6 months for Category 1 and 2)",
+          "More frequent environmental monitoring than Category 2 — viable air monthly; surface sampling weekly, plus inside the PEC at the end of each batch"
         ],
         "bud": {
           "aseptic": {
@@ -109,13 +113,13 @@
     ],
     "criticalDistinctions": [
       "The second axis of the Category 2/3 table is preparation method — terminally sterilized vs aseptically processed — NOT aqueous vs nonaqueous. Aqueous/nonaqueous dating belongs to USP <795> (nonsterile compounding); applying it to CSPs is a common and consequential mix-up",
-      "Sterility testing extends BUD for Category 2 only, and is mandatory for Category 3 — it does nothing for Category 1",
+      "Passing a sterility test allows a longer BUD limit for Category 2 and is required for Category 3. It does nothing for Category 1",
       "For Category 2 without sterility testing, using even one nonsterile starting component drops the room-temperature BUD from 4 days to 1 day",
-      "Category 3 requires sterility, endotoxin, and container-closure integrity testing PLUS stability data — testing alone is insufficient",
-      "Category 2 or 3 BUDs cannot be applied to CSPs prepared in an SCA — this is the most common real-world compliance error",
-      "Immediate-use BUD is ≤4 hours from start of preparation (changed in the 2023 revision; legacy was 1 hour)",
+      "Category 3 requires sterility testing, container-closure integrity and stability data. Endotoxin testing is added for injectables made from nonsterile components. A passing sterility test alone is not enough",
+      "Category 2 or 3 BUDs cannot be applied to CSPs prepared in an SCA",
+      "The immediate-use limit is about when administration STARTS: within 4 hours of beginning preparation. Older policies may still say 1 hour",
       "BUD ≠ expiration date — BUD is assigned at compounding; it cannot be extended by changing storage conditions after the fact",
-      "Multi-dose vials (commercially manufactured) are NOT subject to USP 797 CSP BUD rules — defer to manufacturer labeling"
+      "Opened commercial vials have their own limits (USP <797> §15), not the CSP tables. Multiple-dose vial: up to 28 days unless its label says otherwise. Single-dose vial punctured in ISO 5 air: up to 12 hours if stored as labeled. Opened ampule: never stored"
     ]
   },
   "isoClassification": {
@@ -126,7 +130,7 @@
         "commonName": "Primary Engineering Control (PEC)",
         "examples": ["Laminar airflow (LAF) workbench", "Biological safety cabinet (BSC)", "Compounding aseptic isolator (CAI)", "Compounding aseptic containment isolator (CACI)"],
         "particleLimit": "≤3,520 particles/m³ at ≥0.5 µm (ISO 14644-1:2015 no longer sets a ≥5 µm limit at ISO 5)",
-        "hvac": "Unidirectional HEPA-filtered airflow; commonly specified around 0.45 m/s (90 fpm) ±20% per CETA guidance",
+        "hvac": "Unidirectional HEPA-filtered airflow; fast enough to sweep particles away from critical sites. USP gives no single speed; use the manufacturer’s and certifier’s specification",
         "role": "Direct compounding surface — all critical sites must remain in this airstream",
         "color": "info"
       },
@@ -135,9 +139,9 @@
         "commonName": "Buffer Room (cleanroom)",
         "examples": ["Sterile compounding room housing the PEC"],
         "particleLimit": "≤352,000 particles/m³ (≥0.5 µm)",
-        "hvac": "≥30 ACPH total, of which ≥15 ACPH must come from HEPA-filtered supply air",
+        "hvac": "≥30 HEPA-filtered ACPH in total. At least 15 must come from the HVAC through ceiling HEPA filters; the PEC may supply the rest",
         "role": "Houses the PEC. Required to achieve Category 2 and 3 BUDs. Must be ≥0.020 in WC positive pressure relative to the anteroom (non-HD)",
-        "certificationFrequency": "Every 6 months by qualified Certifying Organization",
+        "certificationFrequency": "Initially and at least every 6 months, under dynamic (working) conditions",
         "color": "success"
       },
       {
@@ -145,7 +149,7 @@
         "commonName": "Anteroom / Ante-Area",
         "examples": ["Garbing room", "Material staging area adjacent to buffer room"],
         "particleLimit": "≤3,520,000 particles/m³ (≥0.5 µm)",
-        "hvac": "≥20 ACPH; ≥0.020 in WC positive relative to unclassified space. For an HD suite the buffer room is negative relative to the anteroom",
+        "hvac": "≥20 HEPA-filtered ACPH, at least 15 of them from the HVAC through ceiling HEPA filters; ≥0.020 in WC positive to unclassified space. An anteroom that opens into a negative-pressure HD buffer room must be ISO 7",
         "role": "Garbing and material staging. An SCA uses a non-classified space (no ISO rating) — limits compounding to Category 1 BUDs only",
         "color": "warning"
       }
@@ -157,12 +161,12 @@
         "description": "ISO 5 PEC placed in a non-classified (no ISO rating) room or designated area",
         "maxBUD": "Category 1 only — 12h room temp / 24h refrigerated",
         "certificationRequired": "PEC still must be certified every 6 months",
-        "commonMistake": "Assigning Category 2 BUDs to CSPs prepared in an SCA — a critical compliance failure regardless of hood quality"
+        "commonMistake": "Assigning Category 2 BUDs to CSPs prepared in an SCA. The room sets the limit, however good the hood is"
       },
       "cleanroom": {
         "label": "Full Cleanroom Suite",
         "description": "ISO 5 PEC inside an ISO 7 buffer room connected to an ISO 8 anteroom with required pressure differentials and ACPH",
-        "maxBUD": "Category 2 eligible — 4 days room temp aseptically processed without sterility testing, up to 45 days room temp when terminally sterilized and sterility tested. Category 3 (with full release testing and stability data) reaches 60–90 days room temp",
+        "maxBUD": "Category 2 eligible — 4 days room temp aseptically processed without sterility testing, up to 45 days room temp when terminally sterilized and sterility tested. Category 3, with all its extra requirements met, reaches 60–90 days room temp",
         "certificationRequired": "Every 6 months — particle counts, airflow velocity, HEPA filter integrity, pressure differentials"
       }
     }

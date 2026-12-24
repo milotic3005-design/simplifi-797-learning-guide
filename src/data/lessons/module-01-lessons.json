@@ -7,32 +7,32 @@
       "title": "Master Formulation and Compounding Records for Sterile Compounding",
       "objectives": [
         "Distinguish between a Master Formulation Record and a Compounding Record and state the purpose of each",
-        "List the required elements that must appear in both an MFR and a CR",
+        "List what USP <797> asks for in an MFR and in a CR",
         "Explain why the MFR cannot be altered on a per-batch basis"
       ],
       "sections": [
         {
           "heading": "Why two records?",
-          "body": "USP 797 requires two distinct documents for every compounded sterile preparation: the Master Formulation Record (MFR) and the Compounding Record (CR). These are not interchangeable — they serve fundamentally different purposes and exist at different levels of the compounding operation. The MFR is the permanent template; the CR is the batch-specific execution record. Together they form the complete documentation chain that allows any CSP lot to be traced from formula to patient."
+          "body": "USP <797> uses two documents: the Master Formulation Record (MFR) and the Compounding Record (CR). A CR is required for every Category 1, 2 and 3 CSP, and for immediate-use CSPs made for more than one patient. An MFR is required when a CSP is made from nonsterile ingredients or for more than one patient; many pharmacies choose to have one for everything. They are not interchangeable — they serve fundamentally different purposes and exist at different levels of the compounding operation. The MFR is the permanent template; the CR is the batch-specific execution record. Together they form the complete documentation chain that allows any CSP lot to be traced from formula to patient."
         },
         {
           "heading": "The Master Formulation Record (MFR)",
-          "body": "The MFR is the approved, standing formula for a specific CSP. Think of it as the recipe that has already been validated and approved by the pharmacist-in-charge. It contains: the complete formula with ingredient names, sources, and amounts; equipment and supplies required; preparation instructions step-by-step; beyond-use dating with the supporting stability evidence; packaging and storage requirements; labeling requirements; and quality control procedures. The MFR is never modified at the time of compounding — it is only updated through a formal revision process. If a change is needed (e.g., a supplier changes), a new MFR version is created, reviewed, and approved before it is used in production."
+          "body": "The MFR is the approved, standing formula for a specific CSP. Think of it as the recipe. USP <797> (Box 9) asks for: name, strength and dosage form; ingredients and their amounts; the container closure; complete preparation instructions, including equipment and supplies; what the finished CSP should look like; the BUD and storage; the reference that supports its stability; quality-control steps; and anything else needed to repeat it the same way. Changes to an MFR are approved and documented as your SOP says. A one-off change to a batch is written on that batch’s CR, not on the MFR. Good practice: give each MFR a version number, and approve the new version before anyone uses it."
         },
         {
           "heading": "The Compounding Record (CR)",
-          "body": "The CR is generated for each individual batch compounded. It documents what actually happened during that specific compounding event. Required CR elements include: the date and time of compounding; the MFR reference (which version was followed); names and lot numbers of every ingredient actually used; calculations performed; equipment used and its calibration status; who compounded and who verified each step; environmental monitoring results if applicable; any deviations from the MFR and how they were addressed; the assigned BUD; and the pharmacist's final verification signature. Without a complete CR, a CSP cannot be released for dispensing."
+          "body": "The CR is made for each batch. It records what actually happened. USP <797> (Box 10) asks for: name, strength and dosage form; date and time of preparation; an internal identification number; who prepared it and who verified it; each component’s name; the vendor, lot number and expiration date of components when the CSP is for more than one patient or uses nonsterile ingredients; the weight or volume of each component; total quantity; final yield; the BUD and storage; and quality-control results. If they apply, add the MFR it follows and the calculations. Good practice, or your state’s rule: also record deviations and the pharmacist’s final sign-off."
         },
         {
           "heading": "Practical consequences of incomplete records",
-          "body": "During a patient adverse event or accreditation survey, the first thing investigators ask for is the batch CR. If a patient develops a suspected contamination-related infection, the CR tells you who compounded the batch, which ingredients were used, what their lot numbers were, whether there were any deviations, and whether all quality checks were completed. An incomplete or missing CR means you cannot answer these questions — and in a regulatory context, if it wasn't documented, it didn't happen. This is not bureaucratic formality; it is the core of patient safety in sterile compounding."
+          "body": "During a patient adverse event or accreditation survey, the first thing investigators ask for is the batch CR. If a patient develops a suspected contamination-related infection, the CR tells you who compounded the batch, which ingredients were used, what their lot numbers were, whether there were any deviations, and whether all quality checks were completed. An incomplete or missing CR means you cannot answer these questions — and in a regulatory context, an undocumented step is treated as a step that did not happen. This is not bureaucratic formality; it is the core of patient safety in sterile compounding."
         }
       ],
       "keyTerms": [
         { "term": "Master Formulation Record (MFR)", "definition": "The standing, approved template for a specific CSP formula — contains all preparation instructions, ingredients, stability data, BUD basis, and QC requirements. Never modified at the bench." },
-        { "term": "Compounding Record (CR)", "definition": "The lot-specific batch record documenting every detail of a specific compounding event — ingredients used, lot numbers, calculations, personnel, deviations, and pharmacist sign-off." },
-        { "term": "Beyond-Use Date (BUD)", "definition": "The date and time after which a CSP must not be used — assigned at compounding based on category, storage condition, and dosage form per USP 797." },
-        { "term": "Deviation documentation", "definition": "Any departure from the MFR that occurs during compounding must be recorded in the CR along with the reason and the pharmacist's assessment of whether the batch can still be released." }
+        { "term": "Compounding Record (CR)", "definition": "The lot-specific batch record documenting every detail of a specific compounding event — ingredients, amounts, people, BUD, quality checks and, when required, lot numbers and calculations." },
+        { "term": "Beyond-Use Date (BUD)", "definition": "The date and time after which a CSP must not be used — assigned at compounding based on category, how it was made and tested, storage condition and stability data." },
+        { "term": "Deviation documentation", "definition": "Any departure from the MFR that occurs during compounding is written on the CR along with the reason and the pharmacist's assessment of whether the batch can still be released." }
       ],
       "clinicalExample": {
         "scenario": "Your infusion pharmacy batches vancomycin 1.25 g/250 mL bags every Monday for OPAT patients. A technician accidentally uses a 500 mL bag for one preparation instead of 250 mL, resulting in a concentration of 2.5 mg/mL instead of 5 mg/mL. The error is caught during final pharmacist check.",
@@ -48,7 +48,7 @@
         {
           "question": "A technician realizes mid-preparation that the lot number for one ingredient was not recorded on the CR. What should happen?",
           "answer": "Stop, retrieve the correct lot number, and document it on the CR before proceeding or releasing the batch",
-          "explanation": "Lot number traceability is a required CR element. Without it, a recall cannot be executed if a contaminated lot is identified later. The batch should not be released until documentation is complete."
+          "explanation": "USP <797> requires vendor, lot and expiration on the CR when a CSP is for more than one patient or uses nonsterile ingredients. Many pharmacies record them every time. Without the lot number, a recall cannot be executed if a contaminated lot is identified later. The batch should not be released until documentation is complete."
         },
         {
           "question": "Your pharmacy wants to change the diluent for a CSP from NS to D5W based on new stability data. Where does this change get made?",
@@ -61,9 +61,9 @@
       "id": "1-2",
       "title": "General Elements of Documentation for Sterile Compounding",
       "objectives": [
-        "List the universal documentation requirements that apply to all CSPs under USP 797",
+        "List the main groups of records that USP <797> asks a pharmacy to keep",
         "Explain the principle that 'if it wasn't documented, it didn't happen' in a regulatory context",
-        "Identify which documentation must be immediately accessible versus archived"
+        "Explain what “readily retrievable” means in practice"
       ],
       "sections": [
         {
@@ -71,27 +71,27 @@
           "body": "USP 797 creates a documentation ecosystem — a set of interrelated records that collectively prove a CSP was prepared correctly, by qualified personnel, in a compliant environment, and released appropriately. No single record is sufficient on its own. The ecosystem includes: MFRs and CRs (preparation records), personnel qualification records (training, media fill, GFS results), environmental monitoring logs, equipment calibration and certification records, cleaning logs, SOP version-controlled documents, and corrective action records. Each component answers a different question an inspector or investigator might ask."
         },
         {
-          "heading": "What every CSP label must contain",
-          "body": "Every CSP must bear a label before it leaves the pharmacy. Required label elements include: patient name and identifier; drug name and amount; diluent and volume; route of administration; storage requirements; BUD (date and time); compounding facility name and address; lot number; and any required auxiliary labeling (e.g., protect from light). For anticipated CSPs that do not yet have a patient assigned, the label includes all elements except patient name, which is added at dispensing. A CSP without a complete label is never dispensed."
+          "heading": "What goes on a CSP label",
+          "body": "USP <797> §13 lists what goes on the container itself: an internal identification number (barcode, prescription, order or lot number); the active ingredients with their amounts, activities or concentrations; storage conditions if not controlled room temperature; the BUD; the dosage form; the total amount if it is not obvious from the container; and, if it applies, a single-dose or multiple-dose statement. The labeling as a whole also carries, when they apply: the route, special handling instructions, warning statements, and the facility’s name and contact details if the CSP leaves the facility where it was made. The patient’s name, the diluent and volume, and other items usually come from state law or facility policy, so your real label is longer than the USP list [Verify in current USP chapter & state board rules]."
         },
         {
           "heading": "Retention requirements",
-          "body": "USP 797 (2023) requires documentation to be retained for a minimum of 3 years for most records. State boards of pharmacy may require longer retention periods — always apply the more stringent standard. Records must be organized, secure, and immediately retrievable. 'Immediately retrievable' means that if a surveyor asks for the CR for batch lot #20240315-001 during an inspection, you can produce it within minutes — not 'I'll have to look for it.' Electronic records are acceptable and encouraged, provided they meet audit trail requirements (entries cannot be deleted; corrections are made as amendments with date and author)."
+          "body": "Inspection forms used by NABP and Massachusetts say USP asks for records to be readily retrievable for 2 years. States and accreditors often ask for longer (Illinois, for example, asks for 5 years for some sterile compounding records), so the longest rule that applies to you wins [Verify in current USP chapter & state board rules]. 'Readily retrievable' means that if a surveyor asks for the CR for batch lot #20240315-001 during an inspection, you can produce it within minutes — not 'I'll have to look for it.' Electronic records are acceptable and encouraged, provided they meet audit trail requirements (entries cannot be deleted; corrections are made as amendments with date and author)."
         },
         {
           "heading": "Amendments vs alterations",
-          "body": "In paper records, errors are never whited out or scribbled over — they are corrected with a single strikethrough, the correct information written adjacent, dated, and initialed by the person making the correction. The incorrect entry must remain legible. In electronic systems, the system must prevent deletion and must log who made what change and when. Altering a record to hide an error — whether on paper or electronically — is fraud, not a documentation error. This distinction matters: an honest error documented transparently is manageable; an altered record is a federal offense."
+          "body": "In paper records, errors are never whited out or scribbled over — they are corrected with a single strikethrough, the correct information written adjacent, dated, and initialed by the person making the correction. The incorrect entry must remain legible. In electronic systems, the system must prevent deletion and must log who made what change and when. Altering a record to hide an error — whether on paper or electronically — is falsification, not a documentation error. This distinction matters: an honest error, documented openly, is manageable; a falsified record can cost a license and bring legal action."
         }
       ],
       "keyTerms": [
         { "term": "Documentation ecosystem", "definition": "The complete set of interrelated records required by USP 797 — preparation records, personnel qualification, EM logs, equipment records, cleaning logs, SOPs, and CAPA records — that collectively prove CSP quality." },
         { "term": "Lot number", "definition": "A unique identifier assigned to each batch of CSPs, enabling traceability from dispensed product back to every ingredient, personnel, and process detail recorded in the CR." },
-        { "term": "Audit trail", "definition": "The complete, unalterable chronological record of who did what and when — required for all electronic documentation systems; errors are amended, never deleted." },
-        { "term": "Anticipated CSP", "definition": "A CSP prepared before a specific patient order exists, based on predicted clinical demand — must still meet all labeling and documentation requirements except patient name at time of preparation." }
+        { "term": "Audit trail", "definition": "The complete, unalterable chronological record of who did what and when — how good electronic systems show that errors were amended, never deleted." },
+        { "term": "Anticipated CSP", "definition": "A CSP prepared before a specific patient order exists, based on predicted clinical demand — still needs full USP <797> labeling and records. Your state board decides when this is allowed and in what quantity." }
       ],
       "clinicalExample": {
-        "scenario": "During a ACHC accreditation survey, the surveyor asks to see the environmental monitoring records for the past 6 months and the personnel qualification file for a specific technician who compounded that morning.",
-        "analysis": "If your documentation ecosystem is functioning correctly: EM logs are in a dedicated binder or electronic folder organized by date and location, showing monthly surface sampling and at-least-6-monthly viable air sampling results with any excursion investigations; the technician's file contains the three initial garbing competency evaluations with their passing GFS results, the initial media fill result, ongoing 6-month GFS and media fill results, and training sign-offs. The surveyor can verify compliance within minutes. If any of these are missing or disorganized, it becomes a finding regardless of whether the actual practice was compliant.",
+        "scenario": "During an ACHC accreditation survey, the surveyor asks to see the environmental monitoring records for the past 6 months and the personnel qualification file for a specific technician who compounded that morning.",
+        "analysis": "If your documentation ecosystem is functioning correctly: EM logs are in a dedicated binder or electronic folder organized by date and location, showing monthly surface sampling and at-least-6-monthly viable air sampling results with any excursion investigations; the technician's file contains the three initial garbing competency evaluations with their passing GFS results, the initial aseptic manipulation competency, the 6-monthly repeats of both, and training sign-offs. The surveyor can verify compliance within minutes. If any of these are missing or disorganized, it becomes a finding regardless of whether the actual practice was compliant.",
         "takeaway": "Documentation compliance is not separate from clinical compliance — it is the proof of clinical compliance. A perfect process that isn't documented is indistinguishable from a process that didn't happen."
       },
       "selfCheck": [
@@ -101,14 +101,14 @@
           "explanation": "White-out and scribbling obscure the original entry. Regulatory standards require the original entry to remain legible. This applies to all paper-based records in a compounding pharmacy."
         },
         {
-          "question": "How long must compounding records be retained under USP 797 (2023)?",
-          "answer": "Minimum 3 years — longer if required by state board of pharmacy",
-          "explanation": "Always apply the more stringent standard between federal (USP) and state requirements. Some state boards require 5 years. Check your state-specific rules."
+          "question": "How long must compounding records be kept?",
+          "answer": "As long as the strictest rule that applies to you: USP, your state board, or your accreditor",
+          "explanation": "Inspection forms describe the USP baseline as 2 years, readily retrievable. Some states ask for 5 years. Find your state’s number and write it into your SOP [Verify in current USP chapter & state board rules]."
         },
         {
           "question": "True or False: An anticipated CSP can be released without a patient name on the label as long as one is added before it leaves the building.",
-          "answer": "True — with conditions",
-          "explanation": "Anticipated CSPs are prepared without a specific patient order. All label elements except patient name are applied at compounding. Patient name is added at the time of dispensing. The CSP must not be administered without a patient-specific label."
+          "answer": "Usually true — but your state board sets the conditions",
+          "explanation": "Anticipated CSPs are prepared without a specific patient order. The CSP carries its USP <797> container label from the start. Patient name is added at the time of dispensing. The CSP must not be administered without a patient-specific label."
         }
       ]
     },
@@ -123,7 +123,7 @@
       "sections": [
         {
           "heading": "Why does this history matter?",
-          "body": "Understanding the history of sterile compounding regulation is not an academic exercise — it is a reminder of what happens when safeguards fail. Every requirement in USP 797 exists because something went wrong at some point, either causing patient harm or creating conditions that enabled it. Knowing the origin of these rules helps you understand their intent, which is critical when you encounter novel situations not explicitly covered by the written standard."
+          "body": "Understanding the history of sterile compounding regulation is not an academic exercise — it is a reminder of what happens when safeguards fail. Many of the requirements in USP <797> answer real failures that harmed patients. Knowing the origin of these rules helps you understand their intent, which is critical when you encounter novel situations not explicitly covered by the written standard."
         },
         {
           "heading": "Early compounding and the rise of large-scale outsourcing",
@@ -131,7 +131,7 @@
         },
         {
           "heading": "2012 NECC outbreak and the Drug Quality and Security Act",
-          "body": "In fall 2012, the New England Compounding Center (NECC) in Framingham, Massachusetts shipped contaminated methylprednisolone acetate injections to pain clinics across 23 states. The injections were contaminated with Exserohilum rostratum, a fungal pathogen. The outbreak caused 64 deaths and 753 cases of fungal meningitis or other infections — the deadliest pharmaceutical contamination event in US history. Investigation revealed pervasive contamination of NECC's facility, falsified records, and distribution of CSPs without adequate quality testing. Congress responded with the Drug Quality and Security Act (DQSA) of 2013, which created the modern regulatory framework for compounding, including the 503A and 503B distinctions and FDA oversight of outsourcing facilities."
+          "body": "In fall 2012, the New England Compounding Center (NECC) in Framingham, Massachusetts shipped contaminated methylprednisolone acetate injections to pain clinics across 23 states. The injections were contaminated with Exserohilum rostratum, a fungal pathogen. The outbreak caused 64 deaths and 753 cases of fungal meningitis or other infections — one of the deadliest drug-contamination events in US history. Investigation revealed pervasive contamination of NECC's facility, falsified records, and distribution of CSPs without adequate quality testing. Congress responded with the Drug Quality and Security Act (DQSA) of 2013, which created the modern regulatory framework for compounding, including the 503A and 503B distinctions and FDA oversight of outsourcing facilities."
         },
         {
           "heading": "503A vs 503B: the two pathways",
@@ -139,7 +139,7 @@
         },
         {
           "heading": "USP 797 evolution",
-          "body": "The first version of USP 797 was published in 2004, establishing the first national standards for sterile compounding. It was revised in 2008. A major revision process began in the mid-2010s and was finalized in 2023. The 2023 revision became official on November 1, 2023 and is currently enforceable. It replaced the old low/medium/high risk levels with Category 1, 2, and 3 CSPs, restructured the BUD tables around preparation method and sterility testing, added Category 3 with mandatory release testing, tightened personnel qualification and environmental monitoring, and extended the immediate-use window from 1 hour to 4 hours. First Air teaches the 2023 revised standard, which is what your pharmacy must comply with today."
+          "body": "The first version of USP 797 was published in 2004, establishing the first national standards for sterile compounding. It was revised in 2008. A major revision process began in the mid-2010s and was finalized in 2023. The 2023 revision became official on November 1, 2023 and is currently enforceable. It replaced the old low/medium/high risk levels with Category 1, 2, and 3 CSPs, restructured the BUD tables around preparation method and sterility testing, added Category 3 with its own testing requirements, tightened personnel qualification and environmental monitoring, and extended the immediate-use window from 1 hour to 4 hours. This site teaches the 2023 revision. Your state board decides which edition binds your pharmacy, so confirm it there."
         }
       ],
       "keyTerms": [
@@ -175,22 +175,22 @@
       "id": "1-4",
       "title": "Quality Releases and Final Checks for Sterile Compounding",
       "objectives": [
-        "List the specific elements a pharmacist must verify during the final quality release check for a CSP",
-        "Explain why the pharmacist's final check cannot be delegated to a technician",
+        "List what must be checked before a CSP is released",
+        "Separate what USP <797> requires at release from what state law or facility policy adds",
         "Describe what happens when a CSP fails the final check"
       ],
       "sections": [
         {
-          "heading": "The pharmacist as the final control point",
-          "body": "In sterile compounding, the pharmacist's final check is the last opportunity to catch an error before a CSP reaches a patient. USP 797 is explicit: the final verification and quality release of a CSP must be performed by a pharmacist. This is not an administrative formality — it is a substantive review that requires clinical and compounding expertise. Technicians prepare; pharmacists release. That distinction is the foundational patient safety principle of compounding practice."
+          "heading": "The last control point",
+          "body": "The release check is the last chance to catch an error before a CSP reaches a patient. USP <797> §12 requires that, when compounding is finished and before release, the CSP is visually inspected, the CSP and its label are matched against the order, and the container closure is checked. If it is not released the same day, it is inspected again right before release. The parts of the chapter we could check do not name who must do this. In practice, state pharmacy law and facility policy give the final check to a pharmacist, and some states allow specific exceptions. Know your state’s rule [Verify in current USP chapter & state board rules]."
         },
         {
-          "heading": "What the final check must cover",
-          "body": "The pharmacist's final quality release check must verify all of the following: identity of each ingredient (correct drug name, source); concentration and quantity (correct amount as specified in the MFR and CR); physical appearance (correct color, clarity, absence of particulates, absence of unexpected precipitate, correct volume); container integrity (no leaks, no cracks, closure secured properly); label accuracy and completeness (all required elements present and correct, BUD accurate); CR completeness (all required fields completed, calculations checked, lot numbers recorded); and compliance with any specific quality checks required by the MFR (e.g., pH testing, filter integrity testing). Each element must be assessed independently — the check is not complete until all are verified."
+          "heading": "What a thorough check covers",
+          "body": "USP <797> requires the visual inspection, the label match and the container-closure check. A thorough release check, as good practice, goes through all of the following: identity of each ingredient (correct drug name, source); concentration and quantity (correct amount as specified in the MFR and CR); physical appearance (correct color, clarity, absence of particulates, absence of unexpected precipitate, correct volume); container integrity (no leaks, no cracks, closure secured properly); label accuracy and completeness (all required elements present and correct, BUD accurate); CR completeness (all required fields completed, calculations checked, lot numbers recorded); and compliance with any specific quality checks required by the MFR (e.g., pH testing, filter integrity testing). Each element must be assessed independently — the check is not complete until all are verified."
         },
         {
           "heading": "Visual inspection in practice",
-          "body": "Visual inspection is a core component of the final check that requires technique. The pharmacist inspects each CSP against a white background and a black background using adequate lighting to detect particulate matter. The container is inverted and rotated gently to bring particles into suspension and into the light path. Common findings that require rejection: white or colored particulates in solution; cloudiness or haziness in a preparation that should be clear; unexpected color change; visible incompatibility (precipitate, oiliness, or layer separation); visible leaks or seal failure. Solutions that are inherently opaque (e.g., lipid emulsions, certain suspensions) require particulate inspection using appropriate technique for that dosage form."
+          "body": "Visual inspection is a core component of the final check that requires technique. A widely used method is to look at each CSP against a white background and then a black one, in good light, to detect particulate matter. The container is inverted and rotated gently to bring particles into suspension and into the light path. Common findings that require rejection: white or colored particulates in solution; cloudiness or haziness in a preparation that should be clear; unexpected color change; visible incompatibility (precipitate, oiliness, or layer separation); visible leaks or seal failure. Solutions that are inherently opaque (e.g., lipid emulsions, certain suspensions) require particulate inspection using appropriate technique for that dosage form."
         },
         {
           "heading": "When a CSP fails the final check",
@@ -198,14 +198,14 @@
         }
       ],
       "keyTerms": [
-        { "term": "Quality release", "definition": "The formal pharmacist verification that a CSP meets all required standards before it is dispensed — covers identity, concentration, appearance, labeling, container integrity, and documentation completeness." },
+        { "term": "Quality release", "definition": "The formal check that a CSP meets its requirements before it is dispensed, usually signed by a pharmacist under state law or policy — covers identity, concentration, appearance, labeling, container integrity, and documentation completeness." },
         { "term": "Visual inspection", "definition": "Examination of a CSP against white and black backgrounds with adequate lighting to detect particulate matter, cloudiness, precipitate, color abnormality, or container defects." },
         { "term": "Quarantine", "definition": "Physical and/or administrative segregation of a CSP that fails quality release, pending investigation or disposal — quarantined product is never dispensed." },
         { "term": "In-process checks", "definition": "Quality verification steps performed during compounding (not just at the end) — include ingredient ID check, calculation verification, and volume confirmation at key steps." }
       ],
       "clinicalExample": {
-        "scenario": "During the final check of a batch of 20 amphotericin B lipid complex bags, the pharmacist notices that 3 units have a yellowish discoloration and visible particulate when held against the white background. The other 17 appear normal.",
-        "analysis": "The 3 discolored units are immediately quarantined and rejected. Because the abnormality appears in units from the same batch, the pharmacist must consider whether the entire batch is at risk — the 3 failures may represent a preparation error, a compatibility issue, or ingredient-level contamination. The entire batch should be held pending investigation. The CR is reviewed: were the correct ingredients used? Was the correct lot number of amphotericin used? Was the preparation technique within specification? Root cause drives the disposition of the remaining 17 units.",
+        "scenario": "During the final check of a batch of 20 magnesium sulfate bags, which should be clear and colorless, the pharmacist notices that 3 units have a yellowish discoloration and visible particulate when held against the white background. The other 17 appear normal.",
+        "analysis": "The 3 discolored units are immediately quarantined and rejected. Because the abnormality appears in units from the same batch, the pharmacist must consider whether the entire batch is at risk — the 3 failures may represent a preparation error, a compatibility issue, or ingredient-level contamination. The entire batch should be held pending investigation. The CR is reviewed: were the correct ingredients used? Was the correct lot of magnesium sulfate used? Was the preparation technique within specification? Root cause drives the disposition of the remaining 17 units.",
         "takeaway": "A single visual inspection failure in a batch is never an isolated event — it is a signal to question the entire batch. The disposition of every unit in that batch is your responsibility."
       },
       "selfCheck": [
@@ -216,8 +216,8 @@
         },
         {
           "question": "Can a verified, PTCB-certified pharmacy technician perform the final quality release check for a CSP?",
-          "answer": "No — the final quality release of a CSP must be performed by a pharmacist",
-          "explanation": "USP 797 is explicit that pharmacist verification is required for CSP release. This is a professional and legal requirement, not simply a preference."
+          "answer": "Usually no — state pharmacy law normally requires a pharmacist. Check your state’s rule",
+          "explanation": "USP <797> requires the release inspection but leaves who performs it to state law and facility policy. A certification alone does not change that. Look up your state board’s rule before delegating any part of the final check [Verify in current USP chapter & state board rules]."
         },
         {
           "question": "When inspecting a clear IV bag for particulates, what two backgrounds should be used?",
@@ -230,9 +230,9 @@
       "id": "1-5",
       "title": "Standard Operating Procedures for Sterile Compounding",
       "objectives": [
-        "Explain what a Standard Operating Procedure (SOP) must contain to comply with USP 797",
+        "Explain what a Standard Operating Procedure (SOP) is and what a good one contains",
         "State the minimum review frequency for SOPs under USP 797 (2023) and who must perform it",
-        "Describe why SOPs must be accessible at the point of use"
+        "Describe why it helps to keep SOPs within reach of the work"
       ],
       "sections": [
         {
@@ -240,34 +240,34 @@
           "body": "A Standard Operating Procedure (SOP) is a written, step-by-step instruction for performing a specific process or task in a way that is consistent, reproducible, and compliant with applicable standards. In a sterile compounding pharmacy, SOPs govern every critical process: hand hygiene and garbing, cleaning and disinfecting each area, environmental monitoring sampling and documentation, equipment use and calibration, handling a spill, responding to an EM excursion, media fill execution, and dozens more. If a process is critical to product quality or personnel safety, it needs an SOP."
         },
         {
-          "heading": "Required SOP elements",
-          "body": "A compliant SOP for sterile compounding must contain: a title clearly identifying the process; a stated purpose or scope explaining what the SOP covers and why it exists; applicability (which staff, which areas, which scenarios it applies to); materials and equipment required; a numbered, sequential procedure in enough detail that a trained person can follow it without ambiguity; documentation requirements (what gets recorded, where, and by whom); references to applicable regulations or guidelines; and version control information — the SOP number, version number, effective date, author, and the date and signature of the pharmacist or director who approved it. Each revision creates a new version; old versions are archived, not destroyed."
+          "heading": "What a good SOP contains",
+          "body": "USP <797> says which topics need SOPs and who keeps them current. The layout is up to you. A well-built SOP usually contains: a title clearly identifying the process; a stated purpose or scope explaining what the SOP covers and why it exists; applicability (which staff, which areas, which scenarios it applies to); materials and equipment required; a numbered, sequential procedure in enough detail that a trained person can follow it without ambiguity; documentation requirements (what gets recorded, where, and by whom); references to applicable regulations or guidelines; and version control information — the SOP number, version number, effective date, author, and the date and signature of the pharmacist or director who approved it. Each revision creates a new version; old versions are archived, not destroyed."
         },
         {
           "heading": "Review frequency — the 12-month requirement",
-          "body": "USP 797 (2023) requires that all SOPs be reviewed at least once every 12 months by the designated person(s), and that the review be documented. This is one of the intervals the 2023 revision tightened, and it is a frequent source of confusion for pharmacies carrying forward older policies. A reviewer signature and date on the SOP or in an SOP review log confirms that a qualified person examined the SOP, found it current and accurate, and approved its continued use. Reviews triggered by events (a new piece of equipment, a regulatory update, an adverse finding) happen in addition to the scheduled annual cycle, not instead of it. During an accreditation survey, inspectors routinely ask to see the SOP review log. An SOP with a documented review more than 12 months old is an immediate finding."
+          "body": "USP 797 (2023) requires that all SOPs be reviewed at least once every 12 months by the designated person(s), and that the review be documented. Only the designated person(s) may change an SOP, and staff are told about changes. A reviewer signature and date on the SOP or in an SOP review log confirms that a qualified person examined the SOP, found it current and accurate, and approved its continued use. Reviews triggered by events (a new piece of equipment, a regulatory update, an adverse finding) happen in addition to the scheduled annual cycle, not instead of it. During an accreditation survey, inspectors routinely ask to see the SOP review log. An SOP with a documented review more than 12 months old is likely to be a finding."
         },
         {
-          "heading": "Accessible at the point of use",
-          "body": "SOPs must be immediately accessible to staff at the location where the process is performed. This means the cleaning SOP is accessible inside or adjacent to the cleanroom — not filed in the pharmacist's office. The garbing SOP is accessible in the anteroom. The media fill SOP is accessible at the compounding bench. 'Accessible' means a staff member performing the task can reference it in real time without leaving the work area or asking someone else for it. Electronic systems that require logging in on a workstation in the preparation area fulfill this requirement; a binder locked in a filing cabinet does not."
+          "heading": "Keep SOPs where the work happens (good practice)",
+          "body": "We did not find a “point of use” rule in the parts of USP <797> we could check, but it is sound practice, and accreditors may ask about it. It means the cleaning SOP is accessible inside or next to the cleanroom — not filed in the pharmacist's office. The garbing SOP is accessible in the anteroom. The media fill SOP is accessible at the compounding bench. 'Accessible' means a staff member performing the task can reference it in real time without leaving the work area or asking someone else for it. Electronic systems that require logging in on a workstation in the preparation area work well; a binder locked in a filing cabinet does not. Remember that cardboard and shedding paper do not belong in the cleanroom."
         }
       ],
       "keyTerms": [
-        { "term": "Standard Operating Procedure (SOP)", "definition": "A written, approved, step-by-step instruction for performing a critical process — must be specific, current, versioned, and accessible at point of use." },
+        { "term": "Standard Operating Procedure (SOP)", "definition": "A written, approved, step-by-step instruction for performing a critical process — should be specific, current, versioned and easy to reach." },
         { "term": "Version control", "definition": "The system for managing SOP revisions — each version has a unique version number, effective date, and approval signature; superseded versions are archived." },
         { "term": "Review cycle", "definition": "The scheduled interval at which SOPs are re-examined for accuracy and currency — at least every 12 months by the designated person per USP 797 (2023), documented, with event-triggered reviews as needed." },
-        { "term": "Point of use", "definition": "The physical location where a process is performed — SOPs must be immediately accessible there, not stored remotely." }
+        { "term": "Point of use", "definition": "The physical location where a process is performed — keeping SOPs within reach there is good practice." }
       ],
       "clinicalExample": {
         "scenario": "During a surprise state board inspection, an inspector asks the technician currently cleaning the LAF workbench to show where the cleaning SOP is. The technician says the SOP is in the pharmacist's office and they will go get it.",
-        "analysis": "This is a finding. The cleaning SOP must be accessible in or immediately adjacent to the area where cleaning occurs — the cleanroom, the anteroom, or mounted near the PEC. If the technician cannot reference the SOP without leaving the work area, the requirement for point-of-use access has not been met. Additionally, the inspector will then ask to see the SOP itself — if it has not been reviewed in the last 12 months, that is a second finding.",
-        "takeaway": "SOPs locked in offices are not compliant SOPs regardless of how well-written they are. Accessibility is a requirement, not a convenience."
+        "analysis": "An SOP the cleaner cannot see is hard to follow, and the inspector may say so. Whether it is a formal finding depends on state or accreditor rules, since USP <797> focuses on having the SOP, training on it, following it and reviewing it. The inspector will then ask to see the SOP itself: if it has not been reviewed in the last 12 months, that is a clear USP <797> gap. If the technician’s steps do not match it, that is another.",
+        "takeaway": "An SOP only helps if the person doing the work knows it, can reach it and follows it."
       },
       "selfCheck": [
         {
           "question": "Your pharmacy's SOP for viable environmental monitoring was last reviewed and approved on March 1, 2023. It is now April 15, 2024. Is this SOP compliant?",
           "answer": "No — the 12-month review cycle has been exceeded; the SOP is overdue for documented review",
-          "explanation": "March 2023 + 12 months = March 2024. As of April 2024, the review is six weeks overdue. Even if the content is still accurate, the absence of a documented review within the 12-month window is a compliance failure."
+          "explanation": "March 2023 + 12 months = March 2024. As of April 2024, the review is six weeks overdue. Even if the content is still accurate, the absence of a documented review within the 12-month window is a gap an inspector can cite."
         },
         {
           "question": "A new automated compounder is installed in the IV room. When should the corresponding SOP be updated?",
@@ -277,7 +277,7 @@
         {
           "question": "What happens to an old version of an SOP when it is replaced by a new version?",
           "answer": "It is archived (retained for the minimum retention period) — not destroyed",
-          "explanation": "Archived SOPs may be needed during investigations to determine what procedure was in effect at the time of a specific event. Destroying superseded versions eliminates this traceability."
+          "explanation": "Keeping old versions is good practice. Archived SOPs may be needed during investigations to determine what procedure was in effect at the time of a specific event. Destroying superseded versions eliminates this traceability."
         }
       ]
     },
@@ -296,15 +296,15 @@
         },
         {
           "heading": "Staging in the pharmacy",
-          "body": "After final quality release, CSPs awaiting dispensing are staged in dedicated, labeled storage areas. Staging areas must be separated physically or by clear labeling from rejected/quarantined product, from non-pharmaceutical storage, and from in-process preparations. Refrigerated CSPs are stored in a pharmaceutical refrigerator (2–8°C) with a continuous temperature log or alarm system. Room-temperature CSPs are stored in a controlled room temperature environment (20–25°C). Freezer storage (-25 to -10°C) is used when BUD requires it. All storage equipment must have calibrated thermometers with continuous monitoring and documented temperature excursion response procedures."
+          "body": "After final quality release, CSPs awaiting dispensing are staged in dedicated, labeled storage areas. Staging areas must be separated physically or by clear labeling from rejected/quarantined product, from non-pharmaceutical storage, and from in-process preparations. Refrigerated CSPs are stored in a pharmaceutical refrigerator (2–8°C) with the temperature checked at least once each open day or recorded continuously. Room-temperature CSPs are stored in a controlled room temperature environment (20–25°C). Freezer storage (-25 to -10°C) is used when BUD requires it. Temperature devices must be verified for accuracy at least every 12 months or as the manufacturer requires, readings must be documented, and an SOP must say what to do after an excursion."
         },
         {
           "heading": "Temperature excursions and BUD",
-          "body": "A temperature excursion — any deviation from the required storage temperature — does not automatically invalidate a CSP, but it must be evaluated. The pharmacist must assess the excursion duration, the magnitude of the deviation, and the known stability characteristics of the drug(s) involved to determine whether the CSP remains safe and efficacious. If the stability data cannot support continued use after the excursion, the BUD may need to be shortened or the CSP discarded. Crucially, a BUD cannot be extended because of a temperature excursion — the original BUD was assigned based on the assumption that storage conditions were maintained. Excursions are documented, investigated, and may require notification of the affected patient's prescriber."
+          "body": "A temperature excursion — any deviation from the required storage temperature — does not automatically invalidate a CSP, but it must be evaluated. The designated person decides whether the CSP is still usable; if that cannot be shown, it is discarded. The assessment covers the excursion duration, the magnitude of the deviation, and the known stability characteristics of the drug(s) involved. If the stability data cannot support continued use after the excursion, the BUD may need to be shortened or the CSP discarded. Crucially, a BUD cannot be extended because of a temperature excursion — the original BUD was assigned based on the assumption that storage conditions were maintained. Excursions are documented, investigated, and may require notification of the affected patient's prescriber."
         },
         {
           "heading": "Transport requirements",
-          "body": "CSPs transported from the pharmacy to a patient or infusion suite must be packaged to maintain integrity during transit: tamper-evident sealing, temperature-controlled packaging if required (insulated containers with validated cold packs for refrigerated products), light-protective packaging for photosensitive preparations, and protection from physical damage. The transport container should be labeled with temperature requirements so any handler along the chain knows the storage requirements. For home infusion patients, transport may involve courier services — the pharmacy must validate that the carrier can maintain required conditions and that patients understand how to receive, inspect, and store their medications."
+          "body": "CSPs transported from the pharmacy to a patient or infusion suite must be packaged to protect them in transit. Depending on the CSP, that may mean tamper-evident closures, temperature-controlled packaging if required (insulated containers with validated cold packs for refrigerated products), light-protective packaging for photosensitive preparations, and protection from physical damage. The transport container should be labeled with temperature requirements so any handler along the chain knows the storage requirements. For home infusion patients, transport may involve courier services — the pharmacy should confirm that the carrier can maintain required conditions and that patients understand how to receive, inspect, and store their medications."
         },
         {
           "heading": "Patient receipt and home storage",
@@ -313,9 +313,9 @@
       ],
       "keyTerms": [
         { "term": "Staging", "definition": "The holding of released CSPs in the pharmacy awaiting dispensing — requires designated, temperature-controlled, clearly labeled storage areas separated from quarantined product." },
-        { "term": "Controlled room temperature (CRT)", "definition": "20–25°C (68–77°F) — the storage condition for room-temperature CSPs; must be monitored with calibrated thermometers and documented excursion response." },
-        { "term": "Temperature excursion", "definition": "Any deviation from the required storage temperature range — must be documented, evaluated by a pharmacist, and may require shortening the BUD or discarding the CSP." },
-        { "term": "Tamper-evident packaging", "definition": "Packaging that provides visible evidence if a container has been opened or compromised during transport — required for all CSPs in transit." }
+        { "term": "Controlled room temperature (CRT)", "definition": "20–25°C (68–77°F) — the storage condition for room-temperature CSPs; monitored each open day or continuously, with an SOP for excursions." },
+        { "term": "Temperature excursion", "definition": "Any deviation from the required storage temperature range — must be documented, evaluated by the designated person, and may require shortening the BUD or discarding the CSP." },
+        { "term": "Tamper-evident packaging", "definition": "Packaging that provides visible evidence if a container has been opened or compromised during transport — may be needed for some CSPs; your SOP says which." }
       ],
       "clinicalExample": {
         "scenario": "A home infusion patient calls to report that her weekly delivery of ceftriaxone 2g/50mL bags arrived at her door and the cold pack in the shipping box was fully melted and warm. She asks if the bags are still okay to use.",
@@ -331,12 +331,12 @@
         {
           "question": "What is the required storage temperature range for controlled room temperature (CRT) storage of CSPs?",
           "answer": "20–25°C (68–77°F)",
-          "explanation": "USP defines CRT as 20–25°C with allowed brief excursions between 15–30°C. For CSP staging and storage, maintaining 20–25°C is the standard — the extended excursion range does not apply to CSP storage."
+          "explanation": "USP defines CRT as 20–25°C with allowed brief excursions between 15–30°C. Aim to hold 20–25°C. If a reading drifts outside your allowed range, follow your excursion SOP and have the designated person decide."
         },
         {
-          "question": "A CSP is released for a home infusion patient. What packaging requirement must be met before it leaves the pharmacy?",
-          "answer": "Tamper-evident packaging with temperature-controlled packaging if required, complete patient labeling, and light-protective packaging if the drug requires it",
-          "explanation": "All three elements protect CSP integrity during transport. Tamper-evidence protects against diversion or contamination; temperature packaging maintains stability; light protection prevents photodegradation for sensitive preparations."
+          "question": "A CSP is released for a home infusion patient. What packaging should be considered before it leaves the pharmacy?",
+          "answer": "Packaging that keeps it intact and at its labeled temperature, light protection if the drug needs it, tamper-evident closures where your SOP calls for them, and complete labeling",
+          "explanation": "Each of these protects CSP integrity during transport. Tamper-evidence protects against diversion or contamination; temperature packaging maintains stability; light protection prevents photodegradation for sensitive preparations."
         }
       ]
     }

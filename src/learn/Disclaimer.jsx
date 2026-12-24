@@ -21,11 +21,21 @@ export function DisclaimerFooter() {
   );
 }
 
-// Shown above the older reference pages, which do contain specific numbers.
+// Shown above every reference page. These pages contain specific numbers, so they say how those were checked.
 export function ReferenceNotice() {
   return (
     <aside className="lv-notice" role="note">
-      <strong>Check every number on this page before you use it.</strong> The reference section lists specific limits, such as BUDs, CFU levels, pressures and intervals, that have not been checked against the official chapter text for this release. <Verify />
+      <strong>Look up a number in the official chapter before you use it at work.</strong> We checked these pages in December 2026 against public documents that quote USP, not against the chapters themselves. <Verify />
+      <details>
+        <summary>What we checked against</summary>
+        <ul>
+          <li>Washington State Pharmacy Commission self-inspection worksheets for USP &lt;797&gt; and &lt;800&gt;, January 2026</li>
+          <li>NABP Universal Inspection Form for sterile compounding, February 2026</li>
+          <li>USP &lt;797&gt; Frequently Asked Questions, December 2023, and the USP beyond-use date fact sheet</li>
+          <li>Joint Commission National Performance Goals, January 2026</li>
+        </ul>
+        <p>Your state decides which USP edition it enforces. In Washington, look in chapter 246-945 WAC.</p>
+      </details>
     </aside>
   );
 }

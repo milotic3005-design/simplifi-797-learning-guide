@@ -1,43 +1,20 @@
 import courses from "../data/courses.json";
+import Picture from "../learn/art/Picture";
+import "../learn/art/art.css";
+import "./reference.css";
 
 /* =============================================================
    Editorial Table of Contents
-   Replaces the bento module grid with a journal-style ToC
-   grouped by study phase, with serif numerals and per-module
-   accent colors.
+   Picture cards for the eight modules, grouped by study phase.
    ============================================================= */
 
-const THEME_FOR_MODULE = {
-  1: { name: "info",    label: "Foundations",    color: "var(--ed-info)" },
-  2: { name: "info",    label: "Engineering",    color: "var(--ed-info)" },
-  3: { name: "neutral", label: "Personnel",      color: "var(--ed-neutral)" },
-  4: { name: "success", label: "Sampling",       color: "var(--ed-success)" },
-  5: { name: "success", label: "Sanitization",   color: "var(--ed-success)" },
-  6: { name: "success", label: "Aseptic",        color: "var(--ed-success)" },
-  7: { name: "warning", label: "Sterilization",  color: "var(--ed-warning)" },
-  8: { name: "danger",  label: "Hazardous",      color: "var(--ed-danger)" },
-};
+const THEME_FOR_MODULE = { 1: "info", 2: "info", 3: "neutral", 4: "success", 5: "success", 6: "success", 7: "warning", 8: "danger" };
 
 const PHASES = [
   { num: "I",   label: "Foundations", modules: [1, 2, 3] },
   { num: "II",  label: "Practice",    modules: [4, 5, 6] },
   { num: "III", label: "Advanced",    modules: [7, 8] },
 ];
-
-function ProgressLine({ done, total, color }) {
-  const pct = total > 0 ? (done / total) * 100 : 0;
-  const status = pct === 100 ? "COMPLETE" : pct === 0 ? "NOT STARTED" : "IN PROGRESS";
-  return (
-    <div>
-      <div style={{ height: 1, background: "var(--rule)", position: "relative", marginBottom: 4 }}>
-        <div style={{ position: "absolute", top: -1, left: 0, height: 3, width: `${pct}%`, background: color }} />
-      </div>
-      <div style={{ fontSize: 10, color: "var(--ed-ink-3)", letterSpacing: "0.06em" }}>
-        {status}
-      </div>
-    </div>
-  );
-}
 
 function Stat({ label, value, accent }) {
   return (
@@ -104,7 +81,7 @@ export default function ModulesView({
               className="ed-serif"
               style={{ fontSize: 18, lineHeight: 1.5, color: "var(--ed-ink-2)", margin: 0, maxWidth: 540 }}
             >
-              Eight modules. Twenty-eight lessons. A study companion for the pharmacist who already knows the medicine.
+              Eight modules. Twenty-eight lessons. A reference for pharmacists, technicians and students.
             </p>
             <div style={{ display: "flex", gap: 32 }}>
               <Stat label="Lessons" value={totalCourses} />
@@ -141,14 +118,7 @@ export default function ModulesView({
         )}
 
         {/* ── Table of contents ── */}
-        <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: 56, marginBottom: 40 }} className="ed-toc-grid">
-          <aside style={{ position: "sticky", top: 24, alignSelf: "start" }}>
-            <div className="ed-eyebrow" style={{ marginBottom: 14 }}>Table of contents</div>
-            <div className="ed-serif" style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ed-ink-2)" }}>
-              Eight chapters, organised in three study phases. Read them in order; each chapter assumes its predecessors.
-            </div>
-          </aside>
-
+        <div style={{ marginBottom: 40 }}>
           <div>
             {PHASES.map((phase) => (
               <section key={phase.num} style={{ marginBottom: 48 }}>
@@ -172,89 +142,23 @@ export default function ModulesView({
                     Phase {phase.num} · {phase.label}
                   </h2>
                   <span className="ed-eyebrow ed-num" style={{ marginLeft: "auto", fontSize: 11 }}>
-                    {phase.modules.length} chapters
+                    {phase.modules.length} modules
                   </span>
                 </div>
 
-                <div>
+                <div className="rf-mods">
                   {phase.modules.map((mid) => {
                     const m = courses.modules.find((x) => x.id === mid);
-                    if (!m) return null;
-                    const t = THEME_FOR_MODULE[m.id];
                     const done = m.courses.filter((c) => completed[c.id]).length;
                     return (
-                      <button
-                        key={m.id}
-                        onClick={() => onOpenModule(m.id)}
-                        className="ed-toc-row"
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns: "70px 1fr 200px 120px 24px",
-                          gap: 24,
-                          alignItems: "baseline",
-                          padding: "22px 0",
-                          borderBottom: "1px solid var(--rule)",
-                          background: "transparent",
-                          border: 0,
-                          borderBottom: "1px solid var(--rule)",
-                          textAlign: "left",
-                          cursor: "pointer",
-                          color: "var(--ed-ink)",
-                          width: "100%",
-                          fontFamily: "var(--ed-sans)",
-                          transition: "background 0.15s ease, padding 0.15s ease",
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.background = "var(--paper-2)";
-                          e.currentTarget.style.paddingLeft = "12px";
-                          e.currentTarget.style.paddingRight = "12px";
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.background = "transparent";
-                          e.currentTarget.style.paddingLeft = "0";
-                          e.currentTarget.style.paddingRight = "0";
-                        }}
-                      >
-                        <span
-                          className="ed-numeral ed-serif ed-num"
-                          style={{
-                            fontSize: 56, fontWeight: 500, lineHeight: 0.9,
-                            color: t.color, alignSelf: "start",
-                          }}
-                        >
-                          {m.number}
+                      <button key={mid} type="button" className="pc rf-card rf-mod" data-tone={THEME_FOR_MODULE[mid]} onClick={() => onOpenModule(mid)}>
+                        <Picture id={`r-mod${mid}`} decorative />
+                        <span className="rf-words">
+                          <span className="rf-tag">Module {mid}</span>
+                          <span className="rf-title">{m.title}</span>
+                          <span className="rf-meter" aria-hidden="true"><i style={{ width: `${(done / m.courses.length) * 100}%` }} /></span>
+                          <span className="rf-muted">{done} of {m.courses.length} lessons done</span>
                         </span>
-                        <div>
-                          <div className="ed-eyebrow-accent" style={{ color: t.color, marginBottom: 6, fontSize: 10 }}>
-                            {t.label}{m.tag ? ` · ${m.tag}` : ""}
-                          </div>
-                          <div
-                            className="ed-serif"
-                            style={{
-                              fontSize: 24, fontWeight: 500, letterSpacing: "-0.015em",
-                              lineHeight: 1.15, marginBottom: 4, color: "var(--ed-ink)",
-                            }}
-                          >
-                            {m.title}
-                          </div>
-                          <div style={{ fontSize: 12, color: "var(--ed-ink-3)" }}>
-                            {m.courses
-                              .slice(0, 3)
-                              .map((c) => c.title.split(" for ")[0].split(" — ")[0])
-                              .join(" · ")}
-                            {m.courses.length > 3 && ` · +${m.courses.length - 3} more`}
-                          </div>
-                        </div>
-                        <div style={{ fontSize: 12, color: "var(--ed-ink-2)" }}>
-                          <ProgressLine done={done} total={m.courses.length} color={t.color} />
-                        </div>
-                        <div className="ed-num ed-smallcaps" style={{ fontSize: 13, color: "var(--ed-ink-2)", textAlign: "right" }}>
-                          {String(done).padStart(2, "0")} / {String(m.courses.length).padStart(2, "0")}
-                          <div style={{ fontSize: 10, color: "var(--ed-ink-3)", marginTop: 2, letterSpacing: "0.16em" }}>
-                            lessons
-                          </div>
-                        </div>
-                        <div style={{ color: "var(--ed-ink-3)", fontSize: 18, alignSelf: "center" }}>›</div>
                       </button>
                     );
                   })}

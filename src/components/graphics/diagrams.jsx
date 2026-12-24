@@ -114,15 +114,16 @@ export function CspLabel() {
   return (
     <Wrap vw={600} vh={300}>
       <rect x="40" y="20" width="520" height="260" rx="12" className="fill-paper-2 stroke-rule" strokeWidth="2" />
-      <text x="300" y="42" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="13">CSP LABEL — required elements</text>
-      <Field x={60} y={60} label="Patient" value="Smith, John · MRN 123456" />
-      <Field x={320} y={60} label="Drug + Amount" value="Vancomycin 1.25 g" w={220} />
-      <Field x={60} y={112} label="Diluent + Volume" value="0.9% NaCl 250 mL" />
-      <Field x={320} y={112} label="Route" value="IV infusion" w={220} />
-      <Field x={60} y={164} label="BUD" value="2026-04-30 18:00" />
-      <Field x={320} y={164} label="Storage" value="Refrigerate 2–8°C" w={220} />
-      <Field x={60} y={216} label="Lot Number" value="20260426-001" />
-      <Field x={320} y={216} label="Auxiliary" value="Protect from light" w={220} />
+      <text x="300" y="42" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="13">CSP LABEL — an example</text>
+      <Field x={60} y={60} label="Patient (state law or facility)" value="Example patient" />
+      <Field x={320} y={60} label="Active ingredient + amount *" value="Vancomycin 1.25 g" w={220} />
+      <Field x={60} y={112} label="Total volume, if not obvious *" value="250 mL in 0.9% NaCl" />
+      <Field x={320} y={112} label="Dosage form * · Route (labeling)" value="Injection · IV" w={220} />
+      <Field x={60} y={164} label="BUD *" value="2026-04-30 18:00" />
+      <Field x={320} y={164} label="Storage, if not room temp *" value="Refrigerate 2–8°C" w={220} />
+      <Field x={60} y={216} label="Internal ID number *" value="20260426-001" />
+      <text x="300" y="273" textAnchor="middle" className={SUB} fontSize="10">* on the label under USP &lt;797&gt; §13. State law may add more.</text>
+      <Field x={320} y={216} label="Special handling (labeling)" value="Protect from light" w={220} />
     </Wrap>
   );
 }
@@ -136,7 +137,7 @@ export function TransportChain() {
     </g>
   );
   return (
-    <Wrap vw={600} vh={220}>
+    <Wrap vw={620} vh={220}>
       <text x="300" y="30" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Maintain integrity from prep to patient</text>
       <Step x={20} label="Prepare" sub="ISO 5 PEC" color="fill-info-tint stroke-info" />
       <Step x={140} label="Stage" sub="anteroom" color="fill-info-tint stroke-info" />
@@ -146,7 +147,7 @@ export function TransportChain() {
       {[120, 240, 360, 480].map((x, i) => (
         <line key={i} x1={x} y1={110} x2={x + 20} y2={110} className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
       ))}
-      <text x="300" y="200" textAnchor="middle" className={SUB} fontSize="11" fontStyle="italic">Temperature-controlled · tamper-evident · complete labeling throughout</text>
+      <text x="300" y="200" textAnchor="middle" className={SUB} fontSize="11" fontStyle="italic">Right temperature · protected container · complete labeling throughout</text>
     </Wrap>
   );
 }
@@ -155,13 +156,13 @@ export function ReleaseChecklist() {
   const items = [
     "Labeling — patient, drug, dose, BUD, route",
     "Identity — correct ingredients, correct lots",
-    "Quantity — calculation matches CR",
+    "Quantity — amounts match the order and CR",
     "Integrity — particulate-free, sealed, leak-free",
     "BUD — assigned per category & storage",
   ];
   return (
     <Wrap vw={600} vh={290}>
-      <text x="300" y="28" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="14">5 things the pharmacist verifies before every release</text>
+      <text x="300" y="28" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="14">Release check — what to look at before a CSP leaves</text>
       <rect x="60" y="50" width="480" height="220" rx="10" className="fill-success-tint stroke-success" strokeWidth="1.5" />
       {items.map((it, i) => (
         <g key={i} transform={`translate(80, ${72 + i * 38})`}>
@@ -275,7 +276,7 @@ export function IsoCleanroomLayout() {
       <rect x="300" y="40" width="170" height="240" rx="6" className="fill-success-tint stroke-success" strokeWidth="1.5" />
       <text x="385" y="60" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">ISO 7</text>
       <text x="385" y="78" textAnchor="middle" className={SUB} fontSize="11">Buffer room</text>
-      <text x="385" y="100" textAnchor="middle" className={SUB} fontSize="10">≥30 ACPH · ≥15 HEPA</text>
+      <text x="385" y="100" textAnchor="middle" className={SUB} fontSize="10">≥30 ACPH, ≥15 by HVAC</text>
       {/* PEC inside buffer */}
       <rect x="345" y="150" width="80" height="80" rx="6" className="fill-info-tint stroke-info" strokeWidth="2" />
       <text x="385" y="180" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="13">ISO 5</text>
@@ -283,18 +284,15 @@ export function IsoCleanroomLayout() {
       <text x="385" y="214" textAnchor="middle" className={SUB} fontSize="10">(LAF/BSC)</text>
       {/* Pass-through window */}
       <rect x="278" y="155" width="22" height="40" className="fill-paper-3 stroke-ink-2" strokeWidth="1" />
-      <text x="289" y="148" textAnchor="middle" className={SUB} fontSize="9">pass-thru</text>
-      {/* Pressure arrows */}
-      <text x="120" y="305" textAnchor="middle" className={SUB} fontSize="10">→</text>
-      <line x1="160" y1="300" x2="260" y2="300" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
-      <text x="210" y="316" textAnchor="middle" className="fill-info font-semibold" fontSize="10">+ pressure →</text>
-      <line x1="320" y1="300" x2="450" y2="300" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
-      <text x="385" y="316" textAnchor="middle" className="fill-info font-semibold" fontSize="10">+ pressure →</text>
-      {/* Outside arrow showing cleanest = highest pressure */}
-      <text x="495" y="60" className={SUB} fontSize="10">cleanest</text>
-      <text x="495" y="74" className={SUB} fontSize="10">↑</text>
-      <text x="495" y="270" className={SUB} fontSize="10">dirtiest</text>
-      <text x="495" y="284" className={SUB} fontSize="10">↓</text>
+      <text x="272" y="179" textAnchor="end" className={SUB} fontSize="10">pass-through</text>
+      {/* Air runs from the cleanest room outward */}
+      <line x1="450" y1="300" x2="320" y2="300" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
+      <line x1="260" y1="300" x2="90" y2="300" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
+      <text x="245" y="322" textAnchor="middle" className="fill-info font-semibold" fontSize="11">Air flows out: highest pressure in the buffer room, lowest outside</text>
+      <text x="484" y="60" className={`${TEXT} font-semibold`} fontSize="11">Cleanest</text>
+      <text x="484" y="76" className={SUB} fontSize="11">ISO 5, in the hood</text>
+      <text x="484" y="106" className={`${TEXT} font-semibold`} fontSize="11">Least clean</text>
+      <text x="484" y="122" className={SUB} fontSize="11">general pharmacy</text>
       {/* Air flow arrow into PEC */}
       <line x1="385" y1="135" x2="385" y2="148" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
       <text x="385" y="130" textAnchor="middle" className="fill-info" fontSize="9">HEPA airflow</text>
@@ -344,23 +342,23 @@ export function PressureDifferentials() {
         <rect width="240" height="200" rx="10" className="fill-info-tint stroke-info" strokeWidth="1.5" />
         <text x="120" y="28" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">Positive pressure</text>
         <text x="120" y="46" textAnchor="middle" className={SUB} fontSize="11">non-HD buffer room</text>
-        <rect x="40" y="70" width="160" height="100" rx="6" className="fill-paper-2 stroke-info" strokeWidth="1.5" />
-        <text x="120" y="125" textAnchor="middle" className={SUB} fontSize="11">clean room</text>
+        <rect x="40" y="70" width="160" height="80" rx="6" className="fill-paper-2 stroke-info" strokeWidth="1.5" />
+        <text x="120" y="115" textAnchor="middle" className={SUB} fontSize="11">clean room</text>
         {[60, 90, 120, 150, 180].map((x) => (
-          <line key={x} x1={x} y1="170" x2={x} y2="190" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
+          <line key={x} x1={x} y1="152" x2={x} y2="176" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
         ))}
-        <text x="120" y="195" textAnchor="middle" className="fill-info font-semibold" fontSize="10">push contaminants OUT</text>
+        <text x="120" y="193" textAnchor="middle" className="fill-info font-semibold" fontSize="11">air pushes contaminants out</text>
       </g>
       <g transform="translate(330, 40)">
         <rect width="240" height="200" rx="10" className="fill-danger-tint stroke-danger" strokeWidth="1.5" />
         <text x="120" y="28" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">Negative pressure</text>
         <text x="120" y="46" textAnchor="middle" className={SUB} fontSize="11">HD containment (C-SEC)</text>
-        <rect x="40" y="70" width="160" height="100" rx="6" className="fill-paper-2 stroke-danger dark:stroke-danger" strokeWidth="1.5" />
-        <text x="120" y="125" textAnchor="middle" className={SUB} fontSize="11">HD room</text>
+        <rect x="40" y="70" width="160" height="80" rx="6" className="fill-paper-2 stroke-danger" strokeWidth="1.5" />
+        <text x="120" y="115" textAnchor="middle" className={SUB} fontSize="11">HD room</text>
         {[60, 90, 120, 150, 180].map((x) => (
-          <line key={x} x1={x} y1="190" x2={x} y2="170" className="stroke-danger" strokeWidth="2" markerEnd="url(#arrow-danger)" />
+          <line key={x} x1={x} y1="176" x2={x} y2="152" className="stroke-danger" strokeWidth="2" markerEnd="url(#arrow-danger)" />
         ))}
-        <text x="120" y="205" textAnchor="middle" className="fill-danger font-semibold" fontSize="10">pull HD vapors IN · -0.01 to -0.03 in WC</text>
+        <text x="120" y="193" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">air is pulled in · −0.01 to −0.03 in WC</text>
       </g>
     </Wrap>
   );
@@ -379,10 +377,10 @@ export function AchRequirements() {
       <g transform="translate(40, 130)">
         <rect width="520" height="40" rx="4" className="fill-paper-2 stroke-rule" />
         <rect width="175" height="40" rx="4" className="fill-info-tint" />
-        <text x="20" y="26" className={`${TEXT} font-semibold`} fontSize="12">≥15 ACPH from HEPA</text>
-        <text x="500" y="26" textAnchor="end" className={SUB} fontSize="11">filtered supply</text>
+        <text x="20" y="26" className={`${TEXT} font-semibold`} fontSize="12">≥15 ACPH from the HVAC</text>
+        <text x="500" y="26" textAnchor="end" className={SUB} fontSize="11">through ceiling HEPA</text>
       </g>
-      <text x="300" y="225" textAnchor="middle" className={SUB} fontSize="11" fontStyle="italic">The other 15+ ACPH may come from recirculation; HEPA portion is non-negotiable.</text>
+      <text x="300" y="225" textAnchor="middle" className={SUB} fontSize="11" fontStyle="italic">The PEC may supply the rest. All HEPA-filtered air counts toward the 30.</text>
     </Wrap>
   );
 }
@@ -429,16 +427,16 @@ export function MediaFillTimeline() {
   const days = Array.from({ length: 14 }, (_, i) => i + 1);
   return (
     <Wrap vw={600} vh={260}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">14-day incubation at TWO temperature ranges</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">14 days or more, at TWO temperature ranges</text>
       <g transform="translate(40, 60)">
         <rect width="520" height="50" rx="6" className="fill-info-tint stroke-info" strokeWidth="1.5" />
-        <text x="14" y="22" className={`${TEXT} font-semibold`} fontSize="11">20–25 °C — first</text>
-        <text x="14" y="40" className={SUB} fontSize="10">cooler phase · days 1 → 7</text>
+        <text x="14" y="22" className={`${TEXT} font-semibold`} fontSize="11">20–25 °C — at least 7 days</text>
+        <text x="14" y="40" className={SUB} fontSize="10">cooler range</text>
       </g>
       <g transform="translate(40, 130)">
         <rect width="520" height="50" rx="6" className="fill-warning-tint stroke-warning" strokeWidth="1.5" />
-        <text x="14" y="22" className={`${TEXT} font-semibold`} fontSize="11">30–35 °C — then</text>
-        <text x="14" y="40" className={SUB} fontSize="10">warmer phase · days 8 → 14</text>
+        <text x="14" y="22" className={`${TEXT} font-semibold`} fontSize="11">30–35 °C — at least 7 days</text>
+        <text x="14" y="40" className={SUB} fontSize="10">warmer range · your SOP sets which range comes first</text>
       </g>
       <g transform="translate(40, 200)">
         {days.map((d, i) => (
@@ -447,7 +445,7 @@ export function MediaFillTimeline() {
       </g>
       <g transform="translate(40, 220)">
         <rect width="520" height="22" rx="11" className="fill-danger-tint stroke-danger" strokeWidth="1" />
-        <text x="260" y="16" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">ANY growth = failure → suspend compounder</text>
+        <text x="260" y="16" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">ANY growth = failure → find the cause, correct, test again</text>
       </g>
     </Wrap>
   );
@@ -460,29 +458,29 @@ export function QualificationPathway() {
       <g transform="translate(20, 60)">
         <rect width="120" height="80" rx="8" className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
         <text x="60" y="30" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="12">Initial</text>
-        <text x="60" y="46" textAnchor="middle" className={SUB} fontSize="9">3× garbing competency</text>
+        <text x="60" y="46" textAnchor="middle" className={SUB} fontSize="9">3 garbing passes in a row</text>
         <text x="60" y="58" textAnchor="middle" className={SUB} fontSize="9">(each with 0 CFU GFS)</text>
-        <text x="60" y="70" textAnchor="middle" className={SUB} fontSize="9">+ 1 media fill pass</text>
+        <text x="60" y="70" textAnchor="middle" className={SUB} fontSize="9">+ media fill, GFS, surface</text>
       </g>
       <g transform="translate(170, 60)">
         <rect width="160" height="80" rx="8" className="fill-success-tint stroke-success" strokeWidth="1.5" />
         <text x="80" y="32" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="12">Independent</text>
         <text x="80" y="50" textAnchor="middle" className={SUB} fontSize="10">compound on the floor</text>
-        <text x="80" y="65" textAnchor="middle" className={SUB} fontSize="10">supervised release</text>
+        <text x="80" y="65" textAnchor="middle" className={SUB} fontSize="10">for the category tested</text>
       </g>
       <g transform="translate(360, 60)">
         <rect width="220" height="80" rx="8" className="fill-info-tint stroke-info" strokeWidth="1.5" />
-        <text x="110" y="30" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="12">Ongoing — two clocks</text>
-        <text x="110" y="46" textAnchor="middle" className={SUB} fontSize="9">GFS + media fill: q6 mo (q3 mo Cat 3)</text>
-        <text x="110" y="58" textAnchor="middle" className={SUB} fontSize="9">garbing competency: q12 mo (q6 mo Cat 3)</text>
-        <text x="110" y="70" textAnchor="middle" className={SUB} fontSize="9">earlier if technique fails</text>
+        <text x="110" y="30" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="12">Ongoing — same schedule for both</text>
+        <text x="110" y="46" textAnchor="middle" className={SUB} fontSize="9">Garbing and aseptic manipulation tests:</text>
+        <text x="110" y="58" textAnchor="middle" className={SUB} fontSize="9">every 6 months · every 3 months for Cat 3</text>
+        <text x="110" y="70" textAnchor="middle" className={SUB} fontSize="9">sooner after a failure, per SOP</text>
       </g>
       <line x1="140" y1="100" x2="170" y2="100" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
       <line x1="330" y1="100" x2="360" y2="100" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
       <g transform="translate(20, 180)">
         <rect width="560" height="50" rx="8" className="fill-danger-tint stroke-danger" strokeWidth="1.5" />
-        <text x="280" y="22" textAnchor="middle" className="fill-danger font-semibold" fontSize="12">Media fill failure → suspended → investigate, retrain, re-qualify successfully</text>
-        <text x="280" y="40" textAnchor="middle" className={SUB} fontSize="10">Same applies to a GFS exceedance. USP sets no fixed re-qual count — your SOP must</text>
+        <text x="280" y="22" textAnchor="middle" className="fill-danger font-semibold" fontSize="12">Any failure → find the cause → correct it → pass the test again</text>
+        <text x="280" y="40" textAnchor="middle" className={SUB} fontSize="10">Pausing the person’s compounding meanwhile is facility policy, and a common one</text>
       </g>
     </Wrap>
   );
@@ -493,14 +491,14 @@ export function QualificationPathway() {
 export function EmSampleMap() {
   return (
     <Wrap vw={600} vh={300}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Pre-specified locations · Cat 1/2: surfaces monthly, air q6 mo · Cat 3: surfaces weekly, air monthly</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Sample the same planned spots each time</text>
+      <text x="300" y="46" textAnchor="middle" className={SUB} fontSize="11">Category 1 and 2: surfaces monthly, air every 6 months · Category 3: surfaces weekly, air monthly</text>
       {/* anteroom */}
       <rect x="40" y="60" width="170" height="200" rx="6" className="fill-warning-tint stroke-warning" strokeWidth="1.5" />
       <text x="125" y="80" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="11">ISO 8 Anteroom</text>
       {[{ cx: 70, cy: 110 }, { cx: 180, cy: 110 }, { cx: 70, cy: 220 }, { cx: 180, cy: 220 }].map((p, i) => (
         <g key={i}>
           <circle cx={p.cx} cy={p.cy} r="8" className="fill-warning" />
-          <text x={p.cx} y={p.cy + 4} textAnchor="middle" className="fill-paper font-bold" fontSize="9">●</text>
         </g>
       ))}
       {/* buffer */}
@@ -517,7 +515,7 @@ export function EmSampleMap() {
       ))}
       <g transform="translate(40, 275)">
         <circle cx="6" cy="6" r="5" className="fill-ink-2" />
-        <text x="20" y="10" className={SUB} fontSize="10">● = sample point (settle plate · contact plate · active air)</text>
+        <text x="20" y="10" className={SUB} fontSize="10">sample point (surface plate or swab · active air)</text>
       </g>
     </Wrap>
   );
@@ -525,15 +523,15 @@ export function EmSampleMap() {
 
 export function CapaWorkflow() {
   const steps = [
-    { angle: -90, label: "STOP", sub: "halt compounding", color: "fill-danger" },
+    { angle: -90, label: "STOP", sub: "and assess risk", color: "fill-danger" },
     { angle: 0, label: "FIND", sub: "root cause", color: "fill-warning" },
-    { angle: 90, label: "FIX", sub: "CAPA · time-bound", color: "fill-info" },
+    { angle: 90, label: "FIX", sub: "correct it · log it", color: "fill-info" },
     { angle: 180, label: "CHECK", sub: "re-sample · verify", color: "fill-success" },
   ];
-  const cx = 300, cy = 150, r = 90;
+  const cx = 300, cy = 165, r = 90;
   return (
-    <Wrap vw={600} vh={300}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Action-level excursion response</text>
+    <Wrap vw={600} vh={310}>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">When a result is over the action level</text>
       <circle cx={cx} cy={cy} r={r} className="fill-none stroke-rule" strokeWidth="2" strokeDasharray="6 4" />
       {steps.map((s) => {
         const x = cx + r * Math.cos((s.angle * Math.PI) / 180);
@@ -550,32 +548,23 @@ export function CapaWorkflow() {
   );
 }
 
+const LevelBox = ({ x, title, sub, lines, foot, tone }) => (
+  <g transform={`translate(${x}, 60)`}>
+    <rect width="260" height="170" rx="10" className={tone === "danger" ? "fill-danger-tint stroke-danger" : "fill-warning-tint stroke-warning"} strokeWidth="1.5" />
+    <text x="130" y="28" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">{title}</text>
+    <text x="130" y="48" textAnchor="middle" className={SUB} fontSize="11">{sub}</text>
+    <line x1="20" y1="62" x2="240" y2="62" className={tone === "danger" ? "stroke-danger" : "stroke-warning"} strokeWidth="1" />
+    {lines.map((l, i) => <text key={l} x="20" y={84 + i * 20} className={TEXT} fontSize="11">→ {l}</text>)}
+    <text x="20" y="152" className={`${tone === "danger" ? "fill-danger" : "fill-warning"} font-semibold`} fontSize="11">{foot}</text>
+  </g>
+);
+
 export function ActionAlertLevels() {
   return (
-    <Wrap vw={600} vh={260}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Two thresholds · two responses</text>
-      {/* Alert */}
-      <g transform="translate(40, 60)">
-        <rect width="240" height="160" rx="10" className="fill-warning-tint stroke-warning" strokeWidth="1.5" />
-        <text x="120" y="28" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">Alert level</text>
-        <text x="120" y="50" textAnchor="middle" className={SUB} fontSize="11">trend signal</text>
-        <line x1="20" y1="64" x2="220" y2="64" className="stroke-warning" strokeWidth="1" />
-        <text x="20" y="86" className={`${TEXT}`} fontSize="11">→ investigate cause</text>
-        <text x="20" y="106" className={`${TEXT}`} fontSize="11">→ increase monitoring</text>
-        <text x="20" y="126" className={`${TEXT}`} fontSize="11">→ document trend</text>
-        <text x="20" y="146" className="fill-warning font-semibold" fontSize="11">compounding continues</text>
-      </g>
-      {/* Action */}
-      <g transform="translate(320, 60)">
-        <rect width="240" height="160" rx="10" className="fill-danger-tint stroke-danger" strokeWidth="1.5" />
-        <text x="120" y="28" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">Action level</text>
-        <text x="120" y="50" textAnchor="middle" className={SUB} fontSize="11">immediate response</text>
-        <line x1="20" y1="64" x2="220" y2="64" className="stroke-danger" strokeWidth="1" />
-        <text x="20" y="86" className={`${TEXT}`} fontSize="11">→ STOP compounding</text>
-        <text x="20" y="106" className={`${TEXT}`} fontSize="11">→ root cause + CAPA</text>
-        <text x="20" y="126" className={`${TEXT}`} fontSize="11">→ re-sample to verify</text>
-        <text x="20" y="146" className="fill-danger font-semibold" fontSize="11">do NOT resume blindly</text>
-      </g>
+    <Wrap vw={600} vh={250}>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Two thresholds · only one comes from USP &lt;797&gt;</text>
+      <LevelBox x={25} title="Alert level" sub="in-house early warning" lines={["look for a trend", "consider extra sampling", "write it down"]} foot="good practice, set by your SOP" />
+      <LevelBox x={315} tone="danger" title="Action level" sub="USP Tables 7 and 8" lines={["find the cause, correct it", "try to identify the genus", "document it"]} foot="required when a result is OVER it" />
     </Wrap>
   );
 }
@@ -585,24 +574,22 @@ export function ActionAlertLevels() {
 export function CleaningHierarchy() {
   return (
     <Wrap vw={600} vh={260}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Three distinct steps · always in this order</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Three different jobs</text>
       {[
-        { x: 30, label: "1. Cleaning", sub: "remove debris physically", detail: "soap/detergent + water", color: "fill-info-tint stroke-info" },
-        { x: 215, label: "2. Disinfection", sub: "reduce microbes", detail: "sterile 70% IPA · sporicidal", color: "fill-success-tint stroke-success" },
-        { x: 400, label: "3. Sterilization", sub: "complete kill", detail: "autoclave · dry heat · filtration", color: "fill-plum-tint stroke-plum" },
+        { x: 30, label: "Cleaning", sub: "removes soil and residue", detail: ["detergent, or one-step", "cleaner-disinfectant"], color: "fill-info-tint stroke-info" },
+        { x: 215, label: "Disinfection", sub: "kills many microbes", detail: ["EPA-registered product;", "sporicidal also kills spores"], color: "fill-success-tint stroke-success" },
+        { x: 400, label: "Sterilization", sub: "for CSPs and items, not rooms", detail: ["steam, dry heat,", "0.22 µm filtration"], color: "fill-plum-tint stroke-plum" },
       ].map((s) => (
         <g key={s.label} transform={`translate(${s.x}, 60)`}>
-          <rect width="170" height="160" rx="10" className={s.color} strokeWidth="1.5" />
+          <rect width="170" height="150" rx="10" className={s.color} strokeWidth="1.5" />
           <text x="85" y="32" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">{s.label}</text>
-          <text x="85" y="60" textAnchor="middle" className={SUB} fontSize="11">{s.sub}</text>
-          <line x1="20" y1="80" x2="150" y2="80" className="stroke-rule" strokeWidth="1" />
-          <text x="85" y="106" textAnchor="middle" className={TEXT} fontSize="11">{s.detail}</text>
+          <text x="85" y="58" textAnchor="middle" className={SUB} fontSize="11">{s.sub}</text>
+          <line x1="20" y1="76" x2="150" y2="76" className="stroke-rule" strokeWidth="1" />
+          {s.detail.map((d, i) => <text key={d} x="85" y={102 + i * 17} textAnchor="middle" className={TEXT} fontSize="11">{d}</text>)}
         </g>
       ))}
-      {[200, 385].map((x, i) => (
-        <line key={i} x1={x} y1="140" x2={x + 15} y2="140" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
-      ))}
-      <text x="300" y="240" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">Skipping cleaning → organic debris neutralizes disinfectant → both fail</text>
+      <line x1={200} y1="135" x2={215} y2="135" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
+      <text x="300" y="238" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">Clean first: soil left on a surface weakens the disinfectant</text>
     </Wrap>
   );
 }
@@ -610,7 +597,7 @@ export function CleaningHierarchy() {
 export function CleaningSequence() {
   return (
     <Wrap vw={600} vh={260}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Always cleanest → dirtiest · top → bottom</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Clean toward dirty · top → bottom</text>
       <g transform="translate(60, 70)">
         <rect width="120" height="120" rx="6" className="fill-info-tint stroke-info" strokeWidth="1.5" />
         <text x="60" y="40" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="13">PEC</text>
@@ -641,50 +628,50 @@ export function CleaningSequence() {
 export function LafWipePattern() {
   return (
     <Wrap vw={600} vh={300}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">LAF hood — top-down view · sterile 70% IPA · low-lint wipe</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Horizontal hood from above — one common order</text>
       <rect x="100" y="60" width="400" height="220" rx="8" className="fill-paper-3 stroke-rule" strokeWidth="2" />
-      <text x="105" y="82" className={SUB} fontSize="11">back panel</text>
-      <text x="105" y="265" className={SUB} fontSize="11">work surface (last)</text>
+      <text x="105" y="82" className={SUB} fontSize="11">filter side: do not wet the filter</text>
+      <text x="105" y="272" className={SUB} fontSize="11">front edge</text>
       {/* Side panel arrows */}
       {[1, 2, 3].map((i) => (
         <line key={`l${i}`} x1="120" y1={80 + i * 25} x2="120" y2={100 + i * 25} className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
       ))}
-      <text x="120" y="180" textAnchor="middle" className="fill-info font-semibold" fontSize="10" transform="rotate(-90 120 180)">side</text>
+      <text x="138" y="158" className="fill-info font-semibold" fontSize="11">2 · side walls</text>
       {[1, 2, 3].map((i) => (
         <line key={`r${i}`} x1="480" y1={80 + i * 25} x2="480" y2={100 + i * 25} className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
       ))}
       {/* Back panel arrow */}
       <line x1="160" y1="120" x2="440" y2="120" className="stroke-success" strokeWidth="2" markerEnd="url(#arrow-success)" />
-      <text x="300" y="113" textAnchor="middle" className="fill-success font-semibold" fontSize="10">back panel · overlapping strokes one direction</text>
+      <text x="300" y="113" textAnchor="middle" className="fill-success font-semibold" fontSize="10">1 · hang bar and upper surfaces near the filter</text>
       {/* Work surface arrows */}
       {[1, 2, 3, 4].map((i) => (
         <line key={`w${i}`} x1="160" y1={180 + i * 14} x2="440" y2={180 + i * 14} className="stroke-warning" strokeWidth="2" markerEnd="url(#arrow)" />
       ))}
-      <text x="300" y="252" textAnchor="middle" className="fill-warning font-semibold" fontSize="10">work surface — same direction · don't return over cleaned area</text>
+      <text x="300" y="252" textAnchor="middle" className="fill-warning font-semibold" fontSize="10">3 · work surface, back to front, overlapping strokes</text>
     </Wrap>
   );
 }
 
 export function PecCleaningFrequency() {
   const items = [
-    { label: "Clean + disinfect: daily on compounding days (start of shift)", color: "fill-info" },
-    { label: "Clean + disinfect: before each batch", color: "fill-info" },
-    { label: "Clean + disinfect: after any spill or suspected contamination", color: "fill-danger" },
-    { label: "Clean + disinfect: end of shift", color: "fill-info" },
-    { label: "Sterile 70% IPA: before compounding, then every 30 min during it", color: "fill-success" },
-    { label: "Sporicidal: monthly (Cat 1/2) · weekly (Cat 3)", color: "fill-plum" },
+    { label: "Clean + disinfect: every day you compound", color: "fill-info" },
+    { label: "Clean + disinfect: when contamination is known or suspected", color: "fill-danger" },
+    { label: "Sterile 70% IPA: after cleaning, right before compounding, after each batch", color: "fill-success" },
+    { label: "Sterile 70% IPA on the work surface: at least every 30 minutes *", color: "fill-success" },
+    { label: "Sporicidal: monthly (Cat 1 and 2) · weekly if any Cat 3", color: "fill-plum" },
+    { label: "Under a removable work tray: at least monthly", color: "fill-info" },
   ];
   return (
-    <Wrap vw={600} vh={280}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">When the PEC must be cleaned — and what counts as cleaning</text>
+    <Wrap vw={600} vh={290}>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">When the PEC is cleaned, and when it only needs IPA</text>
       {items.map((it, i) => (
-        <g key={i} transform={`translate(40, ${58 + i * 34})`}>
+        <g key={i} transform={`translate(40, ${50 + i * 34})`}>
           <circle cx="14" cy="14" r="10" className={it.color} />
           <text x="14" y="19" textAnchor="middle" className="fill-paper font-bold" fontSize="11">✓</text>
           <text x="40" y="19" className={`${TEXT} font-medium`} fontSize="12">{it.label}</text>
         </g>
       ))}
-      <text x="300" y="272" textAnchor="middle" className={SUB} fontSize="10" fontStyle="italic">The 30-minute item is an IPA re-application, not a repeat of the full clean</text>
+      <text x="300" y="274" textAnchor="middle" className={SUB} fontSize="10.5">* If one process runs longer than 30 minutes, do not interrupt it. Apply IPA right after.</text>
     </Wrap>
   );
 }
@@ -696,24 +683,24 @@ export function GarbingOrder() {
     { label: "Shoes", sub: "covers" },
     { label: "Hair", sub: "+ beard" },
     { label: "Face", sub: "mask" },
-    { label: "Wash", sub: "30s · to elbows" },
-    { label: "Gown", sub: "non-shedding" },
-    { label: "Gloves", sub: "sterile · LAST" },
+    { label: "Wash", sub: "30 s · elbows" },
+    { label: "Gown", sub: "low-lint" },
+    { label: "Rub", sub: "alcohol, dry" },
+    { label: "Gloves", sub: "sterile, last" },
   ];
   return (
     <Wrap vw={600} vh={220}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Order matters: dirtiest item first · sterile gloves LAST</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">One common order — your SOP sets the real one</text>
       {steps.map((s, i) => (
-        <g key={i} transform={`translate(${20 + i * 95}, 70)`}>
-          <circle cx="40" cy="40" r="32" className={i === steps.length - 1 ? "fill-success-tint stroke-success" : "fill-paper-2 stroke-rule"} strokeWidth="1.5" />
-          <text x="40" y="36" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="11">{i + 1}</text>
-          <text x="40" y="52" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="11">{s.label}</text>
-          <text x="40" y="100" textAnchor="middle" className={SUB} fontSize="10">{s.sub}</text>
+        <g key={s.label} transform={`translate(${6 + i * 84}, 60)`}>
+          <circle cx="42" cy="40" r="32" className={i === steps.length - 1 ? "fill-success-tint stroke-success" : "fill-paper-2 stroke-rule"} strokeWidth="1.5" />
+          <text x="42" y="36" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="11">{i + 1}</text>
+          <text x="42" y="52" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="11">{s.label}</text>
+          <text x="42" y="92" textAnchor="middle" className={SUB} fontSize="11">{s.sub}</text>
+          {i < steps.length - 1 && <line x1="75" y1="40" x2="92" y2="40" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />}
         </g>
       ))}
-      {steps.slice(0, -1).map((_, i) => (
-        <line key={i} x1={i * 95 + 80} y1="110" x2={i * 95 + 102} y2="110" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
-      ))}
+      <text x="300" y="198" textAnchor="middle" className={SUB} fontSize="11">Required: 30-second wash to the elbows, and hand rub before sterile gloves.</text>
     </Wrap>
   );
 }
@@ -724,7 +711,7 @@ export function CriticalSite() {
       <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Critical site = any opening into the sterile system</text>
       {/* HEPA airstream arrows */}
       {[160, 220, 280, 340, 400, 460].map((x, i) => (
-        <line key={i} x1={x} y1="50" x2={x} y2="80" className="stroke-info" strokeWidth="1.5" markerEnd="url(#arrow-info)" />
+        <line key={i} x1={x} y1="56" x2={x} y2="84" className="stroke-info" strokeWidth="1.5" markerEnd="url(#arrow-info)" />
       ))}
       <text x="300" y="44" textAnchor="middle" className="fill-info font-semibold" fontSize="11">FIRST AIR — unidirectional HEPA</text>
       {/* Vial */}
@@ -742,8 +729,8 @@ export function CriticalSite() {
       <rect x="100" y="230" width="60" height="50" rx="4" className="fill-paper-2 stroke-ink-2" strokeWidth="1.5" />
       <line x1="130" y1="230" x2="130" y2="216" className="stroke-ink-2" strokeWidth="3" />
       <circle cx="130" cy="214" r="4" className="fill-danger" />
-      <text x="170" y="218" className="fill-danger font-semibold" fontSize="11">bag port</text>
-      <text x="300" y="295" textAnchor="middle" className={SUB} fontSize="11" fontStyle="italic">Every red dot must remain in the airstream · never blocked, never touched</text>
+      <text x="118" y="218" textAnchor="end" className="fill-danger font-semibold" fontSize="11">bag port</text>
+      <text x="300" y="306" textAnchor="middle" className={SUB} fontSize="11" fontStyle="italic">Every red dot must remain in the airstream · never blocked, never touched</text>
     </Wrap>
   );
 }
@@ -759,7 +746,7 @@ export function Shadowing() {
         {[60, 120, 180, 220].map((x, i) => (
           <line key={i} x1={x} y1="50" x2={x} y2="100" className="stroke-info" strokeWidth="1.5" markerEnd="url(#arrow-info)" />
         ))}
-        <rect x="100" y="120" width="60" height="60" className="fill-paper-3 stroke-ink-2" strokeWidth="1.5" />
+        <rect x="100" y="120" width="60" height="56" className="fill-paper-3 stroke-ink-2" strokeWidth="1.5" />
         <circle cx="130" cy="120" r="4" className="fill-danger" />
         <text x="135" y="195" textAnchor="middle" className="fill-success font-semibold" fontSize="11">first air reaches critical site</text>
       </g>
@@ -772,35 +759,36 @@ export function Shadowing() {
         ))}
         <ellipse cx="135" cy="100" rx="80" ry="14" className="fill-warning-tint stroke-warning" strokeWidth="1.5" />
         <text x="135" y="105" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="10">hand crosses over</text>
-        <rect x="100" y="135" width="60" height="55" className="fill-paper-3 stroke-ink-2" strokeWidth="1.5" />
-        <circle cx="130" cy="135" r="4" className="fill-danger" />
-        <text x="135" y="195" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">airstream blocked → contamination risk</text>
+        <rect x="100" y="132" width="60" height="44" className="fill-paper-3 stroke-ink-2" strokeWidth="1.5" />
+        <circle cx="130" cy="132" r="4" className="fill-danger" />
+        <text x="135" y="194" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">airstream blocked → contamination risk</text>
       </g>
     </Wrap>
   );
 }
 
 export function ImmediateUseRule() {
+  const rules = [
+    "Written SOPs, trained and competent staff",
+    "Compatibility backed by labeling or studies",
+    "No more than 3 different sterile products",
+    "Single-dose vial: one patient, discard what is left",
+    "Administration begins within 4 hours of STARTING to prepare",
+    "Label it, unless the preparer gives it or watches it given",
+    "Hazardous drug? USP <800> applies too",
+  ];
   return (
-    <Wrap vw={600} vh={260}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Immediate-use CSP — strict criteria, not a convenience</text>
-      <g transform="translate(40, 60)">
-        <rect width="520" height="180" rx="10" className="fill-warning-tint stroke-warning" strokeWidth="1.5" />
-        {[
-          "Single patient · single dose",
-          "≤ 3 different sterile products · ≤ 2 entries per container",
-          "Administration MUST start ≤ 4 hours from prep start (USP 797 2023)",
-          "HDs only per USP <800> — antineoplastics needing full handling are out",
-          "NOT for batch convenience or stockpiling",
-        ].map((s, i) => (
-          <g key={i} transform={`translate(20, ${30 + i * 32})`}>
-            <circle cx="14" cy="14" r="10" className="fill-warning" />
-            <text x="14" y="19" textAnchor="middle" className="fill-paper font-bold" fontSize="11">!</text>
-            <text x="38" y="19" className={`${TEXT}`} fontSize="13">{s}</text>
-          </g>
-        ))}
-        <line x1="20" y1="160" x2="500" y2="160" className="stroke-warning" strokeWidth="1" strokeDasharray="3 2" />
-      </g>
+    <Wrap vw={600} vh={330}>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Immediate-use CSP — every condition must be met</text>
+      <rect x="40" y="46" width="520" height="256" rx="10" className="fill-warning-tint stroke-warning" strokeWidth="1.5" />
+      {rules.map((s, i) => (
+        <g key={s} transform={`translate(60, ${58 + i * 34})`}>
+          <circle cx="14" cy="14" r="10" className="fill-warning" />
+          <text x="14" y="18" textAnchor="middle" className="fill-paper font-bold" fontSize="11">{i + 1}</text>
+          <text x="38" y="19" className={TEXT} fontSize="13">{s}</text>
+        </g>
+      ))}
+      <text x="300" y="320" textAnchor="middle" className={SUB} fontSize="11">Making it for more than one patient? A compounding record is required.</text>
     </Wrap>
   );
 }
@@ -841,7 +829,7 @@ export function BudDecisionTree() {
       <text x="370" y="312" textAnchor="middle" className={SUB} fontSize="9">terminally sterilized + test:</text>
       <text x="370" y="324" textAnchor="middle" className={SUB} fontSize="10">45 / 60 / 90 d</text>
       <text x="370" y="345" textAnchor="middle" className={SUB} fontSize="9" fontStyle="italic">RT · refrig · frozen</text>
-      <text x="370" y="358" textAnchor="middle" className={SUB} fontSize="9" fontStyle="italic">routine batches</text>
+      <text x="370" y="358" textAnchor="middle" className={SUB} fontSize="9" fontStyle="italic">more rows on the BUD page</text>
       {/* Category 3 */}
       <rect x="460" y="200" width="160" height="180" rx="8" className="fill-plum-tint stroke-plum" strokeWidth="1.5" />
       <text x="540" y="226" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="13">Category 3</text>
@@ -850,8 +838,8 @@ export function BudDecisionTree() {
       <text x="540" y="271" textAnchor="middle" className={SUB} fontSize="10">60 / 90 / 120 d</text>
       <text x="540" y="287" textAnchor="middle" className={SUB} fontSize="9">terminally sterilized:</text>
       <text x="540" y="300" textAnchor="middle" className={SUB} fontSize="10">90 / 120 / 180 d</text>
-      <text x="540" y="318" textAnchor="middle" className={SUB} fontSize="9">sterility + endotoxin +</text>
-      <text x="540" y="329" textAnchor="middle" className={SUB} fontSize="9">CCI + stability required</text>
+      <text x="540" y="318" textAnchor="middle" className={SUB} fontSize="9">sterility test, CCI, particles,</text>
+      <text x="540" y="329" textAnchor="middle" className={SUB} fontSize="9">stability · BET if required</text>
       <text x="540" y="347" textAnchor="middle" className={SUB} fontSize="9" fontStyle="italic">extended-stability</text>
       <text x="540" y="359" textAnchor="middle" className={SUB} fontSize="9" fontStyle="italic">programs only</text>
     </Wrap>
@@ -866,12 +854,12 @@ export function SterilizationMatrix() {
     { method: "Steam autoclave (121°C)", marks: ["✓", "✓", "✓", "✗"] },
     { method: "Dry heat (160–180°C)", marks: ["✓", "✓", "✓", "✗"] },
     { method: "Dry heat depyrogenation (250°C)", marks: ["✓", "✓", "✓", "✓"] },
-    { method: "0.22 µm filtration", marks: ["✓", "✗", "✗", "✗"] },
+    { method: "0.22 µm filtration", marks: ["✓", "✓", "✗", "✗"] },
   ];
   const colW = 100;
   return (
     <Wrap vw={600} vh={280}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">What each sterilization method actually destroys</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">What each method destroys, or a filter holds back</text>
       <g transform="translate(20, 50)">
         {/* Header */}
         <rect width="560" height="32" rx="4" className="fill-paper-2" />
@@ -961,7 +949,7 @@ export function EndotoxinLimits() {
           <text x={170 + d.w + 8} y="22" className={`${TEXT} font-mono`} fontSize="11">{d.limit} EU/kg/hr</text>
         </g>
       ))}
-      <text x="300" y="262" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">Intrathecal = 25× stricter than IV — fever, seizures, death on failure</text>
+      <text x="300" y="262" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">Intrathecal = 25× stricter than IV — the CNS is far more sensitive</text>
       <text x="300" y="282" textAnchor="middle" className={SUB} fontSize="10">Product limit = K ÷ M, where M is the maximum dose per kg per hour</text>
     </Wrap>
   );
@@ -970,7 +958,7 @@ export function EndotoxinLimits() {
 export function SterilityTestTimeline() {
   return (
     <Wrap vw={600} vh={240}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">USP &lt;71&gt; — extends Category 2 BUD · mandatory for Category 3 · never helps Category 1</text>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">USP &lt;71&gt; — extends Category 2 BUD · required for Category 3 · never helps Category 1</text>
       <g transform="translate(40, 60)">
         <rect width="520" height="50" rx="6" className="fill-info-tint stroke-info" strokeWidth="1.5" />
         <text x="14" y="22" className={`${TEXT} font-semibold`} fontSize="11">Direct inoculation OR membrane filtration</text>
@@ -996,7 +984,7 @@ export function SterilityTestTimeline() {
 
 export function NioshGroups() {
   const groups = [
-    { id: "1", label: "Table 1", sub: "MSHI and/or NTP / IARC carcinogen", detail: "manufacturer special handling info, or classified a known/probable human carcinogen", color: "fill-danger-tint stroke-danger", badge: "fill-danger" },
+    { id: "1", label: "Table 1", sub: "MSHI and/or NTP / IARC carcinogen", detail: "manufacturer special handling info, or a known or probable carcinogen", color: "fill-danger-tint stroke-danger", badge: "fill-danger" },
     { id: "2", label: "Table 2", sub: "all other listed HDs", detail: "meet ≥1 NIOSH hazard criterion, but not the Table 1 conditions", color: "fill-warning-tint stroke-warning", badge: "fill-warning" },
   ];
   return (
@@ -1015,7 +1003,7 @@ export function NioshGroups() {
           </text>
         </g>
       ))}
-      <text x="300" y="240" textAnchor="middle" className={SUB} fontSize="10">Table placement no longer implies a control level — USP &lt;800&gt; requires a written Assessment of Risk</text>
+      <text x="300" y="240" textAnchor="middle" className={SUB} fontSize="10">The table alone does not set the controls. Less than full containment needs a written Assessment of Risk</text>
     </Wrap>
   );
 }
@@ -1027,22 +1015,22 @@ export function CpecVsPec() {
       <g transform="translate(20, 60)">
         <rect width="270" height="200" rx="10" className="fill-info-tint stroke-info" strokeWidth="1.5" />
         <text x="135" y="28" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">PEC (non-HD)</text>
-        <text x="135" y="46" textAnchor="middle" className={SUB} fontSize="11">LAF · positive pressure</text>
-        <rect x="40" y="80" width="190" height="80" rx="6" className="fill-paper-2 stroke-info" strokeWidth="1.5" />
+        <text x="135" y="46" textAnchor="middle" className={SUB} fontSize="11">laminar airflow hood</text>
+        <rect x="40" y="80" width="190" height="58" rx="6" className="fill-paper-2 stroke-info" strokeWidth="1.5" />
         {[80, 120, 160, 200].map((x) => (
-          <line key={x} x1={x} y1="160" x2={x} y2="180" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
+          <line key={x} x1={x} y1="142" x2={x} y2="166" className="stroke-info" strokeWidth="2" markerEnd="url(#arrow-info)" />
         ))}
-        <text x="135" y="186" textAnchor="middle" className="fill-info font-semibold" fontSize="11">+ pressure → push out</text>
+        <text x="135" y="186" textAnchor="middle" className="fill-info font-semibold" fontSize="11">air protects the product only</text>
       </g>
       <g transform="translate(310, 60)">
         <rect width="270" height="200" rx="10" className="fill-danger-tint stroke-danger" strokeWidth="1.5" />
         <text x="135" y="28" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">C-PEC (HD)</text>
-        <text x="135" y="46" textAnchor="middle" className={SUB} fontSize="11">BSC II type B2 · CACI</text>
-        <rect x="40" y="80" width="190" height="80" rx="6" className="fill-paper-2 stroke-danger" strokeWidth="1.5" />
+        <text x="135" y="46" textAnchor="middle" className={SUB} fontSize="11">Class II BSC (A2 or B2) · CACI</text>
+        <rect x="40" y="80" width="190" height="58" rx="6" className="fill-paper-2 stroke-danger" strokeWidth="1.5" />
         {[80, 120, 160, 200].map((x) => (
-          <line key={x} x1={x} y1="180" x2={x} y2="160" className="stroke-danger" strokeWidth="2" markerEnd="url(#arrow-danger)" />
+          <line key={x} x1={x} y1="166" x2={x} y2="142" className="stroke-danger" strokeWidth="2" markerEnd="url(#arrow-danger)" />
         ))}
-        <text x="135" y="186" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">− pressure → contain inward</text>
+        <text x="135" y="186" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">air pulled in · vented outside</text>
       </g>
     </Wrap>
   );
@@ -1050,29 +1038,24 @@ export function CpecVsPec() {
 
 export function DeactivationFlow() {
   const steps = [
-    { label: "Deactivate", sub: "neutralize HD chemically", agent: "sodium hypochlorite", color: "fill-danger-tint stroke-danger" },
-    { label: "Decontaminate", sub: "physically remove residue", agent: "detergent + water", color: "fill-warning-tint stroke-warning" },
-    { label: "Disinfect", sub: "reduce microbial load", agent: "sterile 70% IPA", color: "fill-info-tint stroke-info" },
+    { label: "Deactivate", sub: ["make the drug", "inactive"], agent: ["EPA-registered", "oxidizer"], color: "fill-danger-tint stroke-danger" },
+    { label: "Decontaminate", sub: ["lift the residue", "off the surface"], agent: ["wetted wipe,", "then discard"], color: "fill-warning-tint stroke-warning" },
+    { label: "Clean", sub: ["remove soil and", "what is left"], agent: ["germicidal", "detergent"], color: "fill-success-tint stroke-success" },
+    { label: "Disinfect", sub: ["kill microbes in", "sterile areas"], agent: ["EPA disinfectant", "or sterile IPA"], color: "fill-info-tint stroke-info" },
   ];
   return (
-    <Wrap vw={600} vh={280}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">The 3 D's — order is NOT interchangeable</text>
+    <Wrap vw={600} vh={260}>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Four steps, in this order · wetted wipes, not spray</text>
       {steps.map((s, i) => (
-        <g key={s.label} transform={`translate(${30 + i * 195}, 60)`}>
-          <rect width="170" height="180" rx="10" className={s.color} strokeWidth="1.5" />
-          <text x="85" y="32" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="14">{i + 1}. {s.label}</text>
-          <line x1="20" y1="48" x2="150" y2="48" className="stroke-rule" />
-          <text x="85" y="80" textAnchor="middle" className={SUB} fontSize="11">
-            <tspan x="85" dy="0">{s.sub.split(' ').slice(0, 3).join(' ')}</tspan>
-            <tspan x="85" dy="14">{s.sub.split(' ').slice(3).join(' ')}</tspan>
-          </text>
-          <rect x="20" y="125" width="130" height="40" rx="6" className="fill-paper-2 stroke-rule" />
-          <text x="85" y="142" textAnchor="middle" className={SUB} fontSize="9">typical agent</text>
-          <text x="85" y="158" textAnchor="middle" className={`${TEXT} font-medium`} fontSize="11">{s.agent}</text>
+        <g key={s.label} transform={`translate(${10 + i * 149}, 54)`}>
+          <rect width="131" height="180" rx="10" className={s.color} strokeWidth="1.5" />
+          <text x="65" y="32" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="13">{i + 1}. {s.label}</text>
+          <line x1="16" y1="46" x2="115" y2="46" className="stroke-rule" />
+          {s.sub.map((t, j) => <text key={t} x="65" y={72 + j * 16} textAnchor="middle" className={SUB} fontSize="11">{t}</text>)}
+          <rect x="10" y="112" width="111" height="54" rx="6" className="fill-paper-2 stroke-rule" />
+          {s.agent.map((t, j) => <text key={t} x="65" y={135 + j * 16} textAnchor="middle" className={`${TEXT} font-medium`} fontSize="11">{t}</text>)}
+          {i < 3 && <line x1="131" y1="90" x2="149" y2="90" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />}
         </g>
-      ))}
-      {[200, 395].map((x, i) => (
-        <line key={i} x1={x} y1="150" x2={x + 25} y2="150" className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
       ))}
     </Wrap>
   );
@@ -1080,38 +1063,38 @@ export function DeactivationFlow() {
 
 export function PpeLayering() {
   const layers = [
-    { y: 60, label: "Inner glove (chemo-rated)", spec: "ASTM D6978" },
-    { y: 100, label: "Gown", spec: "AAMI PB70 Level 2 minimum" },
-    { y: 140, label: "Outer glove (chemo-rated)", spec: "over gown cuff · ASTM D6978" },
-    { y: 180, label: "Eye + face protection", spec: "for splash risk" },
-    { y: 220, label: "Respirator", spec: "N95 / P100 for volatile HDs" },
+    { label: "Head, hair and shoe covers", spec: "a second pair of shoe covers for the HD room" },
+    { label: "Inner chemo gloves", spec: "ASTM D6978 · under the gown cuff" },
+    { label: "Gown", spec: "resists HDs · closes in the back · long sleeves, closed cuffs" },
+    { label: "Outer chemo gloves", spec: "ASTM D6978 · sterile for sterile compounding · over the cuff" },
+    { label: "Goggles, plus face shield if needed", spec: "splash risk outside a C-PEC, such as a spill" },
+    { label: "Respirator", spec: "only when the task needs it · a surgical mask is not one" },
   ];
   return (
-    <Wrap vw={600} vh={300}>
-      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">HD compounding PPE — every layer · every batch</text>
+    <Wrap vw={600} vh={310}>
+      <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">HD compounding PPE — 1 to 4 always · 5 and 6 by task</text>
       {layers.map((l, i) => (
-        <g key={l.label} transform={`translate(40, ${l.y})`}>
-          <circle cx="14" cy="14" r="10" className="fill-danger" />
+        <g key={l.label} transform={`translate(70, ${50 + i * 41})`}>
+          <circle cx="14" cy="14" r="11" className={i < 4 ? "fill-danger" : "fill-warning"} />
           <text x="14" y="18" textAnchor="middle" className="fill-paper font-bold" fontSize="11">{i + 1}</text>
-          <text x="40" y="14" className={`${TEXT} font-semibold`} fontSize="12">{l.label}</text>
-          <text x="40" y="28" className={SUB} fontSize="10">{l.spec}</text>
+          <text x="40" y="12" className={`${TEXT} font-semibold`} fontSize="12.5">{l.label}</text>
+          <text x="40" y="27" className={SUB} fontSize="11">{l.spec}</text>
         </g>
       ))}
-      <text x="300" y="275" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">Outer glove goes on AFTER gown · over the cuff</text>
     </Wrap>
   );
 }
 
 export function HdHandlingChain() {
   const steps = [
-    { label: "Receiving", sub: "delivery clerk · PPE · sealed transport", color: "fill-warning-tint stroke-warning" },
-    { label: "Storage", sub: "negative-pressure room · separated", color: "fill-warning-tint stroke-warning" },
+    { label: "Receiving", sub: "trained staff · chemo gloves · check for leaks", color: "fill-warning-tint stroke-warning" },
+    { label: "Storage", sub: "negative room · vented · ≥12 ACPH", color: "fill-warning-tint stroke-warning" },
     { label: "Compounding", sub: "C-PEC inside C-SEC · HD PPE", color: "fill-danger-tint stroke-danger" },
-    { label: "Transport", sub: "labeled · tamper-evident · trained handler", color: "fill-plum-tint stroke-plum" },
-    { label: "Patient", sub: "nursing · USP 800 trained", color: "fill-info-tint stroke-info" },
+    { label: "Transport", sub: "labeled HD · no tube if liquid · or antineoplastic", color: "fill-plum-tint stroke-plum" },
+    { label: "Patient", sub: "trained nurse · 2 pairs gloves · CSTD", color: "fill-info-tint stroke-info" },
   ];
   return (
-    <Wrap vw={600} vh={240}>
+    <Wrap vw={600} vh={200}>
       <text x="300" y="26" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">USP 800 covers the entire chain — not pharmacy alone</text>
       {steps.map((s, i) => (
         <g key={s.label} transform={`translate(${10 + i * 116}, 60)`}>
@@ -1119,7 +1102,7 @@ export function HdHandlingChain() {
           <text x="53" y="32" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="12">{s.label}</text>
           <text x="53" y="60" textAnchor="middle" className={SUB} fontSize="10">
             <tspan x="53" dy="0">{s.sub.split(' · ')[0]}</tspan>
-            <tspan x="53" dy="14">{(s.sub.split(' · ')[1] || '').replace(/^./, c => c.toLowerCase())}</tspan>
+            <tspan x="53" dy="14">{(s.sub.split(' · ')[1] || '')}</tspan>
             <tspan x="53" dy="14">{s.sub.split(' · ')[2] || ''}</tspan>
           </text>
         </g>
