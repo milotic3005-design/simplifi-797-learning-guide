@@ -6,6 +6,7 @@ import Graphic from "../components/graphics/Graphic";
 import { lessonGraphics } from "../data/lessonGraphics";
 import Picture from "../learn/art/Picture";
 import { LESSON_PIC } from "../learn/art/refPicIds";
+import { FilterMissesVideo } from "../learn/visuals/video";
 import "../learn/art/art.css";
 import "./reference.css";
 
@@ -28,6 +29,9 @@ const THEME_FOR_MODULE = {
   7: { name: "warning", label: "Sterilization",  color: "var(--ed-warning)", soft: "var(--ed-warning-soft)" },
   8: { name: "danger",  label: "Hazardous",      color: "var(--ed-danger)",  soft: "var(--ed-danger-soft)" },
 };
+
+// ── lesson videos: which lesson, and after which section (counted from 0) ──
+const LESSON_VIDEO = { "7-2": { after: 2, Video: FilterMissesVideo } };
 
 // ── helpers ───────────────────────────────────────────────────
 function findModule(courseId) {
@@ -353,6 +357,7 @@ export default function LessonView({
   lesson.sections.forEach((s, i) => {
     sectionStream.push({ kind: "section", section: s, idx: i });
     if (graphics[i]) sectionStream.push({ kind: "graphic", id: graphics[i] });
+    if (LESSON_VIDEO[courseId]?.after === i) sectionStream.push({ kind: "video", Video: LESSON_VIDEO[courseId].Video });
     if (lesson.selfCheck[Math.floor(i / 2)] && i % 2 === 1) {
       const qIdx = Math.floor(i / 2);
       sectionStream.push({ kind: "check", q: lesson.selfCheck[qIdx], idx: qIdx });
@@ -598,6 +603,7 @@ export default function LessonView({
               );
             }
             if (item.kind === "graphic") return <Graphic key={item.id} id={item.id} />;
+            if (item.kind === "video") return <item.Video key="video" />;
             if (item.kind === "check") {
               return (
                 <Checkpoint
