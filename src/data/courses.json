@@ -66,7 +66,7 @@
         { "id": "2-2", "title": "USP 797 Secondary Engineering Controls (SEC)" }
       ],
       "mustKnow": [
-        "PEC type determines HD suitability — positive-pressure LAF is NEVER appropriate for hazardous drug compounding; must use BSC or CACI",
+        "PEC type determines HD suitability — a positive-pressure LAF is NEVER appropriate for NIOSH Table 1 antineoplastics or HD APIs; use a BSC or CACI",
         "SEC design determines your max achievable BUD: SCA = Category 1 only (12h/24h); an ISO 7 cleanroom suite is the prerequisite for Category 2 and 3",
         "ISO 7 buffer room: ≥30 ACPH total, with ≥15 from the HVAC through ceiling HEPA filters; at least 0.020 in WC positive to the anteroom (non-HD)",
         "PEC and SEC must be certified at first use and at least every 6 months, under working conditions — airflow, HEPA integrity, particle counts and a smoke study"
@@ -320,7 +320,7 @@
         { "id": "8-5", "title": "HD Work Practice: Decontamination and Spill Management (USP 795 and 797)" }
       ],
       "mustKnow": [
-        "C-PEC must be negative pressure — a standard positive-pressure LAF workbench is categorically never acceptable for HD compounding under any circumstances",
+        "C-PEC must be negative pressure — a standard positive-pressure LAF workbench is never acceptable for compounding NIOSH Table 1 antineoplastics or any HD API",
         "Deactivation precedes decontamination — deactivation chemically neutralizes the HD; decontamination then physically removes residue. Cleaning and disinfecting follow",
         "NIOSH HD list (2024) uses two tables: Table 1 = drugs with manufacturer special handling information and/or NTP/IARC carcinogen classification; Table 2 = all other drugs meeting NIOSH hazard criteria. It superseded the 2016 three-group structure",
         "USP 800 applies to ALL personnel handling HDs — receiving staff, nursing staff hanging chemo, transport staff — not pharmacy only; training must be documented for everyone, before they handle HDs and at least every 12 months"

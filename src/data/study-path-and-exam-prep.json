@@ -73,7 +73,7 @@
         "category": "High-yield — Engineering Controls",
         "priority": "high",
         "items": [
-          "LAF (positive pressure) = never for HDs",
+          "LAF (positive pressure) = never for NIOSH Table 1 antineoplastics or HD APIs",
           "Class II BSC or CACI, externally vented = for hazardous drug compounding",
           "Certification frequency: every 6 months",
           "ISO 5 inside ISO 7 = Category 2 and 3 possible",

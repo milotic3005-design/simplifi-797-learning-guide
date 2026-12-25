@@ -52,3 +52,28 @@ export function FilterMissesVideo() {
     </Figure>
   );
 }
+
+// Shown in reference lesson 8-2, Containment Primary and Secondary Engineering Controls.
+export function RoomPressureVideo() {
+  return (
+    <Figure
+      title="Watch: two rooms, opposite air (108 seconds, with sound and captions)"
+      caption="Pressure is one layer. The cabinet, PPE and technique still matter. Containment segregated compounding areas (C-SCAs) need the same negative pressure. Some hazardous drugs may follow an assessment of risk, but not NIOSH Table 1 antineoplastics or pure drug ingredients. Study aid: follow the current USP <797> and <800> and your SOPs."
+    >
+      <video
+        className="lv-video"
+        controls
+        playsInline
+        preload="none"
+        onClick={startOnClick}
+        width="1280"
+        height="720"
+        poster="/video/two-rooms-opposite-air.webp"
+        aria-label="Video: air flows out of a nonhazardous sterile buffer room, and flows into a hazardous drug buffer room from its anteroom"
+      >
+        <source src="/video/two-rooms-opposite-air.mp4" type="video/mp4" />
+        <track kind="captions" src="/video/two-rooms-opposite-air.vtt" srcLang="en" label="English" default />
+      </video>
+    </Figure>
+  );
+}

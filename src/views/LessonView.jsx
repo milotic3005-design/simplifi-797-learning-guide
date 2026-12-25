@@ -6,7 +6,7 @@ import Graphic from "../components/graphics/Graphic";
 import { lessonGraphics } from "../data/lessonGraphics";
 import Picture from "../learn/art/Picture";
 import { LESSON_PIC } from "../learn/art/refPicIds";
-import { FilterMissesVideo } from "../learn/visuals/video";
+import { FilterMissesVideo, RoomPressureVideo } from "../learn/visuals/video";
 import "../learn/art/art.css";
 import "./reference.css";
 
@@ -31,7 +31,10 @@ const THEME_FOR_MODULE = {
 };
 
 // ── lesson videos: which lesson, and after which section (counted from 0) ──
-const LESSON_VIDEO = { "7-2": { after: 2, Video: FilterMissesVideo } };
+const LESSON_VIDEO = {
+  "7-2": { after: 2, Video: FilterMissesVideo },
+  "8-2": { after: 2, Video: RoomPressureVideo },
+};
 
 // ── helpers ───────────────────────────────────────────────────
 function findModule(courseId) {
