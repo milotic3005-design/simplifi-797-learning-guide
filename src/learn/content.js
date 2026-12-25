@@ -216,7 +216,7 @@ export const MODULES = [
     objectives: [
       "Define first air and keep it flowing over every critical site.",
       "Point to the critical sites on a needle, syringe, vial and ampule.",
-      "Withdraw from a vial without coring it or building up pressure.",
+      "Withdraw from a vial with less coring and without building up pressure.",
       "Open an ampule safely and keep glass out of the dose.",
     ],
     explain: [
