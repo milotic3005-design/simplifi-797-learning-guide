@@ -63,7 +63,7 @@
       "objectives": [
         "Distinguish between a C-PEC and a regular PEC in terms of pressure and exhaust design",
         "State the pressure differential requirements for a C-SEC",
-        "Explain why a standard positive-pressure LAF workbench is never acceptable for HD compounding"
+        "Explain why a standard positive-pressure LAF workbench is never acceptable for compounding NIOSH Table 1 antineoplastics or any HD API"
       ],
       "sections": [
         {
@@ -79,8 +79,8 @@
           "body": "The C-SEC is the room housing the C-PEC. For HD compounding, the C-SEC must maintain negative pressure relative to adjacent areas: the specified pressure differential is -0.01 to -0.03 inches water column. This ensures air flows from the adjacent (less contaminated) areas into the HD preparation room, not outward. If a drug aerosol or spill occurs in the C-SEC, the negative pressure prevents it from migrating into the corridor, anteroom, or general pharmacy. The C-SEC must be externally vented and physically separate from other preparation areas. An ISO 7 HD buffer room needs at least 30 ACPH and opens from an ISO 7 anteroom that is at least 0.020 inch positive to unclassified space. The other option is a containment segregated compounding area (C-SCA): fixed walls, at least 12 ACPH, externally vented, negative, and limited to Category 1 BUDs. Monitor the pressure; an audible alarm is good practice."
         },
         {
-          "heading": "Why positive-pressure environments are categorically prohibited for HD compounding",
-          "body": "A positive-pressure environment (higher pressure inside than outside) causes air to flow outward whenever a door opens, a pass-through is used, or any breach in the room envelope occurs. In a standard sterile compounding environment, this protects the product. In an HD environment, positive pressure would push drug-containing air into adjacent spaces — corridors, anteroom, adjacent patient care areas — creating an exposure hazard for every person in those areas. A horizontal LAF workbench in a standard positive-pressure buffer room directing airflow toward the operator is doubly wrong for HD compounding: the PEC pushes drug aerosols at the operator, and the room pushes them into the corridor. This is not a matter of degree — there is no PPE protocol and no technique that compensates for fundamentally wrong engineering control direction."
+          "heading": "Why positive pressure is the wrong direction for HD compounding",
+          "body": "A positive-pressure environment (higher pressure inside than outside) causes air to flow outward whenever a door opens, a pass-through is used, or any breach in the room envelope occurs. In a standard sterile compounding environment, this protects the product. In an HD environment, positive pressure would push drug-containing air into adjacent spaces — corridors, anteroom, adjacent patient care areas — creating an exposure hazard for every person in those areas. A horizontal LAF workbench in a standard positive-pressure buffer room directing airflow toward the operator is doubly wrong for HD compounding: the PEC pushes drug aerosols at the operator, and the room pushes them into the corridor. For NIOSH Table 1 antineoplastics and any HD API (the pure drug ingredient), a positive-pressure room is not an option. USP's FAQ says other hazardous drugs may be compounded in one if the facility performs an assessment of risk. The facility must document the alternative containment strategies or work practices it uses, and review the assessment at least every 12 months."
         }
       ],
       "keyTerms": [
@@ -98,7 +98,7 @@
         {
           "question": "A pharmacy's C-SEC pressure monitoring alarm sounds, indicating the room has lost negative pressure and is now at 0.00 inches WC (neutral pressure). Should HD compounding continue?",
           "answer": "No — HD compounding must immediately stop; a neutral pressure C-SEC provides no containment; the room must be returned to the required -0.01 to -0.03 in WC before compounding resumes; HVAC engineering must be called immediately",
-          "explanation": "Loss of negative pressure in the C-SEC eliminates the primary environmental containment barrier. Any aerosolization event in the room would now allow drug contamination to escape into adjacent areas. Continuing to compound under these conditions exposes workers and patients to uncontrolled HD contamination."
+          "explanation": "Loss of negative pressure in the C-SEC removes the room's containment, which is the second barrier, after the cabinet. Any aerosolization event in the room would now allow drug contamination to escape into adjacent areas. Continuing to compound under these conditions exposes workers and patients to uncontrolled HD contamination."
         },
         {
           "question": "What is the exhaust requirement for a Class II Type B2 BSC?",
