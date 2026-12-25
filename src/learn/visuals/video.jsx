@@ -27,3 +27,28 @@ export function FirstAirVideo() {
     </Figure>
   );
 }
+
+// Shown in reference lesson 7-2, Sterilization by Filtration.
+export function FilterMissesVideo() {
+  return (
+    <Figure
+      title="Watch: what a filter misses (95 seconds, with sound and captions)"
+      caption="This video covers bacteria and endotoxin, not viruses. Filter integrity testing and BUD limits still apply, and so does sterility testing where required. Study aid: follow the current USP <797> and your SOPs."
+    >
+      <video
+        className="lv-video"
+        controls
+        playsInline
+        preload="none"
+        onClick={startOnClick}
+        width="1280"
+        height="720"
+        poster="/video/what-a-filter-misses.webp"
+        aria-label="Video: a sterilizing filter holds back bacteria, one known exception gets through, and endotoxin passes into the filtered liquid"
+      >
+        <source src="/video/what-a-filter-misses.mp4" type="video/mp4" />
+        <track kind="captions" src="/video/what-a-filter-misses.vtt" srcLang="en" label="English" default />
+      </video>
+    </Figure>
+  );
+}

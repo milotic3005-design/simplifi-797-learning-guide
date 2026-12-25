@@ -77,7 +77,7 @@
         },
         {
           "heading": "The 0.22 µm filter",
-          "body": "The standard sterilizing-grade filter has a pore size of 0.22 µm (also specified as 0.2 µm by some manufacturers — functionally equivalent). This pore size is sufficient to retain all bacteria and fungi, whose minimum sizes are well above 0.22 µm. The reference organism for sterilizing-filter validation is Brevundimonas diminuta (still widely referenced by its former name, Pseudomonas diminuta), which measures approximately 0.3 µm and is retained by a validated 0.22 µm filter. The filter is only effective when used at appropriate pressure differentials and appropriate flow rates — excessive pressure can deform filter membranes and allow passage of organisms. Filters must be used within their validated conditions and must be sterile, depyrogenated and certified by the maker to retain at least 10⁷ B. diminuta per square centimeter."
+          "body": "The standard sterilizing-grade filter has a pore size of 0.22 µm (also specified as 0.2 µm by some manufacturers — functionally equivalent). The manufacturer must certify that a sterilizing filter retains a small test bacterium, but it does not stop every microbe: FDA describes Acholeplasma laidlawii getting through a 0.2 µm filter and Leptospira licerasiae getting through filters rated 0.1 µm. The reference organism for sterilizing-filter validation is Brevundimonas diminuta (still widely referenced by its former name, Pseudomonas diminuta), which measures approximately 0.3 µm and is retained by a validated 0.22 µm filter. The filter is only effective when used at appropriate pressure differentials and appropriate flow rates — excessive pressure can deform filter membranes and allow passage of organisms. Filters must be used within their validated conditions and must be sterile, depyrogenated and certified by the maker to retain at least 10⁷ B. diminuta per square centimeter."
         },
         {
           "heading": "What filtration does NOT remove",
@@ -89,7 +89,7 @@
         }
       ],
       "keyTerms": [
-        { "term": "Sterilizing-grade filter", "definition": "A 0.22 µm (or 0.2 µm) membrane filter validated to retain all bacteria and fungi — does not remove endotoxins, viruses, or prions." },
+        { "term": "Sterilizing-grade filter", "definition": "A 0.22 µm (or 0.2 µm) membrane filter certified by the manufacturer to retain at least 10⁷ Brevundimonas diminuta per square centimeter — does not remove endotoxins, viruses, or prions." },
         { "term": "Bubble point test", "definition": "Filter integrity test performed after filtration — identifies membrane defects that would compromise sterility assurance; after a failure the CSP is discarded, or filtered again only once more after an investigation." },
         { "term": "Brevundimonas diminuta", "definition": "The reference organism (formerly Pseudomonas diminuta) used to validate sterilizing-grade 0.22 µm filters — approximately 0.3 µm, retained by an intact membrane." }
       ],
