@@ -305,7 +305,6 @@ export default function LessonView({
   onBack,
   completed,
   setComplete,
-  lessonState,
   updateLesson,
   markStarted,
 }) {
@@ -315,7 +314,6 @@ export default function LessonView({
 
   const scrollRef = useRef(null);
   const sectionRefs = useRef([]);
-  sectionRefs.current = [];
 
   const { active: activeSection, progress } = useScrollSpy(sectionRefs, scrollRef);
 

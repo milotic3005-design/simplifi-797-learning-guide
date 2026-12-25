@@ -158,10 +158,13 @@ export default function App() {
     if (activeLesson) window.scrollTo({ top: 0, behavior: "instant" });
   }, [activeLesson]);
 
-  // When user signs in, close the modal
-  useEffect(() => {
+  // When someone signs in, close the modal. Compared by id, so a routine
+  // refresh of the same person's session leaves it open.
+  const [seenUserId, setSeenUserId] = useState(user?.id);
+  if (user?.id !== seenUserId) {
+    setSeenUserId(user?.id);
     if (user) setShowAuth(false);
-  }, [user]);
+  }
 
   // Leaving a page by any route (tab, link or Back button) closes an open reference lesson.
   useEffect(() => {
@@ -207,7 +210,6 @@ export default function App() {
             onBack={() => setActiveLesson(null)}
             completed={completed}
             setComplete={setComplete}
-            lessonState={lessonState}
             updateLesson={updateLesson}
             markStarted={markStarted}
           />

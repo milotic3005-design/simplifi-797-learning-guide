@@ -7,7 +7,6 @@
 
 const TEXT = "fill-ink";
 const SUB = "fill-ink-2";
-const STROKE = "stroke-rule";
 const STROKE_DARK = "stroke-ink";
 
 function Wrap({ vw = 600, vh = 360, children }) {
@@ -80,21 +79,22 @@ export function MfrVsCr() {
   );
 }
 
+const DocumentStep = ({ x, label, sub }) => (
+  <g transform={`translate(${x}, 60)`}>
+    <rect width="120" height="80" rx="8" className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
+    <text x="60" y="38" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="14">{label}</text>
+    <text x="60" y="58" textAnchor="middle" className={SUB} fontSize="11">{sub}</text>
+  </g>
+);
+
 export function DocumentationChain() {
-  const Step = ({ x, label, sub }) => (
-    <g transform={`translate(${x}, 60)`}>
-      <rect width="120" height="80" rx="8" className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
-      <text x="60" y="38" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="14">{label}</text>
-      <text x="60" y="58" textAnchor="middle" className={SUB} fontSize="11">{sub}</text>
-    </g>
-  );
   return (
     <Wrap vw={600} vh={200}>
       <text x="300" y="30" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Every CSP must trace forward and backward through this chain</text>
-      <Step x={10} label="MFR" sub="approved template" />
-      <Step x={150} label="CR" sub="batch record" />
-      <Step x={290} label="QA Release" sub="pharmacist verifies" />
-      <Step x={430} label="Patient" sub="dispense + transport" />
+      <DocumentStep x={10} label="MFR" sub="approved template" />
+      <DocumentStep x={150} label="CR" sub="batch record" />
+      <DocumentStep x={290} label="QA Release" sub="pharmacist verifies" />
+      <DocumentStep x={430} label="Patient" sub="dispense + transport" />
       {[130, 270, 410].map((x, i) => (
         <line key={i} x1={x} y1={100} x2={x + 20} y2={100} className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
       ))}
@@ -103,47 +103,49 @@ export function DocumentationChain() {
   );
 }
 
+const LabelField = ({ x, y, label, value, w = 250 }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    <rect width={w} height="42" rx="4" className="fill-paper-3 stroke-rule" strokeWidth="1" />
+    <text x="8" y="14" className={SUB} fontSize="9">{label}</text>
+    <text x="8" y="32" className={`${TEXT} font-mono`} fontSize="12">{value}</text>
+  </g>
+);
+
 export function CspLabel() {
-  const Field = ({ x, y, label, value, w = 250 }) => (
-    <g transform={`translate(${x}, ${y})`}>
-      <rect width={w} height="42" rx="4" className="fill-paper-3 stroke-rule" strokeWidth="1" />
-      <text x="8" y="14" className={SUB} fontSize="9">{label}</text>
-      <text x="8" y="32" className={`${TEXT} font-mono`} fontSize="12">{value}</text>
-    </g>
-  );
   return (
     <Wrap vw={600} vh={300}>
       <rect x="40" y="20" width="520" height="260" rx="12" className="fill-paper-2 stroke-rule" strokeWidth="2" />
       <text x="300" y="42" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="13">CSP LABEL — an example</text>
-      <Field x={60} y={60} label="Patient (state law or facility)" value="Example patient" />
-      <Field x={320} y={60} label="Active ingredient + amount *" value="Vancomycin 1.25 g" w={220} />
-      <Field x={60} y={112} label="Total volume, if not obvious *" value="250 mL in 0.9% NaCl" />
-      <Field x={320} y={112} label="Dosage form * · Route (labeling)" value="Injection · IV" w={220} />
-      <Field x={60} y={164} label="BUD *" value="2026-04-30 18:00" />
-      <Field x={320} y={164} label="Storage, if not room temp *" value="Refrigerate 2–8°C" w={220} />
-      <Field x={60} y={216} label="Internal ID number *" value="20260426-001" />
+      <LabelField x={60} y={60} label="Patient (state law or facility)" value="Example patient" />
+      <LabelField x={320} y={60} label="Active ingredient + amount *" value="Vancomycin 1.25 g" w={220} />
+      <LabelField x={60} y={112} label="Total volume, if not obvious *" value="250 mL in 0.9% NaCl" />
+      <LabelField x={320} y={112} label="Dosage form * · Route (labeling)" value="Injection · IV" w={220} />
+      <LabelField x={60} y={164} label="BUD *" value="2026-04-30 18:00" />
+      <LabelField x={320} y={164} label="Storage, if not room temp *" value="Refrigerate 2–8°C" w={220} />
+      <LabelField x={60} y={216} label="Internal ID number *" value="20260426-001" />
       <text x="300" y="273" textAnchor="middle" className={SUB} fontSize="10">* on the label under USP &lt;797&gt; §13. State law may add more.</text>
-      <Field x={320} y={216} label="Special handling (labeling)" value="Protect from light" w={220} />
+      <LabelField x={320} y={216} label="Special handling (labeling)" value="Protect from light" w={220} />
     </Wrap>
   );
 }
 
+const TransportStep = ({ x, label, sub, color }) => (
+  <g transform={`translate(${x}, 70)`}>
+    <rect width="100" height="80" rx="10" className={color} strokeWidth="1.5" />
+    <text x="50" y="36" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">{label}</text>
+    <text x="50" y="56" textAnchor="middle" className={SUB} fontSize="10">{sub}</text>
+  </g>
+);
+
 export function TransportChain() {
-  const Step = ({ x, label, sub, color }) => (
-    <g transform={`translate(${x}, 70)`}>
-      <rect width="100" height="80" rx="10" className={color} strokeWidth="1.5" />
-      <text x="50" y="36" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">{label}</text>
-      <text x="50" y="56" textAnchor="middle" className={SUB} fontSize="10">{sub}</text>
-    </g>
-  );
   return (
     <Wrap vw={620} vh={220}>
       <text x="300" y="30" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="13">Maintain integrity from prep to patient</text>
-      <Step x={20} label="Prepare" sub="ISO 5 PEC" color="fill-info-tint stroke-info" />
-      <Step x={140} label="Stage" sub="anteroom" color="fill-info-tint stroke-info" />
-      <Step x={260} label="Label + QA" sub="release" color="fill-success-tint stroke-success" />
-      <Step x={380} label="Transport" sub="temp + tamper" color="fill-warning-tint stroke-warning" />
-      <Step x={500} label="Patient" sub="bedside" color="fill-plum-tint stroke-plum" />
+      <TransportStep x={20} label="Prepare" sub="ISO 5 PEC" color="fill-info-tint stroke-info" />
+      <TransportStep x={140} label="Stage" sub="anteroom" color="fill-info-tint stroke-info" />
+      <TransportStep x={260} label="Label + QA" sub="release" color="fill-success-tint stroke-success" />
+      <TransportStep x={380} label="Transport" sub="temp + tamper" color="fill-warning-tint stroke-warning" />
+      <TransportStep x={500} label="Patient" sub="bedside" color="fill-plum-tint stroke-plum" />
       {[120, 240, 360, 480].map((x, i) => (
         <line key={i} x1={x} y1={110} x2={x + 20} y2={110} className="stroke-ink-2" strokeWidth="2" markerEnd="url(#arrow)" />
       ))}
@@ -203,21 +205,22 @@ export function SopLifecycle() {
 
 // ------------------- MODULE 2 -------------------
 
+const PecCard = ({ x, label, sub, badge, badgeClass, arrow }) => (
+  <g transform={`translate(${x}, 30)`}>
+    <rect width="170" height="220" rx="10" className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
+    <text x="85" y="34" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="16">{label}</text>
+    <text x="85" y="52" textAnchor="middle" className={SUB} fontSize="11">{sub}</text>
+    <rect x="30" y="80" width="110" height="80" rx="6" className="fill-paper-2 stroke-rule" strokeDasharray="3 2" />
+    {arrow}
+    <rect x="30" y="180" width="110" height="22" rx="11" className={badgeClass} />
+    <text x="85" y="195" textAnchor="middle" className="fill-paper font-semibold" fontSize="11">{badge}</text>
+  </g>
+);
+
 export function PecTypes() {
-  const Card = ({ x, label, sub, badge, badgeClass, arrow }) => (
-    <g transform={`translate(${x}, 30)`}>
-      <rect width="170" height="220" rx="10" className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
-      <text x="85" y="34" textAnchor="middle" className={`${TEXT} font-bold`} fontSize="16">{label}</text>
-      <text x="85" y="52" textAnchor="middle" className={SUB} fontSize="11">{sub}</text>
-      <rect x="30" y="80" width="110" height="80" rx="6" className="fill-paper-2 stroke-rule" strokeDasharray="3 2" />
-      {arrow}
-      <rect x="30" y="180" width="110" height="22" rx="11" className={badgeClass} />
-      <text x="85" y="195" textAnchor="middle" className="fill-paper font-semibold" fontSize="11">{badge}</text>
-    </g>
-  );
   return (
     <Wrap vw={600} vh={280}>
-      <Card
+      <PecCard
         x={20}
         label="LAF"
         sub="laminar airflow"
@@ -230,7 +233,7 @@ export function PecTypes() {
           <text x="85" y="74" textAnchor="middle" className="fill-info font-semibold" fontSize="10">+ POSITIVE</text>
         </>}
       />
-      <Card
+      <PecCard
         x={215}
         label="BSC II"
         sub="biological safety cabinet"
@@ -243,7 +246,7 @@ export function PecTypes() {
           <text x="85" y="74" textAnchor="middle" className="fill-danger font-semibold" fontSize="10">− NEGATIVE</text>
         </>}
       />
-      <Card
+      <PecCard
         x={410}
         label="CACI"
         sub="containment isolator"
@@ -387,33 +390,34 @@ export function AchRequirements() {
 
 // ------------------- MODULE 3 -------------------
 
+const GloveHand = ({ x, label }) => (
+  <g transform={`translate(${x}, 50)`}>
+    <text x="100" y="0" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="12">{label}</text>
+    {/* Palm */}
+    <ellipse cx="100" cy="135" rx="60" ry="55" className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
+    {/* Fingers (5 ovals) */}
+    {[
+      { cx: 50, cy: 70, rx: 10, ry: 24, label: "T" },
+      { cx: 75, cy: 50, rx: 10, ry: 32, label: "1" },
+      { cx: 100, cy: 42, rx: 10, ry: 38, label: "2" },
+      { cx: 125, cy: 50, rx: 10, ry: 32, label: "3" },
+      { cx: 150, cy: 65, rx: 10, ry: 26, label: "4" },
+    ].map((f, i) => (
+      <g key={i}>
+        <ellipse cx={f.cx} cy={f.cy + 30} rx={f.rx} ry={f.ry} className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
+        <circle cx={f.cx} cy={f.cy} r="9" className="fill-info stroke-info" strokeWidth="1.5" />
+        <text x={f.cx} y={f.cy + 4} textAnchor="middle" className="fill-paper font-bold" fontSize="10">{f.label}</text>
+      </g>
+    ))}
+  </g>
+);
+
 export function GfsSampling() {
-  const Hand = ({ x, label }) => (
-    <g transform={`translate(${x}, 50)`}>
-      <text x="100" y="0" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="12">{label}</text>
-      {/* Palm */}
-      <ellipse cx="100" cy="135" rx="60" ry="55" className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
-      {/* Fingers (5 ovals) */}
-      {[
-        { cx: 50, cy: 70, rx: 10, ry: 24, label: "T" },
-        { cx: 75, cy: 50, rx: 10, ry: 32, label: "1" },
-        { cx: 100, cy: 42, rx: 10, ry: 38, label: "2" },
-        { cx: 125, cy: 50, rx: 10, ry: 32, label: "3" },
-        { cx: 150, cy: 65, rx: 10, ry: 26, label: "4" },
-      ].map((f, i) => (
-        <g key={i}>
-          <ellipse cx={f.cx} cy={f.cy + 30} rx={f.rx} ry={f.ry} className="fill-paper-2 stroke-rule" strokeWidth="1.5" />
-          <circle cx={f.cx} cy={f.cy} r="9" className="fill-info stroke-info" strokeWidth="1.5" />
-          <text x={f.cx} y={f.cy + 4} textAnchor="middle" className="fill-paper font-bold" fontSize="10">{f.label}</text>
-        </g>
-      ))}
-    </g>
-  );
   return (
     <Wrap vw={600} vh={280}>
       <text x="300" y="28" textAnchor="middle" className={`${TEXT} font-semibold`} fontSize="14">Both hands · 5 digits each · neutralizer agar plate impressions</text>
-      <Hand x={50} label="LEFT HAND" />
-      <Hand x={350} label="RIGHT HAND" />
+      <GloveHand x={50} label="LEFT HAND" />
+      <GloveHand x={350} label="RIGHT HAND" />
       <g transform="translate(150, 236)">
         <rect width="300" height="34" rx="17" className="fill-danger-tint stroke-danger" strokeWidth="1.5" />
         <text x="150" y="15" textAnchor="middle" className="fill-danger font-semibold" fontSize="11">After garbing: 0 CFU · After media fill: ≤3 CFU</text>

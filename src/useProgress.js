@@ -69,11 +69,11 @@ export function useProgress(userId) {
 
   // Persist to localStorage on every change
   useEffect(() => {
-    try { localStorage.setItem(LS_COMPLETED, JSON.stringify(completed)); } catch {}
+    try { localStorage.setItem(LS_COMPLETED, JSON.stringify(completed)); } catch { /* storage blocked or full: progress lasts until the page closes */ }
   }, [completed]);
 
   useEffect(() => {
-    try { localStorage.setItem(LS_LESSON, JSON.stringify(lessonState)); } catch {}
+    try { localStorage.setItem(LS_LESSON, JSON.stringify(lessonState)); } catch { /* same as above */ }
   }, [lessonState]);
 
   // Debounced cloud save (1.5 s after last change)

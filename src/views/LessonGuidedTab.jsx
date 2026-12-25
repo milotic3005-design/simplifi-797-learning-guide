@@ -14,7 +14,7 @@ export default function LessonGuidedTab({ lesson, module, onTab }) {
           background: `radial-gradient(at 0% 0%, ${c.tint}, transparent 60%), var(--glass-bg)`,
         }}
       >
-        <Stat label="Reading time" value={`${g.readingMin} min`} />
+        <Stat label="Reading time" value={`${g.readingMin}\u202fmin`} />
         <Stat label="Sections" value={g.totalSections} />
         <Stat label="Self-check" value={`${g.selfCheckCount} Q`} />
         {g.phase && (

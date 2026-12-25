@@ -5,8 +5,6 @@
 import courses from "./courses.json";
 import studyPath from "./study-path-and-exam-prep.json";
 
-const ORDER = courses.modules.map((m) => m.id);
-
 // Map module id → its phase metadata (phase number, label, theme).
 const PHASE_BY_MODULE = {};
 studyPath.studyPath.phases.forEach((p) => {

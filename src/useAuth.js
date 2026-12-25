@@ -3,13 +3,10 @@ import { supabase } from "./lib/supabase";
 
 export function useAuth() {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!!supabase); // nothing to wait for if sign-in is not set up
 
   useEffect(() => {
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
+    if (!supabase) return;
 
     // Get current session on mount
     supabase.auth.getSession().then(({ data: { session } }) => {
