@@ -77,3 +77,28 @@ export function RoomPressureVideo() {
     </Figure>
   );
 }
+
+// Shown in reference lesson 6-1, Aseptic Technique and Conduct for Sterile Compounding.
+export function StopperCoringVideo() {
+  return (
+    <Figure
+      title="Watch: how a needle cores a vial (141 seconds, with sound and captions)"
+      caption="This video covers needles, not other transfer devices. Studies disagree on the entry angle and on when to straighten the needle. If you see or suspect a core, don't use the drug. Study aid: follow the product label, the current USP <797> and your SOPs."
+    >
+      <video
+        className="lv-video"
+        controls
+        playsInline
+        preload="none"
+        onClick={startOnClick}
+        width="1280"
+        height="720"
+        poster="/video/how-a-needle-cores-a-vial.webp"
+        aria-label="Video: the back edge of a needle's opening scoops rubber out of a vial stopper, the piece reaches the vial and the syringe, and everything it touched is rejected"
+      >
+        <source src="/video/how-a-needle-cores-a-vial.mp4" type="video/mp4" />
+        <track kind="captions" src="/video/how-a-needle-cores-a-vial.vtt" srcLang="en" label="English" default />
+      </video>
+    </Figure>
+  );
+}

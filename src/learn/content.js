@@ -253,7 +253,7 @@ export const MODULES = [
           "Remove the vial cap. Wipe the stopper with a sterile 70% IPA swab using friction, then **let it dry**. Do not blow on it or fan it.",
           "Open the syringe and needle packages by peeling, not by pushing through the paper. Attach the needle without touching the syringe tip or the needle hub.",
           "Draw in slightly less air than the volume you want to withdraw.",
-          "Rest the needle bevel up at an angle on the stopper. As you press in, bring the needle upright. This cuts down on coring.",
+          "Rest the needle bevel up at an angle on the stopper, and finish upright. Follow your SOP on when to straighten: pressing the needle upright inside the rubber can raise needlestick risk. This may cut down on coring.",
           "Invert the vial, keeping your fingers out of the first air around the needle and stopper.",
           "Exchange air and liquid in small amounts. Hold the plunger by its flat end, never by the ribbed shaft.",
           "Tap out bubbles, push the extra air into the vial, and check the volume at the edge of the plunger that touches the liquid.",

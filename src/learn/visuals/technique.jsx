@@ -130,12 +130,14 @@ function CoreArt({ good }) {
   return (
     <svg viewBox="0 0 200 116" aria-hidden="true" className="lv-svg">
       <rect x="40" y="74" width="120" height="28" rx="3" fill={C.ink2} />
-      <g transform={good ? "rotate(38 100 74)" : undefined}>
-        <path d="M96 10h8v54l-8 10z" fill={C.paper} stroke={C.ink} strokeWidth="1.5" />
+      {/* The long side is the tip. Leaning right, the slanted opening faces up on the "do" side and down on the "don't" side. */}
+      <g transform="rotate(45 100 74)">
+        <path d={good ? "M94 2h12v72l-12-24z" : "M94 2h12v48l-12 24z"} fill={C.paper} stroke={C.ink} strokeWidth="1.5" />
+        <path d={good ? "M106 74l-12-24" : "M106 50l-12 24"} stroke={good ? C.ok : C.bad} strokeWidth="4" strokeLinecap="round" />
       </g>
       {good
-        ? <Arrow d="M160 26 Q134 6 108 14" color={C.ok} />
-        : <><rect x="94" y="82" width="12" height="12" fill={C.bad} /><Arrow d="M130 12 V62" color={C.bad} /></>}
+        ? <Arrow d="M140 20 Q122 2 100 8" color={C.ok} />
+        : <rect x="98" y="82" width="12" height="12" fill={C.bad} />}
       <text x="100" y="114" fontSize="13" textAnchor="middle" fill={C.ink}>Stopper</text>
     </svg>
   );
@@ -143,10 +145,10 @@ function CoreArt({ good }) {
 
 export function Coring() {
   return (
-    <Figure title="Enter the stopper without coring it">
+    <Figure title="Enter the stopper with less coring">
       <DoDont
-        good={{ art: <CoreArt good />, text: "Start at an angle with the bevel up, then bring the needle upright as it goes in. The tip parts the rubber." }}
-        bad={{ art: <CoreArt />, text: "Punch straight down. The heel of the bevel can cut out a plug of rubber that ends up in the dose." }}
+        good={{ art: <CoreArt good />, text: "Start at about 45 degrees with the bevel up, and finish upright. Follow your SOP on when to straighten. This may reduce coring." }}
+        bad={{ art: <CoreArt />, text: "Bevel facing down. In one lab test this made far more cores. The heel of the bevel can scoop out rubber that can end up in the dose." }}
       />
     </Figure>
   );
